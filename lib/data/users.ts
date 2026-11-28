@@ -1,4 +1,5 @@
 import type { AppNotification, User } from '@/lib/types'
+import { TEACHERS } from './teachers'
 
 export const CURRENT_USER: User = {
   id: 'u-arjun',
@@ -21,6 +22,12 @@ export const CURRENT_USER: User = {
   ],
   availability: { byDay: { Tue: ['Evening'], Thu: ['Evening'], Sat: ['Evening'] } },
   role: 'member',
+}
+
+export const ALL_USERS: User[] = [CURRENT_USER, ...TEACHERS]
+
+export function getUser(id: string): User | undefined {
+  return ALL_USERS.find((user) => user.id === id)
 }
 
 export const NOTIFICATIONS: AppNotification[] = [

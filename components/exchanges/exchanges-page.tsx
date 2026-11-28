@@ -1,443 +1,257 @@
 'use client'
 
 import { useState } from 'react'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import Link from 'next/link'
+import { ArrowLeftRight, CalendarDays, Check, CheckCircle, Clock, MessageCircle, RotateCcw, Trash2, X, XCircle } from 'lucide-react'
+import { toast } from 'sonner'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
+import { Card, CardContent } from '@/components/ui/card'
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
+import { Skeleton } from '@/components/ui/skeleton'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
+import { PageHeader } from '@/components/shared/page-header'
 import { UserAvatar } from '@/components/shared/user-avatar'
-import { SkillIcon } from '@/components/shared/skill-icon'
-import { EXCHANGES, type SkillExchange, type ExchangeStatus } from '@/lib/data/exchanges'
-import { CheckCircle, XCircle, Clock, Check, Trash2, MessageCircle } from 'lucide-react'
+import { exchangeTerms, exchangesForUser, otherPartyId, type SkillExchange } from '@/lib/data/exchanges'
+import { SESSION_MODE_LABEL, parseLocal, type Session } from '@/lib/data/schedule'
+import { getSkill } from '@/lib/data/skills'
+import { actions, useAppState } from '@/lib/data/store'
+import { CURRENT_USER, getUser } from '@/lib/data/users'
+import { formatShortDate, formatWhen } from '@/lib/format'
+import { useNow } from '@/hooks/use-now'
+
+const ME = CURRENT_USER.id
 
 export function ExchangesPage() {
-  const [exchanges, setExchanges] = useState<SkillExchange[]>(EXCHANGES)
-  const [selectedExchange, setSelectedExchange] = useState<SkillExchange | null>(null)
-  const [showDialog, setShowDialog] = useState(false)
+  const { state, ready } = useAppState()
+  const now = useNow()
+  const [details, setDetails] = useState<SkillExchange | null>(null)
+  const [ending, setEnding] = useState<SkillExchange | null>(null)
 
-  const handleAccept = (id: string) => {
-    setExchanges(exchanges.map(e => 
-      e.id === id ? { ...e, status: 'accepted' as ExchangeStatus, respondedAt: new Date().toISOString().split('T')[0] } : e
-    ))
-  }
+  if (!ready) return <ExchangesSkeleton />
 
-  const handleReject = (id: string) => {
-    setExchanges(exchanges.map(e => 
-      e.id === id ? { ...e, status: 'rejected' as ExchangeStatus, respondedAt: new Date().toISOString().split('T')[0] } : e
-    ))
-  }
+  const mine = exchangesForUser(state.exchanges, ME).sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+  const received = mine.filter((e) => e.status === 'pending' && e.respondentId === ME)
+  const sent = mine.filter((e) => e.status === 'pending' && e.initiatorId === ME)
+  const active = mine.filter((e) => e.status === 'accepted')
+  const completed = mine.filter((e) => e.status === 'completed')
+  const history = mine.filter((e) => e.status === 'rejected' || e.status === 'cancelled')
 
-  const handleCancel = (id: string) => {
-    setExchanges(exchanges.map(e => 
-      e.id === id ? { ...e, status: 'cancelled' as ExchangeStatus } : e
-    ))
-  }
+  const upcomingFor = (exchangeId: string) => state.sessions
+    .filter((s) => s.exchangeId === exchangeId && s.status === 'scheduled' && parseLocal(s.startsAt) > now)
+    .sort((a, b) => a.startsAt.localeCompare(b.startsAt))
 
-  const received = exchanges.filter(e => e.respondentId === 'current-user' && e.status === 'pending')
-  const sent = exchanges.filter(e => e.initiatorId === 'current-user' && e.status === 'pending')
-  const accepted = exchanges.filter(e => (e.initiatorId === 'current-user' || e.respondentId === 'current-user') && e.status === 'accepted')
-  const completed = exchanges.filter(e => (e.initiatorId === 'current-user' || e.respondentId === 'current-user') && e.status === 'completed')
-  const rejected = exchanges.filter(e => (e.initiatorId === 'current-user' || e.respondentId === 'current-user') && (e.status === 'rejected' || e.status === 'cancelled'))
+  const card = (exchange: SkillExchange) => (
+    <ExchangeCard
+      key={exchange.id}
+      exchange={exchange}
+      upcoming={upcomingFor(exchange.id)}
+      now={now}
+      onDetails={() => setDetails(exchange)}
+      onEnd={() => setEnding(exchange)}
+    />
+  )
+
+  const list = (items: SkillExchange[], empty: string) => items.length === 0
+    ? <Card className="border-dashed"><CardContent className="p-8 text-center text-sm text-muted-foreground">{empty}</CardContent></Card>
+    : <div className="grid gap-4">{items.map(card)}</div>
 
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-3xl font-bold">Exchange Requests</h1>
-        <p className="mt-2 text-base text-muted-foreground">
-          Manage your skill exchange partnerships and collaborations.
-        </p>
-      </div>
+    <div className="flex flex-col gap-6">
+      <PageHeader
+        title="Exchanges"
+        description="Requests you have received and sent, and the exchanges you are working on."
+        actions={<>
+          <Button variant="outline" onClick={() => { actions.resetDemoData(); toast.success('Demo data reset') }}><RotateCcw data-icon="inline-start" />Reset demo data</Button>
+          <Button render={<Link href="/matches" />} nativeButton={false}>Find partners</Button>
+        </>}
+      />
 
-      <Tabs defaultValue="received" className="w-full">
-        <TabsList className="grid w-full grid-cols-5">
-          <TabsTrigger value="received">
-            Received
-            {received.length > 0 && <Badge className="ml-2 h-5 w-5 rounded-full bg-red-500 p-0 flex items-center justify-center text-xs">{received.length}</Badge>}
-          </TabsTrigger>
-          <TabsTrigger value="sent">
-            Sent
-            {sent.length > 0 && <Badge className="ml-2 h-5 w-5 rounded-full bg-blue-500 p-0 flex items-center justify-center text-xs">{sent.length}</Badge>}
-          </TabsTrigger>
-          <TabsTrigger value="accepted">Accepted ({accepted.length})</TabsTrigger>
+      <Tabs defaultValue={received.length > 0 ? 'received' : 'active'}>
+        <TabsList className="h-auto flex-wrap">
+          <TabsTrigger value="received">Received{received.length > 0 && <Badge className="ml-1.5 h-4 min-w-4 px-1">{received.length}</Badge>}</TabsTrigger>
+          <TabsTrigger value="sent">Sent ({sent.length})</TabsTrigger>
+          <TabsTrigger value="active">Active ({active.length})</TabsTrigger>
           <TabsTrigger value="completed">Completed ({completed.length})</TabsTrigger>
-          <TabsTrigger value="history">History ({rejected.length})</TabsTrigger>
+          <TabsTrigger value="history">History ({history.length})</TabsTrigger>
         </TabsList>
-
-        <TabsContent value="received" className="space-y-4 mt-6">
-          {received.length > 0 ? (
-            <div className="grid gap-4">
-              {received.map(exchange => (
-                <ExchangeRequestCard
-                  key={exchange.id}
-                  exchange={exchange}
-                  onViewDetails={() => { setSelectedExchange(exchange); setShowDialog(true); }}
-                  actionButton={
-                    <div className="flex gap-2">
-                      <Button
-                        size="sm"
-                        variant="default"
-                        onClick={() => handleAccept(exchange.id)}
-                      >
-                        Accept
-                      </Button>
-                      <Button
-                        size="sm"
-                        variant="outline"
-                        onClick={() => handleReject(exchange.id)}
-                      >
-                        Decline
-                      </Button>
-                    </div>
-                  }
-                />
-              ))}
-            </div>
-          ) : (
-            <Card className="border-dashed">
-              <CardContent className="pt-6 text-center text-muted-foreground">
-                <p>No pending requests received.</p>
-              </CardContent>
-            </Card>
-          )}
-        </TabsContent>
-
-        <TabsContent value="sent" className="space-y-4 mt-6">
-          {sent.length > 0 ? (
-            <div className="grid gap-4">
-              {sent.map(exchange => (
-                <ExchangeRequestCard
-                  key={exchange.id}
-                  exchange={exchange}
-                  onViewDetails={() => { setSelectedExchange(exchange); setShowDialog(true); }}
-                  actionButton={
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      onClick={() => handleCancel(exchange.id)}
-                    >
-                      <Trash2 className="size-3 mr-1" />
-                      Withdraw
-                    </Button>
-                  }
-                />
-              ))}
-            </div>
-          ) : (
-            <Card className="border-dashed">
-              <CardContent className="pt-6 text-center text-muted-foreground">
-                <p>You have not sent any requests yet.</p>
-              </CardContent>
-            </Card>
-          )}
-        </TabsContent>
-
-        <TabsContent value="accepted" className="space-y-4 mt-6">
-          {accepted.length > 0 ? (
-            <div className="grid gap-4">
-              {accepted.map(exchange => (
-                <ExchangeAcceptedCard
-                  key={exchange.id}
-                  exchange={exchange}
-                  onViewDetails={() => { setSelectedExchange(exchange); setShowDialog(true); }}
-                />
-              ))}
-            </div>
-          ) : (
-            <Card className="border-dashed">
-              <CardContent className="pt-6 text-center text-muted-foreground">
-                <p>No accepted exchanges yet.</p>
-              </CardContent>
-            </Card>
-          )}
-        </TabsContent>
-
-        <TabsContent value="completed" className="space-y-4 mt-6">
-          {completed.length > 0 ? (
-            <div className="grid gap-4">
-              {completed.map(exchange => (
-                <ExchangeCompletedCard
-                  key={exchange.id}
-                  exchange={exchange}
-                  onViewDetails={() => { setSelectedExchange(exchange); setShowDialog(true); }}
-                />
-              ))}
-            </div>
-          ) : (
-            <Card className="border-dashed">
-              <CardContent className="pt-6 text-center text-muted-foreground">
-                <p>No completed exchanges yet.</p>
-              </CardContent>
-            </Card>
-          )}
-        </TabsContent>
-
-        <TabsContent value="history" className="space-y-4 mt-6">
-          {rejected.length > 0 ? (
-            <div className="grid gap-4">
-              {rejected.map(exchange => (
-                <ExchangeHistoryCard
-                  key={exchange.id}
-                  exchange={exchange}
-                  onViewDetails={() => { setSelectedExchange(exchange); setShowDialog(true); }}
-                />
-              ))}
-            </div>
-          ) : (
-            <Card className="border-dashed">
-              <CardContent className="pt-6 text-center text-muted-foreground">
-                <p>No rejected or cancelled exchanges.</p>
-              </CardContent>
-            </Card>
-          )}
-        </TabsContent>
+        <TabsContent value="received" className="mt-4">{list(received, 'No pending requests. When someone asks to learn from you, it shows up here.')}</TabsContent>
+        <TabsContent value="sent" className="mt-4">{list(sent, 'You have no requests waiting for a reply. Find a partner to send one.')}</TabsContent>
+        <TabsContent value="active" className="mt-4">{list(active, 'No active exchanges yet. Once a request is accepted you can message and book sessions.')}</TabsContent>
+        <TabsContent value="completed" className="mt-4">{list(completed, 'Finished exchanges will appear here.')}</TabsContent>
+        <TabsContent value="history" className="mt-4">{list(history, 'Declined and cancelled requests will appear here.')}</TabsContent>
       </Tabs>
 
-      <ExchangeDetailsDialog exchange={selectedExchange} open={showDialog} onOpenChange={setShowDialog} />
+      <DetailsDialog exchange={details} sessions={details ? state.sessions.filter((s) => s.exchangeId === details.id) : []} now={now} onClose={() => setDetails(null)} />
+      <EndDialog exchange={ending} onClose={() => setEnding(null)} />
     </div>
   )
 }
 
-function ExchangeRequestCard({
-  exchange,
-  onViewDetails,
-  actionButton,
-}: {
-  exchange: SkillExchange
-  onViewDetails: () => void
-  actionButton: React.ReactNode
-}) {
-  const otherParty = exchange.initiatorId === 'current-user' ? exchange.respondentName : exchange.initiatorName
-  const otherAvatar = exchange.initiatorId === 'current-user' ? exchange.respondentAvatar : exchange.initiatorAvatar
+const STATUS_STYLE: Record<SkillExchange['status'], { label: string; className: string }> = {
+  pending: { label: 'Pending', className: 'bg-warning/15 text-warning-foreground' },
+  accepted: { label: 'Active', className: 'bg-success text-success-foreground' },
+  completed: { label: 'Completed', className: 'bg-secondary text-secondary-foreground' },
+  rejected: { label: 'Declined', className: 'bg-destructive/10 text-destructive' },
+  cancelled: { label: 'Cancelled', className: 'bg-muted text-muted-foreground' },
+}
+
+function notify(result: { ok: true } | { ok: false; error: string }, success: string, description?: string) {
+  if (result.ok) toast.success(success, description ? { description } : undefined)
+  else toast.error(result.error)
+}
+
+function ExchangeCard({ exchange, upcoming, now, onDetails, onEnd }: { exchange: SkillExchange; upcoming: Session[]; now: Date; onDetails: () => void; onEnd: () => void }) {
+  const partner = getUser(otherPartyId(exchange, ME))
+  const name = partner?.name ?? 'Unknown student'
+  const terms = exchangeTerms(exchange, ME)
+  const incoming = exchange.status === 'pending' && exchange.respondentId === ME
+  const outgoing = exchange.status === 'pending' && exchange.initiatorId === ME
+  const status = STATUS_STYLE[exchange.status]
+  const dimmed = exchange.status === 'rejected' || exchange.status === 'cancelled'
 
   return (
-    <Card>
-      <CardContent className="pt-6">
+    <Card className={dimmed ? 'opacity-80' : undefined}>
+      <CardContent className="flex flex-col gap-4 p-5">
         <div className="flex items-start justify-between gap-4">
-          <div className="flex-1 space-y-2">
-            <div className="flex items-center gap-3">
-              <img src={otherAvatar} alt={otherParty} className="size-10 rounded-full" />
-              <div className="flex-1 min-w-0">
-                <p className="font-semibold text-base">{otherParty}</p>
-                <p className="text-sm text-muted-foreground">
-                  wants to exchange {exchange.initiatorOffers} for {exchange.respondentOffers}
-                </p>
-              </div>
-            </div>
-            {exchange.message && (
-              <p className="text-sm text-muted-foreground italic bg-muted p-2 rounded">
-                "{exchange.message}"
+          <div className="flex min-w-0 items-start gap-3">
+            <UserAvatar name={name} src={`https://api.dicebear.com/9.x/avataaars/svg?seed=${encodeURIComponent(name)}`} className="size-11" />
+            <div className="flex min-w-0 flex-col gap-0.5">
+              <h2 className="font-semibold text-foreground">{name}</h2>
+              <p className="text-sm text-muted-foreground">
+                {incoming ? 'Wants to learn from you' : outgoing ? 'You asked to learn from them' : partner?.headline}
               </p>
-            )}
-          </div>
-          <div className="flex flex-col gap-2">
-            {actionButton}
-            <Button variant="ghost" size="sm" onClick={onViewDetails}>
-              Details
-            </Button>
-          </div>
-        </div>
-      </CardContent>
-    </Card>
-  )
-}
-
-function ExchangeAcceptedCard({
-  exchange,
-  onViewDetails,
-}: {
-  exchange: SkillExchange
-  onViewDetails: () => void
-}) {
-  const otherParty = exchange.initiatorId === 'current-user' ? exchange.respondentName : exchange.initiatorName
-  const otherAvatar = exchange.initiatorId === 'current-user' ? exchange.respondentAvatar : exchange.initiatorAvatar
-
-  return (
-    <Card className="border-emerald-200 bg-emerald-50/50">
-      <CardContent className="pt-6">
-        <div className="flex items-start justify-between gap-4">
-          <div className="flex-1">
-            <div className="flex items-center gap-3 mb-2">
-              <CheckCircle className="size-5 text-emerald-600" />
-              <img src={otherAvatar} alt={otherParty} className="size-10 rounded-full" />
-              <div className="flex-1 min-w-0">
-                <p className="font-semibold text-base">{otherParty}</p>
-                <p className="text-sm text-muted-foreground">
-                  {exchange.respondentOffers} ↔ {exchange.initiatorOffers}
-                </p>
-              </div>
-            </div>
-            {exchange.message && (
-              <p className="text-sm text-muted-foreground italic bg-white/60 p-2 rounded">
-                "{exchange.message}"
-              </p>
-            )}
-          </div>
-          <div className="flex flex-col gap-2">
-            <Badge className="bg-emerald-600">Active</Badge>
-            <Button variant="ghost" size="sm" onClick={onViewDetails}>
-              Details
-            </Button>
-          </div>
-        </div>
-      </CardContent>
-    </Card>
-  )
-}
-
-function ExchangeCompletedCard({
-  exchange,
-  onViewDetails,
-}: {
-  exchange: SkillExchange
-  onViewDetails: () => void
-}) {
-  const otherParty = exchange.initiatorId === 'current-user' ? exchange.respondentName : exchange.initiatorName
-  const otherAvatar = exchange.initiatorId === 'current-user' ? exchange.respondentAvatar : exchange.initiatorAvatar
-
-  return (
-    <Card className="border-blue-200 bg-blue-50/50">
-      <CardContent className="pt-6">
-        <div className="flex items-start justify-between gap-4">
-          <div className="flex-1">
-            <div className="flex items-center gap-3 mb-2">
-              <Check className="size-5 text-blue-600" />
-              <img src={otherAvatar} alt={otherParty} className="size-10 rounded-full" />
-              <div className="flex-1 min-w-0">
-                <p className="font-semibold text-base">{otherParty}</p>
-                <p className="text-sm text-muted-foreground">
-                  Completed: {exchange.respondentOffers} ↔ {exchange.initiatorOffers}
-                </p>
-              </div>
-            </div>
-            {exchange.message && (
-              <p className="text-sm text-muted-foreground italic bg-white/60 p-2 rounded">
-                "{exchange.message}"
-              </p>
-            )}
-          </div>
-          <div className="flex flex-col gap-2">
-            <Badge className="bg-blue-600">Completed</Badge>
-            <Button variant="ghost" size="sm" onClick={onViewDetails}>
-              Details
-            </Button>
-          </div>
-        </div>
-      </CardContent>
-    </Card>
-  )
-}
-
-function ExchangeHistoryCard({
-  exchange,
-  onViewDetails,
-}: {
-  exchange: SkillExchange
-  onViewDetails: () => void
-}) {
-  const otherParty = exchange.initiatorId === 'current-user' ? exchange.respondentName : exchange.initiatorName
-  const otherAvatar = exchange.initiatorId === 'current-user' ? exchange.respondentAvatar : exchange.initiatorAvatar
-  const isRejected = exchange.status === 'rejected'
-
-  return (
-    <Card className="opacity-75">
-      <CardContent className="pt-6">
-        <div className="flex items-start justify-between gap-4">
-          <div className="flex-1">
-            <div className="flex items-center gap-3 mb-2">
-              {isRejected ? (
-                <XCircle className="size-5 text-red-600" />
-              ) : (
-                <Clock className="size-5 text-muted-foreground" />
-              )}
-              <img src={otherAvatar} alt={otherParty} className="size-10 rounded-full" />
-              <div className="flex-1 min-w-0">
-                <p className="font-semibold text-base text-muted-foreground">{otherParty}</p>
-                <p className="text-sm text-muted-foreground">
-                  {isRejected ? 'Declined' : 'Cancelled'}: {exchange.respondentOffers} ↔ {exchange.initiatorOffers}
-                </p>
-              </div>
             </div>
           </div>
-          <Button variant="ghost" size="sm" onClick={onViewDetails}>
-            Details
-          </Button>
+          <Badge className={status.className}>{status.label}</Badge>
+        </div>
+
+        <div className="grid gap-2 sm:grid-cols-[1fr_auto_1fr] sm:items-center">
+          <TermBox label="You learn" term={terms.learning} empty="Nothing in return" />
+          <ArrowLeftRight className="hidden size-4 text-muted-foreground sm:block" aria-hidden="true" />
+          <TermBox label="You teach" term={terms.teaching} empty="Nothing in return" />
+        </div>
+
+        {exchange.message && <p className="rounded-lg bg-muted/50 p-3 text-sm text-muted-foreground">&ldquo;{exchange.message}&rdquo;</p>}
+        {exchange.responseMessage && <p className="rounded-lg border p-3 text-sm text-muted-foreground"><span className="font-medium text-foreground">Reply: </span>{exchange.responseMessage}</p>}
+
+        {exchange.status === 'accepted' && (
+          <p className="flex items-center gap-2 text-sm text-muted-foreground">
+            <Clock className="size-4" aria-hidden="true" />
+            {upcoming.length > 0 ? `Next session ${formatWhen(parseLocal(upcoming[0].startsAt), now)}` : 'No session booked yet'}
+          </p>
+        )}
+
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <Button variant="ghost" size="sm" onClick={onDetails}>Details</Button>
+          <div className="flex flex-wrap items-center gap-2">
+            {incoming && <>
+              <Button variant="outline" onClick={() => notify(actions.rejectRequest(exchange.id), 'Request declined')}><X data-icon="inline-start" />Decline</Button>
+              <Button onClick={() => notify(actions.acceptRequest(exchange.id), 'Request accepted', `You can now message ${name} and book a session.`)}><Check data-icon="inline-start" />Accept</Button>
+            </>}
+            {outgoing && <Button variant="outline" onClick={() => notify(actions.cancelExchange(exchange.id), 'Request withdrawn')}><Trash2 data-icon="inline-start" />Withdraw</Button>}
+            {exchange.status === 'accepted' && <>
+              <Button variant="ghost" onClick={onEnd}>End exchange</Button>
+              <Button variant="outline" onClick={() => notify(actions.completeExchange(exchange.id), 'Exchange completed', 'Nice work. It has moved to Completed.')}><CheckCircle data-icon="inline-start" />Mark complete</Button>
+              <Button variant="outline" render={<Link href={`/messages?with=${partner?.id ?? ''}`} />} nativeButton={false}><MessageCircle data-icon="inline-start" />Message</Button>
+              <Button render={<Link href={`/schedule?exchange=${exchange.id}`} />} nativeButton={false}><CalendarDays data-icon="inline-start" />Book session</Button>
+            </>}
+            {exchange.status === 'completed' && partner && <Button variant="outline" render={<Link href={`/messages?with=${partner.id}`} />} nativeButton={false}><MessageCircle data-icon="inline-start" />Message</Button>}
+          </div>
         </div>
       </CardContent>
     </Card>
   )
 }
 
-function ExchangeDetailsDialog({
-  exchange,
-  open,
-  onOpenChange,
-}: {
-  exchange: SkillExchange | null
-  open: boolean
-  onOpenChange: (open: boolean) => void
-}) {
+function TermBox({ label, term, empty }: { label: string; term: { skillId: SkillExchange['learnSkillId']; level: SkillExchange['learnLevel'] } | null; empty: string }) {
+  return (
+    <div className="flex flex-col gap-0.5 rounded-lg border p-3">
+      <span className="text-xs text-muted-foreground">{label}</span>
+      {term
+        ? <span className="text-sm font-medium text-foreground">{getSkill(term.skillId).name} <span className="font-normal text-muted-foreground">· {term.level}</span></span>
+        : <span className="text-sm text-muted-foreground">{empty}</span>}
+    </div>
+  )
+}
+
+function DetailsDialog({ exchange, sessions, now, onClose }: { exchange: SkillExchange | null; sessions: Session[]; now: Date; onClose: () => void }) {
   if (!exchange) return null
+  const partner = getUser(otherPartyId(exchange, ME))
+  const terms = exchangeTerms(exchange, ME)
+  const stamp = (iso?: string) => (iso ? formatShortDate(new Date(iso)) : null)
+  const timeline = [
+    { label: 'Requested', date: stamp(exchange.createdAt) },
+    { label: exchange.status === 'rejected' ? 'Declined' : 'Responded', date: stamp(exchange.respondedAt) },
+    { label: 'Cancelled', date: stamp(exchange.cancelledAt) },
+    { label: 'Completed', date: stamp(exchange.completedAt) },
+  ].filter((item) => item.date)
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent>
+    <Dialog open onOpenChange={(open) => { if (!open) onClose() }}>
+      <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>Exchange Details</DialogTitle>
+          <DialogTitle>Exchange with {partner?.name ?? 'a student'}</DialogTitle>
           <DialogDescription>
-            {exchange.initiatorName} ↔ {exchange.respondentName}
+            {terms.learning ? `You learn ${getSkill(terms.learning.skillId).name}` : 'You learn nothing'}
+            {' · '}
+            {terms.teaching ? `You teach ${getSkill(terms.teaching.skillId).name}` : 'You teach nothing'}
           </DialogDescription>
         </DialogHeader>
-        <div className="space-y-4">
-          <div>
-            <p className="text-sm font-medium text-muted-foreground mb-2">Initiated</p>
-            <p className="text-sm">{exchange.createdAt}</p>
+
+        <div className="flex flex-col gap-4 text-sm">
+          <ol className="flex flex-col gap-1.5">
+            {timeline.map((item) => <li key={item.label} className="flex justify-between gap-4"><span className="text-muted-foreground">{item.label}</span><span className="font-medium">{item.date}</span></li>)}
+          </ol>
+          <div className="flex flex-col gap-2">
+            <h3 className="font-medium">Sessions ({sessions.length})</h3>
+            {sessions.length === 0
+              ? <p className="text-muted-foreground">No sessions booked.</p>
+              : <ul className="flex flex-col gap-1.5">
+                {[...sessions].sort((a, b) => a.startsAt.localeCompare(b.startsAt)).map((session) => (
+                  <li key={session.id} className="flex items-center justify-between gap-3 rounded-lg border p-2.5">
+                    <span className="flex min-w-0 flex-col"><span className="truncate font-medium">{session.title}</span><span className="text-xs text-muted-foreground">{formatWhen(parseLocal(session.startsAt), now)} · {session.durationMinutes} min · {SESSION_MODE_LABEL[session.mode]}</span></span>
+                    <Badge variant="outline">{session.status}</Badge>
+                  </li>
+                ))}
+              </ul>}
           </div>
-          <div>
-            <p className="text-sm font-medium text-muted-foreground mb-2">Status</p>
-            <Badge variant="outline">{exchange.status}</Badge>
-          </div>
-          <div className="grid grid-cols-2 gap-4">
-            <div>
-              <p className="text-sm font-medium text-muted-foreground mb-2">{exchange.initiatorName} Offers</p>
-              <Badge>{exchange.initiatorOffers} - {exchange.initiatorOfferLevel}</Badge>
-            </div>
-            <div>
-              <p className="text-sm font-medium text-muted-foreground mb-2">{exchange.respondentName} Offers</p>
-              <Badge>{exchange.respondentOffers} - {exchange.respondentOfferLevel}</Badge>
-            </div>
-          </div>
-          {exchange.message && (
-            <div>
-              <p className="text-sm font-medium text-muted-foreground mb-2">Message</p>
-              <p className="text-sm bg-muted p-2 rounded">{exchange.message}</p>
-            </div>
-          )}
-          {exchange.respondedAt && (
-            <div>
-              <p className="text-sm font-medium text-muted-foreground mb-2">Responded</p>
-              <p className="text-sm">{exchange.respondedAt}</p>
-            </div>
-          )}
-          {exchange.completedAt && (
-            <div>
-              <p className="text-sm font-medium text-muted-foreground mb-2">Completed</p>
-              <p className="text-sm">{exchange.completedAt}</p>
-            </div>
-          )}
         </div>
-        <div className="flex gap-2 pt-4">
-          <Button variant="outline" className="flex-1" onClick={() => onOpenChange(false)}>
-            Close
-          </Button>
-          {exchange.status === 'accepted' && (
-            <Button className="flex-1">
-              <MessageCircle className="size-4 mr-2" />
-              Message
-            </Button>
-          )}
-        </div>
+
+        <DialogFooter>
+          <Button variant="outline" onClick={onClose}>Close</Button>
+          {exchange.status === 'accepted' && <Button render={<Link href={`/schedule?exchange=${exchange.id}`} />} nativeButton={false}>Book session</Button>}
+        </DialogFooter>
       </DialogContent>
     </Dialog>
+  )
+}
+
+function EndDialog({ exchange, onClose }: { exchange: SkillExchange | null; onClose: () => void }) {
+  if (!exchange) return null
+  const name = getUser(otherPartyId(exchange, ME))?.name ?? 'this student'
+  return (
+    <Dialog open onOpenChange={(open) => { if (!open) onClose() }}>
+      <DialogContent className="sm:max-w-sm">
+        <DialogHeader>
+          <DialogTitle><XCircle className="mr-1.5 inline size-4 text-destructive" aria-hidden="true" />End exchange with {name}?</DialogTitle>
+          <DialogDescription>Any upcoming sessions for this exchange will be cancelled. If you finished what you set out to do, mark it complete instead.</DialogDescription>
+        </DialogHeader>
+        <DialogFooter>
+          <Button variant="outline" onClick={onClose}>Keep exchange</Button>
+          <Button variant="destructive" onClick={() => { notify(actions.cancelExchange(exchange.id), 'Exchange ended', 'Upcoming sessions were cancelled.'); onClose() }}>End exchange</Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  )
+}
+
+function ExchangesSkeleton() {
+  return (
+    <div className="flex flex-col gap-6" aria-busy="true">
+      <PageHeader title="Exchanges" description="Loading your requests and exchanges..." />
+      <Skeleton className="h-8 w-96" />
+      <Skeleton className="h-48 w-full" />
+    </div>
   )
 }
