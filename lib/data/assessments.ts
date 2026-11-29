@@ -356,16 +356,12 @@ export function getQuestionsForAssessment(
   const exact = ASSESSMENT_QUESTIONS.filter(
     (q) => q.skillId === skillId && q.level === level
   )
+
   const sameSkill = ASSESSMENT_QUESTIONS.filter(
-    (q) => q.skillId === skillId && !exact.some((e) => e.id === q.id)
-  )
-  const fallback = ASSESSMENT_QUESTIONS.filter(
-    (q) =>
-      !exact.some((e) => e.id === q.id) &&
-      !sameSkill.some((s) => s.id === q.id)
+    (q) => q.skillId === skillId && q.level !== level
   )
 
-  return [...exact, ...sameSkill, ...fallback].slice(0, limit)
+  return [...exact, ...sameSkill].slice(0, limit)
 }
 
 export function calculateScorePercentage(correctCount: number, totalCount: number): number {

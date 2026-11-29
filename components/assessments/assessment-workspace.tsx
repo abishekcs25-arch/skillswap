@@ -1,6 +1,7 @@
+
 'use client'
 
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
 import {
   AlertCircle,
   ArrowLeft,
@@ -22,7 +23,14 @@ import {
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card'
 import { Progress } from '@/components/ui/progress'
 import { Separator } from '@/components/ui/separator'
 import { SkillIcon } from '@/components/shared/skill-icon'
@@ -30,15 +38,11 @@ import { PageHeader } from '@/components/shared/page-header'
 import {
   DEFAULT_MCQ_DURATION_SECONDS,
   type AssessmentMode,
-  type AssessmentQuestion,
   type VerificationBadge,
 } from '@/lib/data/domain'
 import {
-  calculateScorePercentage,
-  getQuestionsForAssessment,
-  hasPassedAssessment,
-  PASS_MARK,
   PRACTICAL_CHALLENGES,
+  PASS_MARK,
   recordAssessmentAttempt,
 } from '@/lib/data/assessments'
 import { SKILLS } from '@/lib/data/skills'
@@ -48,15 +52,51 @@ import { cn } from '@/lib/utils'
 type AssessmentStage = 'select' | 'mcq' | 'practical' | 'results'
 type CodeLang = 'Java' | 'Python' | 'C++'
 
+type McqQuestion = {
+  id: string
+  topic: string
+  prompt: string
+  options: string[]
+}
+
+type McqReviewQuestion = McqQuestion & {
+  correctOption: number
+  selectedOption: number
+  isCorrect: boolean
+  explanation: string
+}
+
+type McqSubmissionResponse = {
+  result: {
+    id: string
+    score: number
+    passed: boolean
+    correctCount: number
+    totalCount: number
+    passMark: number
+    completedAt: string
+  }
+  badge?: VerificationBadge
+  topicResults: { topic: string; passed: boolean }[]
+  review: McqReviewQuestion[]
+}
+
 export function AssessmentWorkspace() {
   const [stage, setStage] = useState<AssessmentStage>('select')
   const [skillId, setSkillId] = useState<SkillId>('java')
   const [level, setLevel] = useState<ProficiencyLevel>('Intermediate')
   const [mode, setMode] = useState<AssessmentMode>('mcq')
 
-  const [activeQuestions, setActiveQuestions] = useState<AssessmentQuestion[]>(() =>
-    getQuestionsForAssessment('java', 'Intermediate', 5)
-  )
+  const [activeQuestions, setActiveQuestions] = useState<McqQuestion[]>([])
+  const [assessmentId, setAssessmentId] = useState<string | null>(null)
+  const [startedAt, setStartedAt] = useState<string | null>(null)
+  const [passMark, setPassMark] = useState(PASS_MARK)
+
+  const [loadingAssessment, setLoadingAssessment] = useState(false)
+  const [submittingAssessment, setSubmittingAssessment] = useState(false)
+  const [assessmentError, setAssessmentError] = useState<string | null>(null)
+
+  const [reviewQuestions, setReviewQuestions] = useState<McqReviewQuestion[]>([])
   const [questionIndex, setQuestionIndex] = useState(0)
   const [answers, setAnswers] = useState<Record<number, number>>({})
   const [secondsLeft, setSecondsLeft] = useState(DEFAULT_MCQ_DURATION_SECONDS)
@@ -67,57 +107,87 @@ export function AssessmentWorkspace() {
   const [codeRunOutput, setCodeRunOutput] = useState<string | null>(null)
 
   const [finalScore, setFinalScore] = useState(0)
-  const [issuedBadge, setIssuedBadge] = useState<VerificationBadge | undefined>(undefined)
-  const [topicResults, setTopicResults] = useState<{ topic: string; passed: boolean }[]>([])
+  const [finalPassed, setFinalPassed] = useState(false)
+  const [issuedBadge, setIssuedBadge] = useState<VerificationBadge | undefined>()
+  const [topicResults, setTopicResults] = useState<
+    { topic: string; passed: boolean }[]
+  >([])
 
   const skill = SKILLS.find((item) => item.id === skillId) ?? SKILLS[0]
   const currentQuestion = activeQuestions[questionIndex]
   const answeredCount = Object.keys(answers).length
 
-  const liveMcqScore = useMemo(() => {
-    const correct = activeQuestions.reduce(
-      (sum, q, idx) => sum + (answers[idx] === q.answer ? 1 : 0),
-      0
-    )
-    return calculateScorePercentage(correct, activeQuestions.length)
-  }, [answers, activeQuestions])
-
-  const finalizeMcqSubmission = () => {
-    const correctCount = activeQuestions.reduce(
-      (sum, q, idx) => sum + (answers[idx] === q.answer ? 1 : 0),
-      0
-    )
-    const computedScore = calculateScorePercentage(correctCount, activeQuestions.length)
-    const breakdown = activeQuestions.map((q, idx) => ({
-      topic: q.topic,
-      passed: answers[idx] === q.answer,
-    }))
-
-    const saved = recordAssessmentAttempt({
-      skillId,
-      level,
-      mode: 'mcq',
-      score: computedScore,
-      correctCount,
-      totalCount: activeQuestions.length,
-      topicBreakdown: breakdown,
-    })
-
-    setFinalScore(computedScore)
-    setTopicResults(breakdown)
-    setIssuedBadge(saved.badge)
-    setStage('results')
-  }
-
-  useEffect(() => {
-    if (stage !== 'mcq') return
-    if (secondsLeft <= 0) {
-      finalizeMcqSubmission()
+  // Submit MCQ answers to the server for grading and persistence.
+  const finalizeMcqSubmission = async () => {
+    if (
+      submittingAssessment ||
+      !assessmentId ||
+      !startedAt ||
+      activeQuestions.length === 0
+    ) {
       return
     }
+
+    setSubmittingAssessment(true)
+    setAssessmentError(null)
+
+    try {
+      const submittedAnswers = activeQuestions.map((question, index) => ({
+        questionId: question.id,
+        selectedOption: answers[index] ?? -1,
+      }))
+
+      const response = await fetch('/api/assessments', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          assessmentId,
+          startedAt,
+          answers: submittedAnswers,
+        }),
+      })
+
+      const data = await response.json()
+
+      if (!response.ok) {
+        throw new Error(data.error || 'Unable to submit assessment.')
+      }
+
+      const submission = data as McqSubmissionResponse
+
+      setFinalScore(submission.result.score)
+      setFinalPassed(submission.result.passed)
+      setPassMark(submission.result.passMark)
+      setTopicResults(submission.topicResults)
+      setIssuedBadge(submission.badge)
+      setReviewQuestions(submission.review)
+      setStage('results')
+    } catch (error) {
+      setAssessmentError(
+        error instanceof Error
+          ? error.message
+          : 'Unable to submit assessment.'
+      )
+    } finally {
+      setSubmittingAssessment(false)
+    }
+  }
+
+  // MCQ countdown timer.
+  useEffect(() => {
+    if (stage !== 'mcq') return
+
+    if (secondsLeft <= 0) {
+      void finalizeMcqSubmission()
+      return
+    }
+
     const timer = window.setInterval(() => {
       setSecondsLeft((prev) => Math.max(0, prev - 1))
     }, 1000)
+
     return () => window.clearInterval(timer)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [stage, secondsLeft])
@@ -128,32 +198,73 @@ export function AssessmentWorkspace() {
     setCodeRunOutput(null)
   }
 
-  const startAssessment = () => {
-    const bank = getQuestionsForAssessment(skillId, level, 5)
-    setActiveQuestions(bank)
-    setAnswers({})
-    setQuestionIndex(0)
-    setSecondsLeft(DEFAULT_MCQ_DURATION_SECONDS)
+  // Fetch the published assessment and its approved questions.
+  const startAssessment = async () => {
+    setAssessmentError(null)
     setCodeRunOutput(null)
     setIssuedBadge(undefined)
-    setCode(challenge.starterCode[language])
-    setStage(mode === 'mcq' ? 'mcq' : 'practical')
-  }
 
-  const handleRunCode = () => {
-    const trimmed = code.trim()
-    if (!trimmed) {
-      setCodeRunOutput('Error: Empty solution. Implement the function before running sample tests.')
+    if (mode === 'practical') {
+      setCode(challenge.starterCode[language])
+      setStage('practical')
       return
     }
+
+    setLoadingAssessment(true)
+
+    try {
+      const response = await fetch(
+        `/api/assessments?skillId=${encodeURIComponent(skillId)}&level=${encodeURIComponent(level)}&mode=mcq`
+      )
+
+      const data = await response.json()
+
+      if (!response.ok) {
+        throw new Error(data.error || 'Unable to load assessment.')
+      }
+
+      setAssessmentId(data.assessment.id)
+      setActiveQuestions(data.questions)
+      setPassMark(data.assessment.pass_mark)
+      setSecondsLeft(data.assessment.duration_minutes * 60)
+      setStartedAt(new Date().toISOString())
+      setAnswers({})
+      setQuestionIndex(0)
+      setReviewQuestions([])
+      setTopicResults([])
+      setStage('mcq')
+    } catch (error) {
+      setAssessmentError(
+        error instanceof Error
+          ? error.message
+          : 'Unable to load assessment.'
+      )
+    } finally {
+      setLoadingAssessment(false)
+    }
+  }
+
+  // Current practical runner is a local placeholder, not real code execution.
+  const handleRunCode = () => {
+    const trimmed = code.trim()
+
+    if (!trimmed) {
+      setCodeRunOutput(
+        'Error: Empty solution. Implement the function before running sample tests.'
+      )
+      return
+    }
+
     setCodeRunOutput(
       `Sample input: "${challenge.sampleInput}" -> Expected: ${challenge.sampleOutput} | Status: Passed sample case (local runner)`
     )
   }
 
+  // Current practical assessment scoring is still local placeholder logic.
   const handleSubmitPractical = () => {
     const hasSubstantialLogic = code.trim().length >= 40
     const score = hasSubstantialLogic ? challenge.simulatedPassScore : 45
+
     const breakdown = challenge.rubricTopics.map((topic, i) => ({
       topic,
       passed: hasSubstantialLogic ? i < 2 : false,
@@ -170,22 +281,35 @@ export function AssessmentWorkspace() {
     })
 
     setFinalScore(score)
+    setFinalPassed(score >= PASS_MARK)
     setTopicResults(breakdown)
     setIssuedBadge(saved.badge)
+    setReviewQuestions([])
     setStage('results')
   }
 
   if (stage === 'select') {
     return (
-      <AssessmentSelection
-        skillId={skillId}
-        setSkillId={setSkillId}
-        level={level}
-        setLevel={setLevel}
-        mode={mode}
-        setMode={setMode}
-        onStart={startAssessment}
-      />
+      <>
+        {assessmentError && (
+          <Alert variant="destructive">
+            <AlertCircle />
+            <AlertTitle>Unable to start assessment</AlertTitle>
+            <AlertDescription>{assessmentError}</AlertDescription>
+          </Alert>
+        )}
+
+        <AssessmentSelection
+          skillId={skillId}
+          setSkillId={setSkillId}
+          level={level}
+          setLevel={setLevel}
+          mode={mode}
+          setMode={setMode}
+          onStart={startAssessment}
+          loading={loadingAssessment}
+        />
+      </>
     )
   }
 
@@ -212,12 +336,16 @@ export function AssessmentWorkspace() {
         skill={skill}
         level={level}
         score={finalScore}
+        passed={finalPassed}
+        passMark={passMark}
         mode={mode}
         badge={issuedBadge}
         topicResults={topicResults}
-        questions={activeQuestions}
-        answers={answers}
-        onRetake={() => setStage('select')}
+        reviewQuestions={reviewQuestions}
+        onRetake={() => {
+          setAssessmentError(null)
+          setStage('select')
+        }}
       />
     )
   }
@@ -226,7 +354,7 @@ export function AssessmentWorkspace() {
     <div className="flex flex-col gap-6">
       <PageHeader
         title={`${skill.name} assessment`}
-        description={`${level} knowledge check · ${activeQuestions.length} technical questions · ${PASS_MARK}% required`}
+        description={`${level} knowledge check · ${activeQuestions.length} technical questions · ${passMark}% required`}
         actions={
           <Badge variant="secondary">
             <ShieldCheck data-icon="inline-start" />
@@ -234,6 +362,15 @@ export function AssessmentWorkspace() {
           </Badge>
         }
       />
+
+      {assessmentError && (
+        <Alert variant="destructive">
+          <AlertCircle />
+          <AlertTitle>Submission failed</AlertTitle>
+          <AlertDescription>{assessmentError}</AlertDescription>
+        </Alert>
+      )}
+
       <div className="grid gap-6 lg:grid-cols-[1fr_280px]">
         <Card>
           <CardHeader className="gap-4">
@@ -244,101 +381,140 @@ export function AssessmentWorkspace() {
                   <CardTitle className="text-base">
                     Question {questionIndex + 1} of {activeQuestions.length}
                   </CardTitle>
-                  <CardDescription>{currentQuestion.topic}</CardDescription>
+                  <CardDescription>
+                    {currentQuestion?.topic}
+                  </CardDescription>
                 </div>
               </div>
+
               <Badge variant={secondsLeft < 60 ? 'destructive' : 'outline'}>
                 <Clock3 data-icon="inline-start" />
-                {Math.floor(secondsLeft / 60)}:{String(secondsLeft % 60).padStart(2, '0')}
+                {Math.floor(secondsLeft / 60)}:
+                {String(secondsLeft % 60).padStart(2, '0')}
               </Badge>
             </div>
+
             <Progress
-              value={(answeredCount / activeQuestions.length) * 100}
+              value={
+                activeQuestions.length
+                  ? (answeredCount / activeQuestions.length) * 100
+                  : 0
+              }
               aria-label="Assessment progress"
             />
           </CardHeader>
+
           <CardContent className="flex flex-col gap-6">
             <h2 className="text-lg font-semibold leading-snug text-foreground">
-              {currentQuestion.prompt}
+              {currentQuestion?.prompt}
             </h2>
+
             <div className="grid gap-3">
-              {currentQuestion.options.map((option, index) => {
+              {currentQuestion?.options.map((option, index) => {
                 const selected = answers[questionIndex] === index
+
                 return (
                   <button
-                    key={option}
+                    key={`${currentQuestion.id}-${index}`}
                     type="button"
+                    disabled={submittingAssessment}
                     onClick={() =>
-                      setAnswers((prev) => ({ ...prev, [questionIndex]: index }))
+                      setAnswers((prev) => ({
+                        ...prev,
+                        [questionIndex]: index,
+                      }))
                     }
                     className={cn(
-                      'flex items-center gap-3 rounded-lg border p-4 text-left text-sm transition-colors hover:bg-muted',
-                      selected && 'border-primary bg-primary/5 ring-2 ring-primary/20'
+                      'flex items-center gap-3 rounded-lg border p-4 text-left text-sm transition-colors hover:bg-muted disabled:cursor-not-allowed disabled:opacity-60',
+                      selected &&
+                        'border-primary bg-primary/5 ring-2 ring-primary/20'
                     )}
                   >
                     <span
                       className={cn(
                         'flex size-6 shrink-0 items-center justify-center rounded-full border text-xs font-medium',
-                        selected && 'border-primary bg-primary text-primary-foreground'
+                        selected &&
+                          'border-primary bg-primary text-primary-foreground'
                       )}
                     >
                       {String.fromCharCode(65 + index)}
                     </span>
+
                     <span className="text-foreground">{option}</span>
-                    {selected && <Check className="ml-auto size-4 text-primary" />}
+
+                    {selected && (
+                      <Check className="ml-auto size-4 text-primary" />
+                    )}
                   </button>
                 )
               })}
             </div>
           </CardContent>
+
           <CardFooter className="justify-between gap-3">
-            <Button variant="ghost" onClick={() => setStage('select')}>
+            <Button
+              variant="ghost"
+              disabled={submittingAssessment}
+              onClick={() => setStage('select')}
+            >
               <ArrowLeft data-icon="inline-start" />
               Exit assessment
             </Button>
+
             <div className="flex gap-2">
               {questionIndex > 0 && (
                 <Button
                   variant="outline"
+                  disabled={submittingAssessment}
                   onClick={() => setQuestionIndex((prev) => prev - 1)}
                 >
                   Previous
                 </Button>
               )}
+
               {questionIndex < activeQuestions.length - 1 ? (
-                <Button onClick={() => setQuestionIndex((prev) => prev + 1)}>
+                <Button
+                  disabled={submittingAssessment}
+                  onClick={() => setQuestionIndex((prev) => prev + 1)}
+                >
                   Next
                   <ArrowRight data-icon="inline-end" />
                 </Button>
               ) : (
                 <Button
-                  onClick={finalizeMcqSubmission}
-                  disabled={answeredCount < activeQuestions.length}
+                  onClick={() => void finalizeMcqSubmission()}
+                  disabled={submittingAssessment}
                 >
-                  Submit assessment ({liveMcqScore}% preview)
+                  {submittingAssessment ? 'Submitting...' : 'Submit assessment'}
                   <Send data-icon="inline-end" />
                 </Button>
               )}
             </div>
           </CardFooter>
         </Card>
+
         <Card className="h-fit">
           <CardHeader>
             <CardTitle className="text-base">Assessment rules</CardTitle>
             <CardDescription>Scoring & verification</CardDescription>
           </CardHeader>
+
           <CardContent className="flex flex-col gap-4 text-sm text-muted-foreground">
             <p className="flex gap-2">
               <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-success" />
-              Pass mark is {PASS_MARK}% or higher.
+              Pass mark is {passMark}% or higher.
             </p>
+
             <p className="flex gap-2">
               <Clock3 className="mt-0.5 size-4 shrink-0 text-primary" />
-              Timer is set to 5 minutes; unanswered questions count as incorrect on timeout.
+              Timer is set to {Math.floor(secondsLeft / 60)}:
+              {String(secondsLeft % 60).padStart(2, '0')} remaining.
+              Unanswered questions count as incorrect on timeout.
             </p>
+
             <p className="flex gap-2">
               <ShieldCheck className="mt-0.5 size-4 shrink-0 text-primary" />
-              Passing generates a verification badge and updates your history automatically.
+              Passing generates a verification badge and updates your history.
             </p>
           </CardContent>
         </Card>
@@ -355,6 +531,7 @@ function AssessmentSelection({
   mode,
   setMode,
   onStart,
+  loading,
 }: {
   skillId: SkillId
   setSkillId: (value: SkillId) => void
@@ -363,6 +540,7 @@ function AssessmentSelection({
   mode: AssessmentMode
   setMode: (value: AssessmentMode) => void
   onStart: () => void
+  loading: boolean
 }) {
   return (
     <div className="flex flex-col gap-6">
@@ -376,6 +554,7 @@ function AssessmentSelection({
           </Badge>
         }
       />
+
       <Alert>
         <Lightbulb />
         <AlertTitle>Verification is not a gate</AlertTitle>
@@ -383,12 +562,16 @@ function AssessmentSelection({
           You can still offer mentorship without verification, while scoring {PASS_MARK}% or higher issues a verified skill badge recorded in your history.
         </AlertDescription>
       </Alert>
+
       <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
         <Card>
           <CardHeader>
             <CardTitle>Start an assessment</CardTitle>
-            <CardDescription>Select a skill, proficiency tier, and evaluation mode.</CardDescription>
+            <CardDescription>
+              Select a skill, proficiency tier, and evaluation mode.
+            </CardDescription>
           </CardHeader>
+
           <CardContent className="flex flex-col gap-6">
             <label className="flex flex-col gap-2 text-sm font-medium">
               Skill
@@ -404,17 +587,22 @@ function AssessmentSelection({
                 ))}
               </select>
             </label>
+
             <div className="flex flex-col gap-2">
               <span className="text-sm font-medium">Difficulty</span>
+
               <div className="grid grid-cols-3 gap-2">
-                {(['Beginner', 'Intermediate', 'Advanced'] as ProficiencyLevel[]).map((item) => (
+                {(
+                  ['Beginner', 'Intermediate', 'Advanced'] as ProficiencyLevel[]
+                ).map((item) => (
                   <button
                     key={item}
                     type="button"
                     onClick={() => setLevel(item)}
                     className={cn(
                       'rounded-lg border p-3 text-left text-sm transition-colors hover:bg-muted',
-                      level === item && 'border-primary bg-primary/5 ring-2 ring-primary/20'
+                      level === item &&
+                        'border-primary bg-primary/5 ring-2 ring-primary/20'
                     )}
                   >
                     <span className="block font-medium">{item}</span>
@@ -429,15 +617,17 @@ function AssessmentSelection({
                 ))}
               </div>
             </div>
+
             <div className="flex flex-col gap-2">
               <span className="text-sm font-medium">Assessment format</span>
+
               <div className="grid gap-2 sm:grid-cols-2">
                 {(
                   [
                     {
                       id: 'mcq',
                       title: 'Knowledge check',
-                      detail: '5 timed technical multiple-choice questions',
+                      detail: 'Timed technical multiple-choice questions',
                       icon: Terminal,
                     },
                     {
@@ -454,30 +644,40 @@ function AssessmentSelection({
                     onClick={() => setMode(item.id)}
                     className={cn(
                       'flex items-start gap-3 rounded-lg border p-3 text-left transition-colors hover:bg-muted',
-                      mode === item.id && 'border-primary bg-primary/5 ring-2 ring-primary/20'
+                      mode === item.id &&
+                        'border-primary bg-primary/5 ring-2 ring-primary/20'
                     )}
                   >
                     <item.icon className="mt-0.5 size-5 text-primary" />
                     <span>
-                      <span className="block text-sm font-medium text-foreground">{item.title}</span>
-                      <span className="mt-1 block text-xs text-muted-foreground">{item.detail}</span>
+                      <span className="block text-sm font-medium text-foreground">
+                        {item.title}
+                      </span>
+                      <span className="mt-1 block text-xs text-muted-foreground">
+                        {item.detail}
+                      </span>
                     </span>
                   </button>
                 ))}
               </div>
             </div>
           </CardContent>
+
           <CardFooter>
-            <Button onClick={onStart}>
-              Begin {mode === 'mcq' ? 'knowledge check' : 'practical challenge'}
-              <ArrowRight data-icon="inline-end" />
+            <Button onClick={onStart} disabled={loading}>
+              {loading
+                ? 'Loading assessment...'
+                : `Begin ${mode === 'mcq' ? 'knowledge check' : 'practical challenge'}`}
+              {!loading && <ArrowRight data-icon="inline-end" />}
             </Button>
           </CardFooter>
         </Card>
+
         <Card>
           <CardHeader>
             <CardTitle className="text-base">How eligibility works</CardTitle>
           </CardHeader>
+
           <CardContent className="flex flex-col gap-4">
             <div className="flex gap-3">
               <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-secondary text-xs font-semibold text-primary">
@@ -487,6 +687,7 @@ function AssessmentSelection({
                 Pick the skill and level you want to verify.
               </p>
             </div>
+
             <div className="flex gap-3">
               <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-secondary text-xs font-semibold text-primary">
                 2
@@ -495,6 +696,7 @@ function AssessmentSelection({
                 Score {PASS_MARK}% or higher to unlock your verification badge.
               </p>
             </div>
+
             <div className="flex gap-3">
               <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-secondary text-xs font-semibold text-primary">
                 3
@@ -534,6 +736,7 @@ function PracticalAssessment({
   onBack: () => void
 }) {
   const challenge = PRACTICAL_CHALLENGES.default
+
   return (
     <div className="flex flex-col gap-6">
       <PageHeader
@@ -546,6 +749,7 @@ function PracticalAssessment({
           </Badge>
         }
       />
+
       <Alert>
         <AlertCircle />
         <AlertTitle>Standalone evaluation mode</AlertTitle>
@@ -553,19 +757,23 @@ function PracticalAssessment({
           Sample test execution runs locally in the workspace and records your attempt score automatically upon submission.
         </AlertDescription>
       </Alert>
+
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
         <Card>
           <CardHeader>
             <CardTitle>{challenge.title}</CardTitle>
             <CardDescription>{challenge.prompt}</CardDescription>
           </CardHeader>
+
           <CardContent className="flex flex-col gap-4">
             <div className="flex items-center justify-between rounded-md bg-muted p-3 text-xs">
               <span>Language</span>
               <select
                 aria-label="Programming language"
                 value={language}
-                onChange={(e) => onLanguageChange(e.target.value as CodeLang)}
+                onChange={(e) =>
+                  onLanguageChange(e.target.value as CodeLang)
+                }
                 className="rounded border bg-background px-2 py-1"
               >
                 <option value="Java">Java</option>
@@ -573,6 +781,7 @@ function PracticalAssessment({
                 <option value="C++">C++</option>
               </select>
             </div>
+
             <textarea
               aria-label="Code editor"
               value={code}
@@ -580,22 +789,26 @@ function PracticalAssessment({
               spellCheck={false}
               className="min-h-72 w-full resize-y rounded-lg border bg-slate-950 p-4 font-mono text-sm leading-relaxed text-slate-100 outline-none focus-visible:ring-2 focus-visible:ring-ring"
             />
+
             {output && (
               <div className="rounded-lg border border-success/30 bg-success/10 p-3 font-mono text-xs text-success">
                 {output}
               </div>
             )}
           </CardContent>
+
           <CardFooter className="justify-between">
             <Button variant="ghost" onClick={onBack}>
               <ArrowLeft data-icon="inline-start" />
               Back
             </Button>
+
             <div className="flex gap-2">
               <Button variant="outline" onClick={onRunCode}>
                 <Play data-icon="inline-start" />
                 Run code
               </Button>
+
               <Button onClick={onSubmit}>
                 Submit challenge
                 <Send data-icon="inline-end" />
@@ -603,22 +816,31 @@ function PracticalAssessment({
             </div>
           </CardFooter>
         </Card>
+
         <Card className="h-fit">
           <CardHeader>
             <CardTitle className="text-base">Problem details</CardTitle>
           </CardHeader>
+
           <CardContent className="flex flex-col gap-4 text-sm">
             <div>
               <p className="font-medium">Sample input</p>
-              <code className="mt-1 block rounded bg-muted p-2 text-xs">{challenge.sampleInput}</code>
+              <code className="mt-1 block rounded bg-muted p-2 text-xs">
+                {challenge.sampleInput}
+              </code>
             </div>
+
             <div>
               <p className="font-medium">Sample output</p>
-              <code className="mt-1 block rounded bg-muted p-2 text-xs">{challenge.sampleOutput}</code>
+              <code className="mt-1 block rounded bg-muted p-2 text-xs">
+                {challenge.sampleOutput}
+              </code>
             </div>
+
             <Separator />
+
             <p className="text-muted-foreground">
-              Pass mark is {PASS_MARK}%. Your attempt and verification badge status are saved immediately.
+              Pass mark is {PASS_MARK}%. Your practical attempt currently uses local placeholder scoring.
             </p>
           </CardContent>
         </Card>
@@ -631,25 +853,25 @@ function AssessmentResults({
   skill,
   level,
   score,
+  passed,
+  passMark,
   mode,
   badge,
   topicResults,
-  questions,
-  answers,
+  reviewQuestions,
   onRetake,
 }: {
   skill: (typeof SKILLS)[number]
   level: ProficiencyLevel
   score: number
+  passed: boolean
+  passMark: number
   mode: AssessmentMode
   badge?: VerificationBadge
   topicResults: { topic: string; passed: boolean }[]
-  questions: AssessmentQuestion[]
-  answers: Record<number, number>
+  reviewQuestions: McqReviewQuestion[]
   onRetake: () => void
 }) {
-  const passed = hasPassedAssessment(score)
-
   return (
     <div className="mx-auto flex w-full max-w-4xl flex-col gap-6">
       <PageHeader
@@ -662,7 +884,13 @@ function AssessmentResults({
           </Button>
         }
       />
-      <Card className={cn('border-2', passed ? 'border-success/30' : 'border-warning/40')}>
+
+      <Card
+        className={cn(
+          'border-2',
+          passed ? 'border-success/30' : 'border-warning/40'
+        )}
+      >
         <CardContent className="flex flex-col items-center gap-4 py-10 text-center">
           <span
             className={cn(
@@ -672,25 +900,39 @@ function AssessmentResults({
                 : 'bg-warning/15 text-warning-foreground'
             )}
           >
-            {passed ? <CheckCircle2 className="size-7" /> : <XCircle className="size-7" />}
+            {passed ? (
+              <CheckCircle2 className="size-7" />
+            ) : (
+              <XCircle className="size-7" />
+            )}
           </span>
+
           <div>
             <h2 className="text-2xl font-semibold">
               {passed ? 'Verification badge earned' : 'Below passing threshold'}
             </h2>
+
             <p className="mt-1 text-muted-foreground">
               {passed
-                ? `You scored ${score}% (≥ ${PASS_MARK}%) for ${skill.name} (${level}).`
-                : `You scored ${score}%. A minimum of ${PASS_MARK}% is required to earn verification.`}
+                ? `You scored ${score}% (≥ ${passMark}%) for ${skill.name} (${level}).`
+                : `You scored ${score}%. A minimum of ${passMark}% is required to earn verification.`}
             </p>
           </div>
-          <div className="text-5xl font-semibold tracking-tight text-foreground">{score}%</div>
+
+          <div className="text-5xl font-semibold tracking-tight text-foreground">
+            {score}%
+          </div>
+
           <div className="flex flex-wrap items-center justify-center gap-2">
             <Badge variant={passed ? 'default' : 'secondary'}>
               {passed ? 'Passed' : 'Needs a retake'}
             </Badge>
+
             {badge && (
-              <Badge variant="outline" className="border-success/40 text-success">
+              <Badge
+                variant="outline"
+                className="border-success/40 text-success"
+              >
                 <Award data-icon="inline-start" />
                 Badge: {badge.badgeCode}
               </Badge>
@@ -703,11 +945,17 @@ function AssessmentResults({
         <Card>
           <CardHeader>
             <CardTitle className="text-base">Topic-wise breakdown</CardTitle>
-            <CardDescription>Strengths and areas to review.</CardDescription>
+            <CardDescription>
+              Strengths and areas to review.
+            </CardDescription>
           </CardHeader>
+
           <CardContent className="flex flex-col gap-4">
             {topicResults.map((item, idx) => (
-              <div key={`${item.topic}-${idx}`} className="flex items-center justify-between gap-3 text-sm">
+              <div
+                key={`${item.topic}-${idx}`}
+                className="flex items-center justify-between gap-3 text-sm"
+              >
                 <span className="flex items-center gap-2">
                   <span
                     className={cn(
@@ -717,10 +965,16 @@ function AssessmentResults({
                         : 'bg-destructive/10 text-destructive'
                     )}
                   >
-                    {item.passed ? <Check className="size-3" /> : <XCircle className="size-3" />}
+                    {item.passed ? (
+                      <Check className="size-3" />
+                    ) : (
+                      <XCircle className="size-3" />
+                    )}
                   </span>
+
                   {item.topic}
                 </span>
+
                 <span className="text-xs text-muted-foreground">
                   {item.passed ? 'Strong' : 'Review'}
                 </span>
@@ -733,48 +987,75 @@ function AssessmentResults({
           <CardHeader>
             <CardTitle className="text-base">Verification record</CardTitle>
           </CardHeader>
+
           <CardContent className="flex flex-col gap-3 text-sm text-muted-foreground">
             <p>
-              Your score, pass/fail status, and any newly minted badge have been saved to your assessment history.
+              Your score, pass/fail status, and any earned badge are saved to your assessment history.
             </p>
+
             <p>
               Teaching ratings remain separate and track completed learner sessions.
             </p>
-            <Button render={<a href="/verification" />} nativeButton={false}>
-              View verification badges & history
+
+            <Button
+              render={<a href="/verification" />}
+              nativeButton={false}
+            >
+              View verification badges &amp; history
               <ArrowRight data-icon="inline-end" />
             </Button>
           </CardContent>
         </Card>
       </div>
 
-      {mode === 'mcq' && questions.length > 0 && (
+      {mode === 'mcq' && reviewQuestions.length > 0 && (
         <Card>
           <CardHeader>
             <CardTitle className="text-base">Answer review</CardTitle>
-            <CardDescription>Explanations for each item in this attempt.</CardDescription>
+            <CardDescription>
+              Correct answers and explanations for this attempt.
+            </CardDescription>
           </CardHeader>
+
           <CardContent className="flex flex-col gap-4">
-            {questions.map((q, idx) => {
-              const userPick = answers[idx]
-              const isCorrect = userPick === q.answer
-              return (
-                <div key={q.id} className="rounded-lg border p-4 text-sm">
-                  <div className="flex items-start justify-between gap-2 font-medium">
-                    <span>
-                      {idx + 1}. {q.prompt}
-                    </span>
-                    <Badge variant={isCorrect ? 'default' : 'secondary'}>
-                      {isCorrect ? 'Correct' : 'Incorrect'}
-                    </Badge>
-                  </div>
-                  <p className="mt-2 text-xs text-muted-foreground">
-                    Correct answer: <span className="font-medium text-foreground">{q.options[q.answer]}</span>
-                  </p>
-                  <p className="mt-1 text-xs text-muted-foreground">{q.explanation}</p>
+            {reviewQuestions.map((question, idx) => (
+              <div
+                key={question.id}
+                className="rounded-lg border p-4 text-sm"
+              >
+                <div className="flex items-start justify-between gap-2 font-medium">
+                  <span>
+                    {idx + 1}. {question.prompt}
+                  </span>
+
+                  <Badge
+                    variant={question.isCorrect ? 'default' : 'secondary'}
+                  >
+                    {question.isCorrect ? 'Correct' : 'Incorrect'}
+                  </Badge>
                 </div>
-              )
-            })}
+
+                <p className="mt-2 text-xs text-muted-foreground">
+                  Your answer:{' '}
+                  <span className="font-medium text-foreground">
+                    {question.selectedOption >= 0
+                      ? question.options[question.selectedOption]
+                      : 'Not answered'}
+                  </span>
+                </p>
+
+                <p className="mt-1 text-xs text-muted-foreground">
+                  Correct answer:{' '}
+                  <span className="font-medium text-foreground">
+                    {question.options[question.correctOption]}
+                  </span>
+                </p>
+
+                <p className="mt-2 text-xs text-muted-foreground">
+                  {question.explanation}
+                </p>
+              </div>
+            ))}
           </CardContent>
         </Card>
       )}

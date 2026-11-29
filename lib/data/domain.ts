@@ -59,3 +59,52 @@ export interface PersistedAssessmentState {
 
 export const ASSESSMENT_PASS_THRESHOLD = 70
 export const DEFAULT_MCQ_DURATION_SECONDS = 300
+
+export const PRACTICAL_CHALLENGES: Record<string, PracticalChallenge> = {
+  default: {
+    id: 'default-factorial',
+    skillId: 'java',
+    level: 'Beginner',
+    title: 'Calculate the Factorial',
+    prompt:
+      'Write a program that reads a positive integer N and calculates its factorial. The factorial of N is the product of all positive integers from 1 to N.',
+    sampleInput: '5',
+    sampleOutput: '120',
+    starterCode: {
+      Java: `import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+
+        // Write your code here
+
+    }
+}`,
+      Python: `n = int(input())
+
+# Write your code here
+`,
+      'C++': `#include <iostream>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    // Write your code here
+
+    return 0;
+}`,
+    },
+    simulatedPassScore: 85,
+    rubricTopics: [
+      'Input handling',
+      'Loop implementation',
+      'Factorial calculation',
+      'Correct output',
+    ],
+  },
+}
