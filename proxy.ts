@@ -45,6 +45,7 @@ export async function proxy(request: NextRequest) {
     request.nextUrl.pathname.startsWith('/schedule') ||
     request.nextUrl.pathname.startsWith('/messages') ||
     request.nextUrl.pathname.startsWith('/matches') ||
+    request.nextUrl.pathname.startsWith('/explore') ||
     request.nextUrl.pathname.startsWith('/verification') ||
     request.nextUrl.pathname.startsWith('/settings') ||
     request.nextUrl.pathname.startsWith('/admin')

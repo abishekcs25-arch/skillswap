@@ -17,11 +17,12 @@ import { UserAvatar } from '@/components/shared/user-avatar'
 import { otherPartyId } from '@/lib/data/exchanges'
 import { buildConversations, conversationIdFor, MAX_MESSAGE_LENGTH, type ChatMessage, type Conversation } from '@/lib/data/messages'
 import { actions, useAppState } from '@/lib/data/store'
-import { CURRENT_USER, getUser } from '@/lib/data/users'
+import { currentUser, currentUserId, getUser } from '@/lib/data/store'
 import { formatClock, formatDayLabel, formatStamp } from '@/lib/format'
 import { useNow } from '@/hooks/use-now'
 
-const ME = CURRENT_USER.id
+// The signed-in member; the store only renders these pages once it has loaded.
+const me = () => currentUserId()
 
 export function MessagesPage() {
   const { state, ready } = useAppState()
@@ -32,17 +33,17 @@ export function MessagesPage() {
   const [query, setQuery] = useState('')
 
   const conversations = useMemo(
-    () => buildConversations(state.messages, state.exchanges, ME, state.lastRead),
+    () => buildConversations(state.messages, state.exchanges, me(), state.lastRead),
     [state.messages, state.exchanges, state.lastRead],
   )
 
   // Open the conversation named in the URL (?with=<partner id>), otherwise the most recent one.
-  const requestedId = requestedPartner ? conversationIdFor(ME, requestedPartner) : null
+  const requestedId = requestedPartner ? conversationIdFor(me(), requestedPartner) : null
   const activeId = [selectedId, requestedId].find((id) => id && conversations.some((c) => c.id === id)) ?? conversations[0]?.id ?? null
   const active = conversations.find((c) => c.id === activeId) ?? null
   const activeUnread = active?.unread ?? 0
   const bookingExchange = active
-    ? state.exchanges.find((e) => e.status === 'accepted' && (e.initiatorId === ME || e.respondentId === ME) && otherPartyId(e, ME) === active.partnerId)
+    ? state.exchanges.find((e) => e.status === 'accepted' && (e.initiatorId === me() || e.respondentId === me()) && otherPartyId(e, me()) === active.partnerId)
     : undefined
 
   useEffect(() => {
@@ -108,7 +109,7 @@ function ConversationRow({ conversation, selected, now, onSelect }: { conversati
           {last && <span className="shrink-0 text-[11px] text-muted-foreground">{formatStamp(new Date(last.sentAt), now)}</span>}
         </span>
         <span className="mt-1 flex items-center justify-between gap-2">
-          <span className="truncate text-xs text-muted-foreground">{last ? `${last.senderId === ME ? 'You: ' : ''}${last.body}` : 'No messages yet. Say hello!'}</span>
+          <span className="truncate text-xs text-muted-foreground">{last ? `${last.senderId === me() ? 'You: ' : ''}${last.body}` : 'No messages yet. Say hello!'}</span>
           {conversation.unread > 0 && <Badge className="size-5 justify-center rounded-full px-0 text-[10px]">{conversation.unread}</Badge>}
         </span>
         <span className="mt-1 block truncate text-[11px] text-primary">{conversation.topic}</span>
@@ -170,7 +171,7 @@ function Thread({ conversation, messages, now, bookingExchangeId }: { conversati
           const day = formatDayLabel(sentAt, now)
           const showDay = day !== lastDay
           lastDay = day
-          const mine = message.senderId === ME
+          const mine = message.senderId === me()
           return (
             <div key={message.id} className="flex flex-col gap-4">
               {showDay && <div className="mx-auto flex items-center gap-3 text-xs text-muted-foreground"><Separator className="w-12" /><span>{day}</span><Separator className="w-12" /></div>}

@@ -29,7 +29,6 @@ import { SkillIcon } from '@/components/shared/skill-icon'
 import { PageHeader } from '@/components/shared/page-header'
 import {
   DEFAULT_MCQ_DURATION_SECONDS,
-  PRACTICAL_CHALLENGES,
   type AssessmentMode,
   type AssessmentQuestion,
   type VerificationBadge,
@@ -39,6 +38,7 @@ import {
   getQuestionsForAssessment,
   hasPassedAssessment,
   PASS_MARK,
+  PRACTICAL_CHALLENGES,
   recordAssessmentAttempt,
 } from '@/lib/data/assessments'
 import { SKILLS } from '@/lib/data/skills'

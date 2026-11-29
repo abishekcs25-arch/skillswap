@@ -16,9 +16,9 @@ export function Testimonials() {
           title="Loved by learners across India"
           description="Stories from students and professionals who swapped their way to new skills."
         />
-        <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
           {TESTIMONIALS.map((testimonial) => (
-            <li key={testimonial.id}>
+            <li key={testimonial.id} className="min-w-0">
               <Card className="h-full">
                 <CardContent className="flex flex-1 flex-col gap-4">
                   <Quote aria-hidden="true" className="size-5 text-primary/40" />
@@ -34,7 +34,7 @@ export function Testimonials() {
                       <span className="truncate text-xs text-muted-foreground">{testimonial.role}</span>
                     </div>
                   </div>
-                  <Badge variant="secondary" className="shrink-0">
+                  <Badge variant="secondary" className="max-w-[45%] shrink truncate">
                     {getSkill(testimonial.skillId).name}
                   </Badge>
                 </CardFooter>

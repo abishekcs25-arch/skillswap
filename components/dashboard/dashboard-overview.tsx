@@ -1,401 +1,271 @@
-
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useMemo } from 'react'
 import Link from 'next/link'
 import {
-  ArrowRight,
-  BookOpen,
-  CalendarDays,
-  CheckCircle2,
-  Clock3,
-  GraduationCap,
-  MessageSquare,
-  Plus,
-  Star,
-  UsersRound,
+  ArrowLeftRight, ArrowRight, BadgeCheck, CalendarDays, Clock3, Inbox, MessageSquare, Plus, Sparkles, Star, UsersRound,
 } from 'lucide-react'
-import { toast } from 'sonner'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import { Progress } from '@/components/ui/progress'
-import { Separator } from '@/components/ui/separator'
-import { PageHeader } from '@/components/shared/page-header'
+import { Skeleton } from '@/components/ui/skeleton'
+import { Rating } from '@/components/shared/rating'
 import { SkillIcon } from '@/components/shared/skill-icon'
-import { StatCard } from '@/components/shared/stat-card'
 import { UserAvatar } from '@/components/shared/user-avatar'
-import { getFirstName } from '@/lib/format'
-import { SKILLS } from '@/lib/data/skills'
-import { createClient } from '@/lib/supabase/client'
-import type { SkillId } from '@/lib/types'
+import { exchangesForUser, otherPartyId } from '@/lib/data/exchanges'
+import { findMatches } from '@/lib/data/matches'
+import { buildConversations } from '@/lib/data/messages'
+import { parseLocal, SESSION_MODE_LABEL } from '@/lib/data/schedule'
+import { getSkill } from '@/lib/data/skills'
+import { currentUser, getUser, otherMembers, useAppState } from '@/lib/data/store'
+import { formatWhen, getFirstName } from '@/lib/format'
+import { useNow } from '@/hooks/use-now'
+import { cn } from '@/lib/utils'
 
-type UserSkill = {
-  id: string
-  skill_id: string
-  skill_type: 'teach' | 'learn'
-  proficiency_level: string | null
-  desired_level: string | null
+function greeting(now: Date): string {
+  const hour = now.getHours()
+  return hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening'
 }
 
-type UserProfile = {
-  full_name: string | null
-  city: string | null
-  college: string | null
+/** A bento tile: calm card surface, mono eyebrow label, optional link in the corner. */
+function Tile({ label, href, linkLabel, className, children }: { label: string; href?: string; linkLabel?: string; className?: string; children: React.ReactNode }) {
+  return (
+    <section className={cn('flex min-w-0 flex-col gap-4 rounded-2xl border bg-card p-5 rise-in', className)}>
+      <div className="flex items-center justify-between gap-2">
+        <h2 className="eyebrow font-mono">{label}</h2>
+        {href && (
+          <Link href={href} className="inline-flex items-center gap-1 rounded-md text-xs font-medium text-primary outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50">
+            {linkLabel ?? 'View all'}<ArrowRight className="size-3.5" aria-hidden="true" />
+          </Link>
+        )}
+      </div>
+      {children}
+    </section>
+  )
 }
 
-const LEARNING = [
-  { id: 'ml' as const, name: 'Machine Learning', teacher: 'Ananya Reddy', progress: 38, next: 'Thu, 7:00 PM' },
-  { id: 'dsa' as const, name: 'Data Structures', teacher: 'Rohan Mehta', progress: 64, next: 'Sat, 6:30 PM' },
-]
-
-const TEACHING = [
-  { id: 'java' as const, name: 'Java', learners: 4, next: 'Tue, 8:00 PM' },
-  { id: 'dbms' as const, name: 'DBMS', learners: 2, next: 'Fri, 7:30 PM' },
-]
-
-const TEACHERS = [
-  { name: 'Ananya Reddy', headline: 'ML researcher · IIIT Hyderabad', skill: 'Machine Learning', id: 'ml' as const, rating: 4.9, match: 94 },
-  { name: 'Rohan Mehta', headline: 'SDE Intern · Pune', skill: 'Data Structures', id: 'dsa' as const, rating: 4.8, match: 89 },
-  { name: 'Sneha Kulkarni', headline: 'Data Analyst · Mumbai', skill: 'DBMS', id: 'dbms' as const, rating: 4.7, match: 82 },
-]
+function BigNumber({ value, caption }: { value: string | number; caption: string }) {
+  return (
+    <div className="mt-auto">
+      <p className="font-display text-5xl font-semibold tracking-tight tabular-nums">{value}</p>
+      <p className="mt-1 text-sm text-muted-foreground">{caption}</p>
+    </div>
+  )
+}
 
 export function DashboardOverview() {
-  const [profile, setProfile] = useState<UserProfile | null>(null)
-  const [skills, setSkills] = useState<UserSkill[]>([])
-  const [loading, setLoading] = useState(true)
+  const { state, ready } = useAppState()
+  const now = useNow()
 
-  useEffect(() => {
-    const fetchDashboardData = async () => {
-      try {
-        const supabase = createClient()
+  const data = useMemo(() => {
+    if (!ready) return null
+    const me = currentUser()
+    const mine = exchangesForUser(state.exchanges, me.id)
+    const received = mine.filter((e) => e.status === 'pending' && e.respondentId === me.id)
+    const active = mine.filter((e) => e.status === 'accepted')
+    const completedExchanges = mine.filter((e) => e.status === 'completed')
+    const mySessions = state.sessions.filter((s) => s.teacherId === me.id || s.learnerId === me.id)
+    const upcoming = mySessions
+      .filter((s) => s.status === 'scheduled' && parseLocal(s.startsAt) > now)
+      .sort((a, b) => a.startsAt.localeCompare(b.startsAt))
+    const completedSessions = mySessions.filter((s) => s.status === 'completed').length
+    const conversations = buildConversations(state.messages, state.exchanges, me.id, state.lastRead)
+    const unread = conversations.reduce((sum, c) => sum + c.unread, 0)
+    const matches = findMatches(me, otherMembers(state)).slice(0, 3)
+    const verified = me.teaches.filter((t) => t.verifiedLevels.length > 0)
+    const toReview = state.reviewsAvailable
+      ? completedExchanges.filter((e) => !state.reviews.some((r) => r.exchange_request_id === e.id && r.reviewer_id === me.id))
+      : []
+    return { me, received, active, completedExchanges, upcoming, completedSessions, conversations, unread, matches, verified, toReview }
+  }, [ready, state, now])
 
-        const {
-          data: { user },
-          error: authError,
-        } = await supabase.auth.getUser()
-
-        if (authError || !user) {
-          window.location.href = '/login'
-          return
-        }
-
-        const [
-          { data: profileData, error: profileError },
-          { data: skillsData, error: skillsError },
-        ] = await Promise.all([
-          supabase
-            .from('profiles')
-            .select('full_name, city, college')
-            .eq('id', user.id)
-            .single(),
-
-          supabase
-            .from('user_skills')
-            .select('id, skill_id, skill_type, proficiency_level, desired_level')
-            .eq('user_id', user.id),
-        ])
-
-        if (profileError) throw profileError
-        if (skillsError) throw skillsError
-
-        setProfile(profileData)
-        setSkills((skillsData ?? []) as UserSkill[])
-      } catch (error) {
-        console.error('Dashboard loading error:', error)
-        toast.error('Could not load your dashboard data.')
-      } finally {
-        setLoading(false)
-      }
-    }
-
-    void fetchDashboardData()
-  }, [])
-
-  const showToast = (message: string) => toast.success(message)
-
-  const teachingSkills = skills.filter(
-    (skill) => skill.skill_type === 'teach'
-  )
-
-  const learningSkills = skills.filter(
-    (skill) => skill.skill_type === 'learn'
-  )
-
-  const getSkillName = (id: string) =>
-    SKILLS.find((skill) => skill.id === id)?.name ?? id
-
-  const getValidSkillId = (id: string) =>
-    SKILLS.some((skill) => skill.id === id) ? id as SkillId : null
+  if (!data) return <DashboardSkeleton />
+  const { me, received, active, upcoming, completedSessions, conversations, unread, matches, verified, toReview } = data
+  const next = upcoming[0]
+  const nextPartner = next ? getUser(next.teacherId === me.id ? next.learnerId : next.teacherId) : undefined
+  const teach = me.teaches[0]
+  const learn = me.learns[0]
+  const profileIncomplete = me.teaches.length === 0 && me.learns.length === 0
 
   return (
-    <div className="flex flex-col gap-8">
-      <PageHeader
-        title={
-          loading
-            ? 'Loading dashboard...'
-            : `Good morning, ${getFirstName(profile?.full_name || 'User')}`
-        }
-        description="Here is what is happening across your learning and teaching exchanges."
-        actions={
-          <>
-            <Button variant="outline" render={<Link href="/explore" />} nativeButton={false}>
-              Find a skill
+    <div className="flex flex-col gap-6">
+      {/* Hero: Iventions-style colour block with the swap as the headline. */}
+      <section className="relative overflow-hidden rounded-3xl bg-lavender p-6 text-lavender-foreground md:p-8 rise-in">
+        <div aria-hidden="true" className="absolute -top-24 -right-16 size-72 rotate-12 rounded-[3rem] bg-sand/70" />
+        <div className="relative flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <div className="flex max-w-2xl flex-col gap-3">
+            <p className="eyebrow !text-lavender-foreground/70">{greeting(now)}, {getFirstName(me.name)}</p>
+            <h1 className="font-display text-3xl leading-[1.05] font-semibold text-balance md:text-5xl">
+              {teach && learn
+                ? <>Teach {getSkill(teach.skillId).name}. Learn {getSkill(learn.skillId).name}.</>
+                : profileIncomplete ? 'Add your skills to start swapping.' : 'Your swaps, all in one place.'}
+            </h1>
+            <p className="text-sm text-lavender-foreground/80 md:text-base">
+              {received.length > 0
+                ? `${received.length} ${received.length === 1 ? 'person wants' : 'people want'} to learn from you.`
+                : next ? `Next session ${formatWhen(parseLocal(next.startsAt), now)}.` : 'Find a partner whose skills fit yours.'}
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <Button size="lg" className="border-2 border-ink bg-lime text-lime-foreground shadow-hard hover:bg-lime/90" render={<Link href={profileIncomplete ? '/my-skills' : '/matches'} />} nativeButton={false}>
+              {profileIncomplete ? <><Plus data-icon="inline-start" />Add skills</> : <><Sparkles data-icon="inline-start" />Find a partner</>}
             </Button>
-            <Button render={<Link href="/my-skills" />} nativeButton={false}>
-              <Plus data-icon="inline-start" />
-              Add a skill
-            </Button>
-          </>
-        }
-      />
+            <Button size="lg" variant="ghost" className="text-lavender-foreground hover:bg-lavender-foreground/10" render={<Link href="/explore" />} nativeButton={false}>Explore</Button>
+          </div>
+        </div>
+      </section>
 
+      {/* Bento grid */}
+      <div className="grid auto-rows-[minmax(0,auto)] grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <Tile label="Next session" href="/schedule" linkLabel="Schedule" className="sm:col-span-2 lg:row-span-2">
+          {next ? (
+            <div className="flex flex-1 flex-col gap-5">
+              <div className="flex items-center gap-3">
+                <SkillIcon skillId={next.skillId} />
+                <div className="min-w-0">
+                  <p className="truncate font-display text-2xl font-semibold">{next.title || getSkill(next.skillId).name}</p>
+                  <p className="text-sm text-muted-foreground">{next.teacherId === me.id ? 'You teach' : 'You learn'} · {SESSION_MODE_LABEL[next.mode]} · {next.durationMinutes} min</p>
+                </div>
+              </div>
+              <div className="flex items-center gap-2 rounded-xl bg-secondary p-4 text-secondary-foreground">
+                <Clock3 className="size-5 shrink-0" aria-hidden="true" />
+                <span className="font-display text-xl font-semibold">{formatWhen(parseLocal(next.startsAt), now)}</span>
+              </div>
+              {nextPartner && (
+                <div className="flex items-center gap-3">
+                  <UserAvatar name={nextPartner.name} className="size-9" />
+                  <div className="min-w-0 flex-1"><p className="truncate text-sm font-medium">{nextPartner.name}</p><p className="truncate text-xs text-muted-foreground">{nextPartner.headline}</p></div>
+                  <Button variant="outline" size="sm" render={<Link href={`/messages?with=${nextPartner.id}`} />} nativeButton={false}><MessageSquare data-icon="inline-start" />Message</Button>
+                </div>
+              )}
+              {upcoming.length > 1 && <p className="mt-auto text-xs text-muted-foreground">+{upcoming.length - 1} more booked</p>}
+            </div>
+          ) : (
+            <EmptyTile icon={CalendarDays} text={active.length ? 'No session booked yet. Pick a time with your partner.' : 'Once a request is accepted you can book sessions here.'} href={active.length ? '/schedule' : '/matches'} cta={active.length ? 'Book a session' : 'Find a partner'} />
+          )}
+        </Tile>
+
+        <Tile label="Requests" href="/exchanges" linkLabel="Open">
+          <BigNumber value={received.length} caption={received.length === 1 ? 'waiting for your reply' : 'waiting for your reply'} />
+          {received[0] && <p className="truncate text-xs text-muted-foreground">Latest from {getUser(received[0].initiatorId)?.name ?? 'a student'}</p>}
+        </Tile>
+
+        <Tile label="Messages" href="/messages" linkLabel="Inbox">
+          <BigNumber value={unread} caption={unread === 1 ? 'unread message' : 'unread messages'} />
+          <p className="truncate text-xs text-muted-foreground">{conversations.length} {conversations.length === 1 ? 'conversation' : 'conversations'}</p>
+        </Tile>
+
+        <Tile label="Active swaps" href="/exchanges">
+          <BigNumber value={active.length} caption={`${completedSessions} ${completedSessions === 1 ? 'session' : 'sessions'} completed`} />
+        </Tile>
+
+        <Tile label="Your rating">
+          <BigNumber value={me.reviewCount ? me.rating.toFixed(1) : '—'} caption={me.reviewCount ? `from ${me.reviewCount} ${me.reviewCount === 1 ? 'review' : 'reviews'}` : 'No reviews yet'} />
+          {toReview.length > 0 && (
+            <Link href="/exchanges" className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline"><Star className="size-3.5" aria-hidden="true" />Rate {toReview.length} past {toReview.length === 1 ? 'partner' : 'partners'}</Link>
+          )}
+        </Tile>
+
+        <Tile label="Top matches" href="/matches" linkLabel="All matches" className="sm:col-span-2">
+          {matches.length === 0 ? (
+            <EmptyTile icon={UsersRound} text={me.learns.length ? 'No one teaches your learning skills yet. Check back as more students join.' : 'Add a skill you want to learn to see matches.'} href={me.learns.length ? '/explore' : '/my-skills'} cta={me.learns.length ? 'Explore members' : 'Add a learning goal'} />
+          ) : (
+            <ul className="flex flex-col divide-y">
+              {matches.map((match) => (
+                <li key={match.id} className="flex items-center gap-3 py-2.5 first:pt-0 last:pb-0">
+                  <UserAvatar name={match.partner.name} className="size-9" />
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-sm font-medium">{match.partner.name}</p>
+                    <p className="truncate text-xs text-muted-foreground">
+                      Teaches {getSkill(match.learnSkillId).name}{match.reciprocal ? ` · wants ${getSkill(match.reciprocal.skillId).name}` : ''}
+                    </p>
+                  </div>
+                  <Rating value={match.partner.rating} reviewCount={match.partner.reviewCount} className="hidden sm:inline-flex" />
+                  <Badge className="bg-secondary text-secondary-foreground tabular-nums">{match.score}%</Badge>
+                </li>
+              ))}
+            </ul>
+          )}
+        </Tile>
+
+        <Tile label="You teach" href="/my-skills" linkLabel="Edit" className="sm:col-span-1 lg:col-span-1">
+          {me.teaches.length === 0 ? <EmptyTile icon={Plus} text="Nothing yet." href="/my-skills" cta="Add a skill" compact /> : (
+            <ul className="flex flex-col gap-2">
+              {me.teaches.slice(0, 4).map((item) => (
+                <li key={item.skillId} className="flex items-center gap-2 text-sm">
+                  <SkillIcon skillId={item.skillId} size="sm" />
+                  <span className="flex-1 truncate font-medium">{getSkill(item.skillId).name}</span>
+                  {item.verifiedLevels.length > 0 ? <BadgeCheck className="size-4 text-success" aria-label="Verified" /> : <span className="text-xs text-muted-foreground">{item.selfDeclaredLevel}</span>}
+                </li>
+              ))}
+            </ul>
+          )}
+        </Tile>
+
+        <Tile label="You learn" href="/my-skills" linkLabel="Edit">
+          {me.learns.length === 0 ? <EmptyTile icon={Plus} text="Nothing yet." href="/my-skills" cta="Add a goal" compact /> : (
+            <ul className="flex flex-col gap-2">
+              {me.learns.slice(0, 4).map((item) => (
+                <li key={item.skillId} className="flex items-center gap-2 text-sm">
+                  <SkillIcon skillId={item.skillId} size="sm" />
+                  <span className="flex-1 truncate font-medium">{getSkill(item.skillId).name}</span>
+                  <span className="text-xs text-muted-foreground">→ {item.desiredLevel}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </Tile>
+
+        <Tile label="Verification" href="/verification" linkLabel="Badges" className="sm:col-span-2 lg:col-span-2">
+          <div className="flex flex-1 flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <p className="font-display text-3xl font-semibold">{verified.length} of {me.teaches.length || 0}</p>
+              <p className="text-sm text-muted-foreground">teaching skills verified by assessment</p>
+            </div>
+            <Button variant="outline" render={<Link href="/assessments" />} nativeButton={false}><BadgeCheck data-icon="inline-start" />Take an assessment</Button>
+          </div>
+        </Tile>
+      </div>
+
+      {received.length > 0 && (
+        <section className="flex flex-col gap-3 rounded-2xl border bg-card p-5">
+          <div className="flex items-center justify-between"><h2 className="eyebrow">Waiting for you</h2><Link href="/exchanges" className="text-xs font-medium text-primary hover:underline">Respond in Exchanges</Link></div>
+          <ul className="grid gap-3 md:grid-cols-2">
+            {received.slice(0, 4).map((exchange) => {
+              const from = getUser(otherPartyId(exchange, me.id))
+              return (
+                <li key={exchange.id} className="flex items-center gap-3 rounded-xl bg-muted/50 p-3">
+                  <Inbox className="size-4 shrink-0 text-primary" aria-hidden="true" />
+                  <p className="min-w-0 flex-1 truncate text-sm"><span className="font-medium">{from?.name ?? 'A student'}</span> wants to learn {getSkill(exchange.learnSkillId).name}{exchange.offerSkillId ? <> <ArrowLeftRight className="inline size-3" aria-label="in exchange for" /> {getSkill(exchange.offerSkillId).name}</> : null}</p>
+                </li>
+              )
+            })}
+          </ul>
+        </section>
+      )}
+
+      {state.loadError && <p className="text-sm text-destructive" role="alert">Some data could not be refreshed: {state.loadError}</p>}
+    </div>
+  )
+}
+
+function EmptyTile({ icon: Icon, text, href, cta, compact }: { icon: typeof Plus; text: string; href: string; cta: string; compact?: boolean }) {
+  return (
+    <div className={cn('flex flex-1 flex-col items-start justify-end gap-3', !compact && 'min-h-32')}>
+      <Icon className="size-6 text-muted-foreground" aria-hidden="true" />
+      <p className="text-sm text-muted-foreground">{text}</p>
+      <Button variant="outline" size="sm" render={<Link href={href} />} nativeButton={false}>{cta}</Button>
+    </div>
+  )
+}
+
+function DashboardSkeleton() {
+  return (
+    <div className="flex flex-col gap-6">
+      <Skeleton className="h-52 rounded-3xl" />
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <StatCard
-          label="Skills learning"
-          value={loading ? '—' : String(learningSkills.length)}
-          hint="Your selected learning skills"
-          icon={BookOpen}
-        />
-        <StatCard
-          label="Skills teaching"
-          value={loading ? '—' : String(teachingSkills.length)}
-          hint="Your selected teaching skills"
-          icon={GraduationCap}
-        />
-        <StatCard
-          label="Verified levels"
-          value="—"
-          hint="Verification data not connected"
-          icon={CheckCircle2}
-        />
-        <StatCard
-          label="Completed sessions"
-          value="—"
-          hint="Session data not connected"
-          icon={UsersRound}
-        />
+        <Skeleton className="h-72 rounded-2xl sm:col-span-2 lg:row-span-2" />
+        {[0, 1, 2, 3].map((i) => <Skeleton key={i} className="h-36 rounded-2xl" />)}
       </div>
-
-      <div className="grid gap-6 xl:grid-cols-[minmax(0,1.3fr)_minmax(320px,0.7fr)]">
-        <Card>
-          <CardHeader className="flex-row items-start justify-between gap-4">
-            <div>
-              <CardTitle>Skills you are learning</CardTitle>
-              <CardDescription>Your selected learning skills.</CardDescription>
-            </div>
-            <Button variant="ghost" size="sm" render={<Link href="/my-skills" />} nativeButton={false}>
-              View all
-              <ArrowRight data-icon="inline-end" />
-            </Button>
-          </CardHeader>
-
-          <CardContent className="flex flex-col gap-5">
-            {loading ? (
-              <p className="text-sm text-muted-foreground">Loading your skills...</p>
-            ) : learningSkills.length === 0 ? (
-              <p className="text-sm text-muted-foreground">
-                You haven't selected any skills to learn yet.
-              </p>
-            ) : (
-              learningSkills.map((item) => {
-                const skillId = getValidSkillId(item.skill_id)
-                if (!skillId) return null
-
-                return (
-                  <div key={item.id} className="flex items-center gap-3 rounded-lg border p-3">
-                    <SkillIcon skillId={skillId} />
-                    <div className="flex min-w-0 flex-1 flex-col gap-1">
-                      <span className="font-medium">
-                        {getSkillName(item.skill_id)}
-                      </span>
-                      <span className="text-xs text-muted-foreground">
-                        Current level: {item.proficiency_level ?? 'Not specified'}
-                      </span>
-                      <span className="text-xs text-muted-foreground">
-                        Goal: {item.desired_level ?? 'Not specified'}
-                      </span>
-                    </div>
-                    <Badge variant="secondary">Learning</Badge>
-                  </div>
-                )
-              })
-            )}
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader>
-            <CardTitle>Upcoming sessions</CardTitle>
-            <CardDescription>Your next exchange sessions.</CardDescription>
-          </CardHeader>
-          <CardContent className="flex flex-col gap-4">
-            <div className="rounded-lg border bg-muted/40 p-3">
-              <div className="flex items-start gap-3">
-                <div className="flex size-10 flex-col items-center justify-center rounded-md bg-primary text-primary-foreground">
-                  <span className="text-[10px] font-medium uppercase">Thu</span>
-                  <span className="text-lg font-semibold leading-none">16</span>
-                </div>
-                <div className="flex min-w-0 flex-1 flex-col gap-1">
-                  <span className="font-medium">Machine Learning</span>
-                  <span className="text-xs text-muted-foreground">with Ananya Reddy</span>
-                  <span className="mt-1 flex items-center gap-1 text-xs text-primary">
-                    <Clock3 className="size-3.5" />7:00 PM – 8:00 PM
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-3 rounded-lg border p-3">
-              <div className="flex size-10 flex-col items-center justify-center rounded-md bg-secondary text-primary">
-                <span className="text-[10px] font-medium uppercase">Sat</span>
-                <span className="text-lg font-semibold leading-none">18</span>
-              </div>
-              <div className="flex min-w-0 flex-1 flex-col gap-1">
-                <span className="font-medium">Data Structures</span>
-                <span className="text-xs text-muted-foreground">with Rohan Mehta</span>
-                <span className="mt-1 flex items-center gap-1 text-xs text-muted-foreground">
-                  <Clock3 className="size-3.5" />6:30 PM – 7:30 PM
-                </span>
-              </div>
-            </div>
-
-            <Button variant="outline" render={<Link href="/schedule" />} nativeButton={false}>
-              Manage schedule
-              <ArrowRight data-icon="inline-end" />
-            </Button>
-          </CardContent>
-        </Card>
-      </div>
-
-      <div className="grid gap-6 xl:grid-cols-[minmax(0,1.3fr)_minmax(320px,0.7fr)]">
-        <Card>
-          <CardHeader className="flex-row items-start justify-between gap-4">
-            <div>
-              <CardTitle>Recommended teachers</CardTitle>
-              <CardDescription>Strong matches for your learning goals.</CardDescription>
-            </div>
-            <Button variant="ghost" size="sm" render={<Link href="/matches" />} nativeButton={false}>
-              See matches
-              <ArrowRight data-icon="inline-end" />
-            </Button>
-          </CardHeader>
-
-          <CardContent className="grid gap-3 md:grid-cols-3">
-            {TEACHERS.map((teacher) => (
-              <div key={teacher.name} className="flex flex-col gap-3 rounded-xl border p-4">
-                <div className="flex items-start justify-between">
-                  <UserAvatar name={teacher.name} />
-                  <Badge variant="secondary">{teacher.match}% match</Badge>
-                </div>
-                <div className="flex flex-col gap-1">
-                  <span className="font-medium">{teacher.name}</span>
-                  <span className="line-clamp-1 text-xs text-muted-foreground">
-                    {teacher.headline}
-                  </span>
-                </div>
-                <div className="flex items-center justify-between text-xs">
-                  <span className="flex items-center gap-1">
-                    <Star className="size-3.5 fill-warning text-warning" />
-                    {teacher.rating}
-                  </span>
-                  <span className="text-muted-foreground">{teacher.skill}</span>
-                </div>
-                <Button size="sm" onClick={() => showToast(`Request sent to ${teacher.name}`)}>
-                  Send request
-                </Button>
-              </div>
-            ))}
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader>
-            <CardTitle>Skills you teach</CardTitle>
-            <CardDescription>Your saved teaching skills.</CardDescription>
-          </CardHeader>
-
-          <CardContent className="flex flex-col gap-1">
-            {loading ? (
-              <p className="text-sm text-muted-foreground">Loading...</p>
-            ) : teachingSkills.length === 0 ? (
-              <p className="text-sm text-muted-foreground">
-                You haven't selected any skills to teach yet.
-              </p>
-            ) : (
-              teachingSkills.map((item) => {
-                const skillId = getValidSkillId(item.skill_id)
-                if (!skillId) return null
-
-                return (
-                  <div key={item.id} className="flex items-center gap-3 rounded-lg p-2 hover:bg-muted">
-                    <SkillIcon skillId={skillId} size="sm" />
-                    <div className="flex min-w-0 flex-1 flex-col">
-                      <span className="text-sm font-medium">
-                        {getSkillName(item.skill_id)}
-                      </span>
-                      <span className="text-xs text-muted-foreground">
-                        {item.proficiency_level ?? 'Level not specified'}
-                      </span>
-                    </div>
-                  </div>
-                )
-              })
-            )}
-
-            <Separator className="my-3" />
-            <Link href="/verification" className="flex items-center justify-between rounded-lg p-2 text-sm font-medium text-primary hover:bg-secondary">
-              Review verification
-              <ArrowRight className="size-4" />
-            </Link>
-          </CardContent>
-        </Card>
-      </div>
-
-      <Card>
-        <CardHeader className="flex-row items-start justify-between gap-4">
-          <div>
-            <CardTitle>Recent activity</CardTitle>
-            <CardDescription>Your latest SkillSwap updates.</CardDescription>
-          </div>
-          <Button variant="ghost" size="sm" render={<Link href="/messages" />} nativeButton={false}>
-            Messages
-            <MessageSquare data-icon="inline-end" />
-          </Button>
-        </CardHeader>
-
-        <CardContent className="grid gap-4 md:grid-cols-3">
-          <div className="flex gap-3">
-            <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-success/10 text-success">
-              <CheckCircle2 className="size-4" />
-            </span>
-            <div>
-              <p className="text-sm">Your dashboard is now connected to your saved profile and skills.</p>
-              <p className="mt-1 text-xs text-muted-foreground">Profile data</p>
-            </div>
-          </div>
-
-          <div className="flex gap-3">
-            <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-secondary text-primary">
-              <MessageSquare className="size-4" />
-            </span>
-            <div>
-              <p className="text-sm">Messaging activity will appear here when implemented.</p>
-              <p className="mt-1 text-xs text-muted-foreground">Messages</p>
-            </div>
-          </div>
-
-          <div className="flex gap-3">
-            <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-warning/15 text-warning-foreground">
-              <Clock3 className="size-4" />
-            </span>
-            <div>
-              <p className="text-sm">Your exchange activity will appear here when sessions are implemented.</p>
-              <p className="mt-1 text-xs text-muted-foreground">Sessions</p>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
     </div>
   )
 }

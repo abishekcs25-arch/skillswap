@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation'
 import { ChevronsUpDown, LogOut, Settings, UserRound } from 'lucide-react'
 import { toast } from 'sonner'
 import { createClient } from '@/lib/supabase/client'
+import { resetStore } from '@/lib/data/store'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -78,6 +79,8 @@ function UserMenuItems({ user }: { user: CurrentUser }) {
       })
       return
     }
+
+    resetStore()
 
     toast.success('Signed out', {
       description: 'See you soon, keep swapping skills!',

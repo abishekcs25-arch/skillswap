@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { ArrowLeftRight, CalendarDays, Check, CheckCircle, Clock, MessageCircle, RotateCcw, Trash2, X, XCircle } from 'lucide-react'
+import { ArrowLeftRight, CalendarDays, Check, CheckCircle, Clock, MessageCircle, Star, Trash2, X, XCircle } from 'lucide-react'
 import { toast } from 'sonner'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -15,24 +15,28 @@ import { UserAvatar } from '@/components/shared/user-avatar'
 import { exchangeTerms, exchangesForUser, otherPartyId, type SkillExchange } from '@/lib/data/exchanges'
 import { SESSION_MODE_LABEL, parseLocal, type Session } from '@/lib/data/schedule'
 import { getSkill } from '@/lib/data/skills'
-import { actions, useAppState } from '@/lib/data/store'
-import { CURRENT_USER, getUser } from '@/lib/data/users'
+import { actions, currentUserId, getUser, useAppState } from '@/lib/data/store'
+import { ReviewDialog } from '@/components/reviews/review-dialog'
+import { Rating } from '@/components/shared/rating'
+import type { ReviewRow } from '@/lib/data/directory'
 import { formatShortDate, formatWhen } from '@/lib/format'
 import { useNow } from '@/hooks/use-now'
 
-const ME = CURRENT_USER.id
+// The signed-in member; the store only renders these pages once it has loaded.
+const me = () => currentUserId()
 
 export function ExchangesPage() {
   const { state, ready } = useAppState()
   const now = useNow()
   const [details, setDetails] = useState<SkillExchange | null>(null)
   const [ending, setEnding] = useState<SkillExchange | null>(null)
+  const [reviewing, setReviewing] = useState<SkillExchange | null>(null)
 
   if (!ready) return <ExchangesSkeleton />
 
-  const mine = exchangesForUser(state.exchanges, ME).sort((a, b) => b.createdAt.localeCompare(a.createdAt))
-  const received = mine.filter((e) => e.status === 'pending' && e.respondentId === ME)
-  const sent = mine.filter((e) => e.status === 'pending' && e.initiatorId === ME)
+  const mine = exchangesForUser(state.exchanges, me()).sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+  const received = mine.filter((e) => e.status === 'pending' && e.respondentId === me())
+  const sent = mine.filter((e) => e.status === 'pending' && e.initiatorId === me())
   const active = mine.filter((e) => e.status === 'accepted')
   const completed = mine.filter((e) => e.status === 'completed')
   const history = mine.filter((e) => e.status === 'rejected' || e.status === 'cancelled')
@@ -49,6 +53,9 @@ export function ExchangesPage() {
       now={now}
       onDetails={() => setDetails(exchange)}
       onEnd={() => setEnding(exchange)}
+      myReview={state.reviews.find((review) => review.exchange_request_id === exchange.id && review.reviewer_id === me())}
+      reviewsAvailable={state.reviewsAvailable}
+      onReview={() => setReviewing(exchange)}
     />
   )
 
@@ -61,10 +68,7 @@ export function ExchangesPage() {
       <PageHeader
         title="Exchanges"
         description="Requests you have received and sent, and the exchanges you are working on."
-        actions={<>
-          <Button variant="outline" onClick={() => { actions.resetDemoData(); toast.success('Demo data reset') }}><RotateCcw data-icon="inline-start" />Reset demo data</Button>
-          <Button render={<Link href="/matches" />} nativeButton={false}>Find partners</Button>
-        </>}
+        actions={<Button render={<Link href="/matches" />} nativeButton={false}>Find partners</Button>}
       />
 
       <Tabs defaultValue={received.length > 0 ? 'received' : 'active'}>
@@ -84,6 +88,14 @@ export function ExchangesPage() {
 
       <DetailsDialog exchange={details} sessions={details ? state.sessions.filter((s) => s.exchangeId === details.id) : []} now={now} onClose={() => setDetails(null)} />
       <EndDialog exchange={ending} onClose={() => setEnding(null)} />
+      {reviewing && (
+        <ReviewDialog
+          exchangeId={reviewing.id}
+          partnerName={getUser(otherPartyId(reviewing, me()))?.name ?? 'your partner'}
+          existing={state.reviews.find((review) => review.exchange_request_id === reviewing.id && review.reviewer_id === me())}
+          onClose={() => setReviewing(null)}
+        />
+      )}
     </div>
   )
 }
@@ -101,12 +113,12 @@ function notify(result: { ok: true } | { ok: false; error: string }, success: st
   else toast.error(result.error)
 }
 
-function ExchangeCard({ exchange, upcoming, now, onDetails, onEnd }: { exchange: SkillExchange; upcoming: Session[]; now: Date; onDetails: () => void; onEnd: () => void }) {
-  const partner = getUser(otherPartyId(exchange, ME))
+function ExchangeCard({ exchange, upcoming, now, onDetails, onEnd, myReview, reviewsAvailable, onReview }: { exchange: SkillExchange; upcoming: Session[]; now: Date; onDetails: () => void; onEnd: () => void; myReview?: ReviewRow; reviewsAvailable: boolean; onReview: () => void }) {
+  const partner = getUser(otherPartyId(exchange, me()))
   const name = partner?.name ?? 'Unknown student'
-  const terms = exchangeTerms(exchange, ME)
-  const incoming = exchange.status === 'pending' && exchange.respondentId === ME
-  const outgoing = exchange.status === 'pending' && exchange.initiatorId === ME
+  const terms = exchangeTerms(exchange, me())
+  const incoming = exchange.status === 'pending' && exchange.respondentId === me()
+  const outgoing = exchange.status === 'pending' && exchange.initiatorId === me()
   const status = STATUS_STYLE[exchange.status]
   const dimmed = exchange.status === 'rejected' || exchange.status === 'cancelled'
 
@@ -156,7 +168,12 @@ function ExchangeCard({ exchange, upcoming, now, onDetails, onEnd }: { exchange:
               <Button variant="outline" render={<Link href={`/messages?with=${partner?.id ?? ''}`} />} nativeButton={false}><MessageCircle data-icon="inline-start" />Message</Button>
               <Button render={<Link href={`/schedule?exchange=${exchange.id}`} />} nativeButton={false}><CalendarDays data-icon="inline-start" />Book session</Button>
             </>}
-            {exchange.status === 'completed' && partner && <Button variant="outline" render={<Link href={`/messages?with=${partner.id}`} />} nativeButton={false}><MessageCircle data-icon="inline-start" />Message</Button>}
+            {exchange.status === 'completed' && partner && <>
+              <Button variant="outline" render={<Link href={`/messages?with=${partner.id}`} />} nativeButton={false}><MessageCircle data-icon="inline-start" />Message</Button>
+              {reviewsAvailable && (myReview
+                ? <Button variant="ghost" onClick={onReview}><Rating value={myReview.rating} /><span className="ml-1">Edit review</span></Button>
+                : <Button className="shadow-hard-sm" onClick={onReview}><Star data-icon="inline-start" />Rate {partner.name.split(' ')[0]}</Button>)}
+            </>}
           </div>
         </div>
       </CardContent>
@@ -177,8 +194,8 @@ function TermBox({ label, term, empty }: { label: string; term: { skillId: Skill
 
 function DetailsDialog({ exchange, sessions, now, onClose }: { exchange: SkillExchange | null; sessions: Session[]; now: Date; onClose: () => void }) {
   if (!exchange) return null
-  const partner = getUser(otherPartyId(exchange, ME))
-  const terms = exchangeTerms(exchange, ME)
+  const partner = getUser(otherPartyId(exchange, me()))
+  const terms = exchangeTerms(exchange, me())
   const stamp = (iso?: string) => (iso ? formatShortDate(new Date(iso)) : null)
   const timeline = [
     { label: 'Requested', date: stamp(exchange.createdAt) },
@@ -229,7 +246,7 @@ function DetailsDialog({ exchange, sessions, now, onClose }: { exchange: SkillEx
 
 function EndDialog({ exchange, onClose }: { exchange: SkillExchange | null; onClose: () => void }) {
   if (!exchange) return null
-  const name = getUser(otherPartyId(exchange, ME))?.name ?? 'this student'
+  const name = getUser(otherPartyId(exchange, me()))?.name ?? 'this student'
   return (
     <Dialog open onOpenChange={(open) => { if (!open) onClose() }}>
       <DialogContent className="sm:max-w-sm">

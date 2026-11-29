@@ -81,14 +81,12 @@ export const APP_NAV: NavGroup[] = [
         href: '/exchanges',
         icon: ArrowLeftRight,
         description: 'Review received, sent, accepted and completed swap requests.',
-        badge: '3',
       },
       {
         title: 'Messages',
         href: '/messages',
         icon: MessageSquare,
         description: 'Chat with your learning partners and share resources.',
-        badge: '2',
       },
       {
         title: 'Schedule',

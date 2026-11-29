@@ -21,17 +21,15 @@ import { UserAvatar } from '@/components/shared/user-avatar'
 import { findMatches, WEIGHTS, type Match } from '@/lib/data/matches'
 import { findLiveExchange, MAX_EXCHANGE_MESSAGE, type SkillExchange } from '@/lib/data/exchanges'
 import { getSkill } from '@/lib/data/skills'
-import { actions, useAppState } from '@/lib/data/store'
+import { actions, currentUser as getCurrentUser, otherMembers, useAppState } from '@/lib/data/store'
 import type { SkillId, User } from '@/lib/types'
 import { cn } from '@/lib/utils'
 
-interface MatchingPageProps {
-  currentUser: User
-}
-
-export function MatchingPage({ currentUser }: MatchingPageProps) {
+export function MatchingPage() {
   const { state, ready } = useAppState()
-  const matches = useMemo(() => findMatches(currentUser), [currentUser])
+  // Recompute whenever the directory reloads (new members, edited skills, new reviews).
+  const currentUser = useMemo(() => getCurrentUser(), [state])
+  const matches = useMemo(() => findMatches(currentUser, otherMembers(state)), [currentUser, state])
   const [requesting, setRequesting] = useState<Match | null>(null)
 
   if (!ready) return <MatchingSkeleton />

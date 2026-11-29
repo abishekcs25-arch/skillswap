@@ -1,6 +1,6 @@
 import type { ProficiencyLevel, SkillId, TimeOfDay, User, Weekday } from '@/lib/types'
 import { getSkill, PROFICIENCY_LEVELS } from './skills'
-import { TEACHERS } from './teachers'
+
 
 /**
  * Skill matching
@@ -123,7 +123,7 @@ function bestReciprocal(me: User, partner: User): ReciprocalOffer | null {
  * Find the people who can teach `user` something they want to learn,
  * ranked best-first. One entry per (partner, skill) pair.
  */
-export function findMatches(user: User, candidates: User[] = TEACHERS): Match[] {
+export function findMatches(user: User, candidates: User[]): Match[] {
   const matches: Match[] = []
 
   for (const partner of candidates) {
