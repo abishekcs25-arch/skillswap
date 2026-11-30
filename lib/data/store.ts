@@ -367,11 +367,49 @@ function changed<T extends { id: string }>(before: T[], after: T[]): T[] {
   return after.filter((item) => old.get(item.id) !== item)
 }
 
-function saveExchanges(label: string, before: SkillExchange[], after: SkillExchange[]) {
-  const rows = changed(before, after).map(exchangeToRow)
-  if (rows.length === 0) return
-  persist(label, () => createClient().from('exchange_requests').upsert(rows))
+
+function saveExchanges(
+  label: string,
+  before: SkillExchange[],
+  after: SkillExchange[]
+) {
+  const changedRows = changed(before, after)
+
+  if (changedRows.length === 0) return
+
+  const existingIds = new Set(before.map((exchange) => exchange.id))
+
+  const newRows = changedRows
+    .filter((exchange) => !existingIds.has(exchange.id))
+    .map(exchangeToRow)
+
+  const updatedRows = changedRows
+    .filter((exchange) => existingIds.has(exchange.id))
+    .map(exchangeToRow)
+
+  persist(label, async () => {
+    const supabase = createClient()
+
+    const operations = [
+      ...(newRows.length > 0
+        ? [supabase.from('exchange_requests').insert(newRows)]
+        : []),
+
+      ...updatedRows.map((row) =>
+        supabase
+          .from('exchange_requests')
+          .update(row)
+          .eq('id', row.id)
+      ),
+    ]
+
+    const results = await Promise.all(operations)
+    const failed = results.find((result) => result.error)
+
+    return { error: failed?.error ?? null }
+  })
 }
+
 
 function saveSessions(label: string, before: Session[], after: Session[]) {
   const rows = changed(before, after).map(sessionToRow)

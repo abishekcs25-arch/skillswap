@@ -13,6 +13,7 @@ import { Label } from '@/components/ui/label'
 import { Separator } from '@/components/ui/separator'
 import { Logo } from '@/components/shared/logo'
 import { createClient } from '@/lib/supabase/client'
+import { resetStore, refresh } from '@/lib/data/store'
 
 interface AuthFormProps {
   mode: 'login' | 'register'
@@ -83,6 +84,12 @@ export function AuthForm({ mode }: AuthFormProps) {
         })
 
         if (error) throw error
+
+        // Clear any previous account's cached data.
+        resetStore()
+
+        // Load data for the newly authenticated account.
+        await refresh()
 
         toast.success('Welcome back!')
         router.push('/dashboard')

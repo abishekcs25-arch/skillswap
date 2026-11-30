@@ -31,7 +31,7 @@ export function ExchangesPage() {
   const [details, setDetails] = useState<SkillExchange | null>(null)
   const [ending, setEnding] = useState<SkillExchange | null>(null)
   const [reviewing, setReviewing] = useState<SkillExchange | null>(null)
-
+  const [activeTab, setActiveTab] = useState('received')
   if (!ready) return <ExchangesSkeleton />
 
   const mine = exchangesForUser(state.exchanges, me()).sort((a, b) => b.createdAt.localeCompare(a.createdAt))
@@ -71,7 +71,8 @@ export function ExchangesPage() {
         actions={<Button render={<Link href="/matches" />} nativeButton={false}>Find partners</Button>}
       />
 
-      <Tabs defaultValue={received.length > 0 ? 'received' : 'active'}>
+    <Tabs value={received.length > 0 ? activeTab : 'active'}
+      onValueChange={setActiveTab}>
         <TabsList className="h-auto flex-wrap">
           <TabsTrigger value="received">Received{received.length > 0 && <Badge className="ml-1.5 h-4 min-w-4 px-1">{received.length}</Badge>}</TabsTrigger>
           <TabsTrigger value="sent">Sent ({sent.length})</TabsTrigger>
