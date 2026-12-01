@@ -51,6 +51,14 @@ import { cn } from '@/lib/utils'
 
 type AssessmentStage = 'select' | 'mcq' | 'practical' | 'results'
 
+type PracticalEvaluation = {
+  passed: boolean
+  score: number
+  passedTests: number
+  totalTests: number
+  message: string
+}
+
 export function AssessmentWorkspace() {
   const [stage, setStage] = useState<AssessmentStage>('select')
   const [skillId, setSkillId] = useState<SkillId>('java')
@@ -60,11 +68,16 @@ export function AssessmentWorkspace() {
   const [questionIndex, setQuestionIndex] = useState(0)
   const [answers, setAnswers] = useState<Record<number, number>>({})
   const [secondsLeft, setSecondsLeft] = useState(300)
-  const [code, setCode] = useState(
-    'public class Main {\n  public static void main(String[] args) {\n    // Write your solution here\n  }\n}'
-  )
+ const [code, setCode] = useState(
+  'import json\n\nnumbers = json.loads(input())\n# Find and print the largest number\n'
+)
   const [codeRun, setCodeRun] = useState(false)
   const [submitted, setSubmitted] = useState(false)
+  const [practicalEvaluation, setPracticalEvaluation] =
+  useState<PracticalEvaluation | null>(null)
+
+const [isEvaluating, setIsEvaluating] = useState(false)
+const [evaluationError, setEvaluationError] = useState('')
 
   const skill = SKILLS.find((item) => item.id === skillId) ?? SKILLS[0]
 
@@ -111,12 +124,15 @@ export function AssessmentWorkspace() {
     }
   }, [secondsLeft, stage])
 
+  
   const startAssessment = () => {
     setAnswers({})
     setQuestionIndex(0)
     setSecondsLeft(300)
     setSubmitted(false)
     setCodeRun(false)
+    setPracticalEvaluation(null)
+    setEvaluationError('')
 
     if (mode === 'mcq' && questions.length === 0) return
 
@@ -128,16 +144,65 @@ export function AssessmentWorkspace() {
     setStage('results')
   }
 
-  const submitPractical = () => {
-    setSubmitted(true)
-    setStage('results')
+  const submitPractical = async () => {
+    if (skillId !== 'python') {
+      setEvaluationError(
+        'Practical evaluation is currently available only for Python.'
+      )
+      return
+    }
+
+    setIsEvaluating(true)
+    setEvaluationError('')
+    setPracticalEvaluation(null)
+
+    try {
+      const response = await fetch('/api/assessments/run', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          challengeId: 'python-largest',
+          code,
+        }),
+      })
+
+      const data = await response.json()
+      console.log('PRACTICAL EVALUATION RESPONSE:', data)
+
+      if (!response.ok) {
+        throw new Error(data.error || 'Evaluation failed.')
+      }
+
+      setPracticalEvaluation(data)
+      setSubmitted(true)
+      setStage('results')
+    } catch (error) {
+      setEvaluationError(
+        error instanceof Error
+          ? error.message
+          : 'Could not evaluate your code. Please try again.'
+      )
+    } finally {
+      setIsEvaluating(false)
+    }
   }
+
+ 
 
   if (stage === 'select') {
     return (
       <AssessmentSelection
         skillId={skillId}
-        setSkillId={setSkillId}
+        setSkillId={(newSkillId) => {
+  setSkillId(newSkillId)
+  setCode(
+    newSkillId === 'python'
+      ? 'import json\n\nnumbers = json.loads(input())\n# Find and print the largest number\n'
+      : '// Practical evaluation is currently available only for Python.'
+  )
+}}
         level={level}
         setLevel={setLevel}
         difficulty={difficulty}
@@ -160,6 +225,8 @@ export function AssessmentWorkspace() {
         setCodeRun={setCodeRun}
         onSubmit={submitPractical}
         onBack={() => setStage('select')}
+        isEvaluating={isEvaluating}
+        evaluationError={evaluationError}
       />
     )
   }
@@ -170,8 +237,9 @@ export function AssessmentWorkspace() {
         skill={skill}
         level={level}
         difficulty={difficulty}
-        score={mode === 'practical' ? 78 : score}
+        score={mode === 'practical' ? (practicalEvaluation?.score ?? 0) : score}
         mode={mode}
+        practicalPassed={practicalEvaluation?.passed === true}
         answers={answers}
         questions={questions}
         onRetake={() => setStage('select')}
@@ -403,9 +471,10 @@ function AssessmentSelection({
             <select
               id="assessment-skill"
               value={skillId}
-              onChange={(event) =>
-                setSkillId(event.target.value as SkillId)
-              }
+              onChange={(event) => {
+  const newSkillId = event.target.value as SkillId
+  setSkillId(newSkillId)
+}}
               className="h-11 rounded-lg border bg-background px-3 text-sm"
             >
               {SKILLS.map((item) => (
@@ -568,6 +637,8 @@ function PracticalAssessment({
   setCodeRun,
   onSubmit,
   onBack,
+  isEvaluating,
+  evaluationError,
 }: {
   skill: typeof SKILLS[number]
   level: ProficiencyLevel
@@ -575,8 +646,10 @@ function PracticalAssessment({
   setCode: (value: string) => void
   codeRun: boolean
   setCodeRun: (value: boolean) => void
-  onSubmit: () => void
+  onSubmit: () => void | Promise<void>
   onBack: () => void
+  isEvaluating: boolean
+  evaluationError: string
 }) {
   const challenges: Record<
     string,
@@ -599,7 +672,7 @@ function PracticalAssessment({
     python: {
       title: 'Find the largest number',
       description:
-        'Write a Python program that finds and returns the largest number in a given list.',
+        'Read a JSON list of numbers from standard input and print the largest number.',
       language: 'Python',
       sampleInput: '[12, 45, 7, 89, 23]',
       sampleOutput: '89',
@@ -683,15 +756,27 @@ function PracticalAssessment({
         }
       />
 
-      <Alert>
-        <AlertCircle />
-        <AlertTitle>Execution is simulated</AlertTitle>
+            <Alert>
+        <ShieldCheck />
+        <AlertTitle>
+          {skill.id === 'python'
+            ? 'Real Python code evaluation enabled'
+            : 'Practical evaluation not yet available'}
+        </AlertTitle>
         <AlertDescription>
-          This prototype does not execute or evaluate submitted code.
-          The sample output is provided for reference only. A secure backend
-          evaluator is required for actual code testing.
+          {skill.id === 'python'
+            ? 'Your Python solution is executed in an isolated server-side sandbox and checked against five test cases.'
+            : 'Currently, practical code evaluation is available only for Python.'}
         </AlertDescription>
       </Alert>
+
+      {evaluationError && (
+        <Alert variant="destructive">
+          <AlertCircle />
+          <AlertTitle>Evaluation failed</AlertTitle>
+          <AlertDescription>{evaluationError}</AlertDescription>
+        </Alert>
+      )}
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
         <Card>
@@ -751,10 +836,10 @@ function PracticalAssessment({
                 Show sample
               </Button>
 
-              <Button onClick={onSubmit}>
-                Submit challenge
-                <Send data-icon="inline-end" />
-              </Button>
+              <Button onClick={onSubmit} disabled={isEvaluating}>
+  {isEvaluating ? 'Evaluating...' : 'Submit challenge'}
+  <Send data-icon="inline-end" />
+</Button>
             </div>
           </CardFooter>
         </Card>
@@ -802,6 +887,7 @@ function AssessmentResults({
   difficulty,
   score,
   mode,
+  practicalPassed,
   answers,
   questions,
   onRetake,
@@ -811,11 +897,15 @@ function AssessmentResults({
   difficulty: AssessmentDifficulty
   score: number
   mode: AssessmentMode
+  practicalPassed: boolean
   answers: Record<number, number>
   questions: typeof ASSESSMENT_QUESTION_BANK
   onRetake: () => void
 }) {
-  const passed = score >= PASS_MARK
+  const passed =
+  mode === 'mcq'
+    ? score >= PASS_MARK
+    : practicalPassed && score >= PASS_MARK
 
   return (
     <div className="mx-auto flex w-full max-w-4xl flex-col gap-6">
@@ -923,8 +1013,7 @@ function AssessmentResults({
               })
             ) : (
               <p className="text-sm text-muted-foreground">
-                Practical assessment score is simulated in this prototype.
-                Topic-wise code evaluation is not available yet.
+                Python practical assessments are evaluated using real code execution against hidden test cases. Evaluation for other programming languages is coming soon.
               </p>
             )}
           </CardContent>
