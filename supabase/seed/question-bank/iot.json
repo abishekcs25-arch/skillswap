@@ -1,0 +1,791 @@
+{
+  "skillId": "iot",
+  "levels": {
+    "Beginner": [
+      {
+        "key": "iot-b-01",
+        "topic": "Fundamentals",
+        "prompt": "What is the Internet of Things (IoT)?",
+        "options": [
+          "A faster version of the public internet",
+          "Physical devices with sensors or actuators that connect to a network to send data and receive commands",
+          "A social network for engineers",
+          "A programming language for microcontrollers"
+        ],
+        "correctOption": 1,
+        "explanation": "Examples include smart meters, wearables, connected factory machines and smart-home devices."
+      },
+      {
+        "key": "iot-b-02",
+        "topic": "Sensors",
+        "prompt": "How does a sensor differ from an actuator?",
+        "options": [
+          "A sensor measures something in the physical world; an actuator changes something in it, such as moving a motor or switching a relay",
+          "A sensor is wireless and an actuator is wired",
+          "An actuator measures temperature and a sensor drives motors",
+          "They are two names for the same part"
+        ],
+        "correctOption": 0,
+        "explanation": "A smart thermostat uses both: a temperature sensor to measure the room and a relay (an actuator) to switch the heating."
+      },
+      {
+        "key": "iot-b-03",
+        "topic": "Sensors",
+        "prompt": "Which of these is an actuator?",
+        "options": [
+          "A servo motor that opens a valve",
+          "A temperature sensor",
+          "A light-dependent resistor",
+          "A humidity sensor"
+        ],
+        "correctOption": 0,
+        "explanation": "The other three only measure. The servo turns an electrical signal into physical movement."
+      },
+      {
+        "key": "iot-b-04",
+        "topic": "Sensors",
+        "prompt": "What does a PIR sensor detect?",
+        "options": [
+          "Changes in infrared radiation, such as a warm body moving across its view",
+          "Air pressure",
+          "Magnetic fields",
+          "Sound levels"
+        ],
+        "correctOption": 0,
+        "explanation": "PIR means passive infrared. It is common in motion-activated lights and alarms."
+      },
+      {
+        "key": "iot-b-05",
+        "topic": "Sensors",
+        "prompt": "How does an analog sensor output differ from a digital one?",
+        "options": [
+          "Digital sensors need no power",
+          "Analog sensors are always more accurate",
+          "An analog sensor gives a varying voltage that an ADC must convert; a digital sensor sends values over a bus such as I²C or SPI, or a simple on/off signal",
+          "Analog sensors can only measure temperature"
+        ],
+        "correctOption": 2,
+        "explanation": "Digital sensors do the conversion on the chip, which often makes wiring simpler and less sensitive to noise."
+      },
+      {
+        "key": "iot-b-06",
+        "topic": "Protocols",
+        "prompt": "What is MQTT, as used in IoT systems?",
+        "options": [
+          "A wireless radio standard",
+          "A database for sensor readings",
+          "A lightweight publish/subscribe messaging protocol in which clients exchange messages through a broker",
+          "A file transfer protocol for firmware only"
+        ],
+        "correctOption": 2,
+        "explanation": "MQTT runs over TCP and has a small packet overhead, which suits devices with limited power and bandwidth."
+      },
+      {
+        "key": "iot-b-07",
+        "topic": "Protocols",
+        "prompt": "In MQTT, what does the broker do?",
+        "options": [
+          "It receives messages from publishers and forwards each one to the clients subscribed to a matching topic",
+          "It measures sensor values",
+          "It stores firmware updates",
+          "It assigns IP addresses to devices"
+        ],
+        "correctOption": 0,
+        "explanation": "Publishers and subscribers never talk to each other directly, so neither needs to know the other exists."
+      },
+      {
+        "key": "iot-b-08",
+        "topic": "Protocols",
+        "prompt": "In MQTT, what is a topic such as home/kitchen/temperature?",
+        "options": [
+          "The password of a client",
+          "The IP address of a device",
+          "A text label, organised in levels separated by /, that the broker uses to route messages to subscribers",
+          "A type of sensor"
+        ],
+        "correctOption": 2,
+        "explanation": "Topics are created on the fly when used. A clear, consistent hierarchy makes wildcard subscriptions useful."
+      },
+      {
+        "key": "iot-b-09",
+        "topic": "Protocols",
+        "prompt": "Which wireless technology is designed for long range (several kilometres) at very low power and low data rates?",
+        "options": [
+          "NFC",
+          "Bluetooth Classic",
+          "Wi-Fi",
+          "LoRaWAN"
+        ],
+        "correctOption": 3,
+        "explanation": "LoRaWAN trades speed for range and battery life, so it suits meters and field sensors that send small, infrequent messages."
+      },
+      {
+        "key": "iot-b-10",
+        "topic": "Protocols",
+        "prompt": "What is Bluetooth Low Energy (BLE) commonly used for in IoT?",
+        "options": [
+          "Streaming 4K video between rooms",
+          "Short-range, low-power links, such as a fitness band syncing with a phone",
+          "Connecting devices kilometres apart",
+          "Replacing Ethernet in data centres"
+        ],
+        "correctOption": 1,
+        "explanation": "BLE sleeps most of the time and wakes briefly to exchange small amounts of data, so coin-cell devices can run for months."
+      },
+      {
+        "key": "iot-b-11",
+        "topic": "Protocols",
+        "prompt": "Why is Wi-Fi often a poor choice for a sensor powered by a small coin-cell battery?",
+        "options": [
+          "Wi-Fi cannot carry sensor data",
+          "Wi-Fi radios draw much more power than low-power options such as BLE or LoRa",
+          "Wi-Fi only works outdoors",
+          "Wi-Fi has no security"
+        ],
+        "correctOption": 1,
+        "explanation": "Wi-Fi is fine for mains-powered devices or ones with large batteries. Low-power radios suit tiny batteries."
+      },
+      {
+        "key": "iot-b-12",
+        "topic": "Protocols",
+        "prompt": "What is Zigbee?",
+        "options": [
+          "A cloud database",
+          "A low-power mesh networking protocol, based on IEEE 802.15.4, common in smart-home devices such as bulbs and sensors",
+          "A type of microcontroller",
+          "A video compression format"
+        ],
+        "correctOption": 1,
+        "explanation": "In a mesh, mains-powered devices can relay messages for others, which extends the network across a building."
+      },
+      {
+        "key": "iot-b-13",
+        "topic": "Edge Computing",
+        "prompt": "What is edge computing?",
+        "options": [
+          "Storing data only in the cloud",
+          "Running servers at the edge of a data centre rack",
+          "Writing code without bugs",
+          "Processing data close to where it is produced, on the device or a local gateway, instead of sending everything to a distant cloud"
+        ],
+        "correctOption": 3,
+        "explanation": "Edge processing cuts latency and bandwidth and lets a system keep working when the internet connection drops."
+      },
+      {
+        "key": "iot-b-14",
+        "topic": "Edge Computing",
+        "prompt": "What does an IoT gateway typically do?",
+        "options": [
+          "It replaces the cloud entirely",
+          "It charges device batteries",
+          "It connects local devices, which may use BLE or Zigbee, to the internet, translating protocols and often filtering data",
+          "It only displays data on a screen"
+        ],
+        "correctOption": 2,
+        "explanation": "Many low-power devices cannot reach the internet directly, so the gateway acts as their bridge."
+      },
+      {
+        "key": "iot-b-15",
+        "topic": "Telemetry",
+        "prompt": "A sensor sends one reading every 10 seconds. How many readings does it send in a day?",
+        "options": [
+          "86,400",
+          "864",
+          "8,640",
+          "1,440"
+        ],
+        "correctOption": 2,
+        "explanation": "A day has 86,400 seconds, and 86,400 / 10 = 8,640. 1,440 would be one reading per minute."
+      },
+      {
+        "key": "iot-b-16",
+        "topic": "Device Security",
+        "prompt": "Why should each device in a fleet have its own unique credentials instead of one shared key?",
+        "options": [
+          "Shared keys are slower to type",
+          "If one device is compromised, its credentials can be revoked without affecting the rest, and the attacker cannot impersonate every device",
+          "Unique credentials make devices cheaper",
+          "Brokers can only accept one connection per key length"
+        ],
+        "correctOption": 1,
+        "explanation": "A key extracted from one device in a shared-key fleet unlocks every device that uses it."
+      },
+      {
+        "key": "iot-b-17",
+        "topic": "Device Security",
+        "prompt": "Why are over-the-air (OTA) firmware updates important for IoT devices?",
+        "options": [
+          "They are only used to change the device's name",
+          "They make devices run faster without new code",
+          "They replace the need for encryption",
+          "They let vendors fix bugs and security vulnerabilities on deployed devices without physical access"
+        ],
+        "correctOption": 3,
+        "explanation": "Devices can stay in the field for years. Without OTA updates, a vulnerability found later may never be fixed."
+      },
+      {
+        "key": "iot-b-18",
+        "topic": "Telemetry",
+        "prompt": "What is a time-series database used for in IoT?",
+        "options": [
+          "Storing timestamped measurements efficiently and querying them by time range, with aggregates such as hourly averages",
+          "Storing user passwords",
+          "Running device firmware",
+          "Replacing the MQTT broker"
+        ],
+        "correctOption": 0,
+        "explanation": "Examples include InfluxDB and TimescaleDB. They are tuned for heavy write rates and time-based queries."
+      },
+      {
+        "key": "iot-b-19",
+        "topic": "Sensors",
+        "prompt": "An LM35 temperature sensor outputs 10 mV per °C, starting from 0 V at 0 °C. It outputs 0.25 V. What is the temperature?",
+        "options": [
+          "0.25 °C",
+          "2.5 °C",
+          "250 °C",
+          "25 °C"
+        ],
+        "correctOption": 3,
+        "explanation": "0.25 V is 250 mV, and 250 mV / 10 mV per °C = 25 °C."
+      },
+      {
+        "key": "iot-b-20",
+        "topic": "Telemetry",
+        "prompt": "What is a dashboard in an IoT system typically used for?",
+        "options": [
+          "Powering the devices",
+          "Compiling firmware",
+          "Encrypting network traffic",
+          "Showing live and recent device data, such as charts and alerts, so people can monitor the system at a glance"
+        ],
+        "correctOption": 3,
+        "explanation": "Good dashboards highlight what needs attention, such as offline devices or readings outside the normal range."
+      }
+    ],
+    "Intermediate": [
+      {
+        "key": "iot-i-01",
+        "topic": "Protocols",
+        "prompt": "What delivery guarantee does MQTT QoS 0 provide?",
+        "options": [
+          "At most once: the message is sent once with no acknowledgement, so it can be lost",
+          "At least once",
+          "Exactly once",
+          "Guaranteed delivery even if the broker restarts"
+        ],
+        "correctOption": 0,
+        "explanation": "QoS 0 is \"fire and forget\". It is fine for frequent readings where losing one now and then does not matter."
+      },
+      {
+        "key": "iot-i-02",
+        "topic": "Protocols",
+        "prompt": "What delivery guarantee does MQTT QoS 1 provide?",
+        "options": [
+          "Exactly once, with no duplicates",
+          "At most once, with no acknowledgement",
+          "At least once: the receiver acknowledges with PUBACK, and the sender resends until it does, so duplicates are possible",
+          "No delivery guarantee at all"
+        ],
+        "correctOption": 2,
+        "explanation": "If the PUBACK is lost, the sender resends the same message, so the receiver may see it twice."
+      },
+      {
+        "key": "iot-i-03",
+        "topic": "Protocols",
+        "prompt": "Which handshake does MQTT QoS 2 use to deliver a message exactly once?",
+        "options": [
+          "PUBLISH, PUBREC, PUBREL, PUBCOMP",
+          "PUBLISH, PUBACK",
+          "CONNECT, CONNACK",
+          "SUBSCRIBE, SUBACK, PUBLISH"
+        ],
+        "correctOption": 0,
+        "explanation": "The four steps let both sides agree the message was stored once before it is released, at the cost of extra round trips."
+      },
+      {
+        "key": "iot-i-04",
+        "topic": "Protocols",
+        "prompt": "A client subscribes to home/+/temperature. Which topic does it receive?",
+        "options": [
+          "office/kitchen/temperature",
+          "home/kitchen/oven/temperature",
+          "home/temperature",
+          "home/kitchen/temperature"
+        ],
+        "correctOption": 3,
+        "explanation": "+ matches exactly one topic level. home/temperature has no level there, and home/kitchen/oven/temperature has two."
+      },
+      {
+        "key": "iot-i-05",
+        "topic": "Protocols",
+        "prompt": "A client subscribes to sensors/#. Which of these topics does it receive?",
+        "options": [
+          "sensors, sensors/room1 and sensors/room1/temp",
+          "Only sensors/room1",
+          "Only sensors/room1/temp",
+          "Every topic on the broker"
+        ],
+        "correctOption": 0,
+        "explanation": "# matches any number of levels, including none, so it also matches the parent topic itself. It must be the last level of a filter."
+      },
+      {
+        "key": "iot-i-06",
+        "topic": "Protocols",
+        "prompt": "What does an MQTT retained message do?",
+        "options": [
+          "It deletes the topic after delivery",
+          "It stops the message from being delivered",
+          "The broker stores the last retained message on a topic and sends it immediately to any client that subscribes later",
+          "It retries delivery forever"
+        ],
+        "correctOption": 2,
+        "explanation": "This lets a new dashboard show a device's latest state at once instead of waiting for the next update."
+      },
+      {
+        "key": "iot-i-07",
+        "topic": "Protocols",
+        "prompt": "What is an MQTT \"last will and testament\" (LWT) message?",
+        "options": [
+          "A message stored forever on the broker",
+          "The final message a client sends before shutting down normally",
+          "A message the client registers when connecting, which the broker publishes if the client disconnects unexpectedly",
+          "A log of every message a client has sent"
+        ],
+        "correctOption": 2,
+        "explanation": "A common pattern is a will of \"offline\" on devices/<id>/status, so others learn when a device drops off the network."
+      },
+      {
+        "key": "iot-i-08",
+        "topic": "Protocols",
+        "prompt": "What is CoAP (Constrained Application Protocol)?",
+        "options": [
+          "A lightweight REST-style protocol over UDP for constrained devices, with methods such as GET and PUT",
+          "A publish/subscribe protocol over TCP that needs a broker",
+          "A wireless radio standard",
+          "A firmware signing format"
+        ],
+        "correctOption": 0,
+        "explanation": "CoAP mirrors HTTP's request/response model with far less overhead. Confirmable messages add reliability on top of UDP."
+      },
+      {
+        "key": "iot-i-09",
+        "topic": "Protocols",
+        "prompt": "An MQTT client connects with a keep-alive of 60 seconds. If the broker hears nothing from it, after how long may it treat the client as disconnected?",
+        "options": [
+          "60 seconds",
+          "90 seconds",
+          "120 seconds",
+          "30 seconds"
+        ],
+        "correctOption": 1,
+        "explanation": "The MQTT specification allows one and a half times the keep-alive period: 1.5 × 60 = 90 seconds. Clients send PINGREQ when idle to stay connected."
+      },
+      {
+        "key": "iot-i-10",
+        "topic": "Telemetry",
+        "prompt": "A device sends a 50-byte message every minute. About how much data is that in a 30-day month?",
+        "options": [
+          "About 216 KB",
+          "About 2.16 MB",
+          "About 21.6 MB",
+          "About 72 KB"
+        ],
+        "correctOption": 1,
+        "explanation": "50 bytes × 60 × 24 × 30 = 2,160,000 bytes. Protocol and TLS overhead would add more on top of the payload."
+      },
+      {
+        "key": "iot-i-11",
+        "topic": "Telemetry",
+        "prompt": "What is \"report by exception\" (sending on change) in telemetry?",
+        "options": [
+          "Sending a reading only when it changes by more than a set threshold, plus an occasional heartbeat, instead of at every sample",
+          "Reporting only software exceptions",
+          "Sending every reading twice",
+          "Reporting only when a user asks"
+        ],
+        "correctOption": 0,
+        "explanation": "It cuts traffic and radio power a lot for slow-changing values. The heartbeat shows the device is still alive."
+      },
+      {
+        "key": "iot-i-12",
+        "topic": "Edge Computing",
+        "prompt": "A vibration sensor samples at 1 kHz, but the dashboard only needs one average per second. What is the main benefit of averaging on the gateway?",
+        "options": [
+          "It makes the sensor more accurate",
+          "It sends 1 value per second instead of 1,000, cutting bandwidth and cloud costs while keeping what the dashboard needs",
+          "It removes the need for a network",
+          "It increases the sampling rate"
+        ],
+        "correctOption": 1,
+        "explanation": "Reducing data at the edge is common. Raw samples can still be kept locally for a short time in case detailed analysis is needed."
+      },
+      {
+        "key": "iot-i-13",
+        "topic": "Edge Computing",
+        "prompt": "Why should a machine's emergency shut-off logic run locally instead of in the cloud?",
+        "options": [
+          "Cloud servers cannot run if-statements",
+          "It must react within milliseconds and keep working if the internet connection or cloud service fails",
+          "It is cheaper to write",
+          "Local code cannot be updated"
+        ],
+        "correctOption": 1,
+        "explanation": "Safety-critical control should never depend on a network round trip. The cloud can still receive a record of what happened."
+      },
+      {
+        "key": "iot-i-14",
+        "topic": "Sensors",
+        "prompt": "A sensor reads 2 at a true value of 0, and 102 at a true value of 100. Using linear two-point calibration, what true value does a reading of 52 represent?",
+        "options": [
+          "54",
+          "52",
+          "51",
+          "50"
+        ],
+        "correctOption": 3,
+        "explanation": "The sensor has an offset of 2 and a gain of 1, so true = (52 − 2) × 100 / (102 − 2) = 50."
+      },
+      {
+        "key": "iot-i-15",
+        "topic": "Sensors",
+        "prompt": "A 4-sample moving average receives the readings 20, 22, 21 and 25. What value does it output?",
+        "options": [
+          "88",
+          "25",
+          "21.5",
+          "22"
+        ],
+        "correctOption": 3,
+        "explanation": "(20 + 22 + 21 + 25) / 4 = 88 / 4 = 22. Averaging smooths random noise, but the output lags behind real changes."
+      },
+      {
+        "key": "iot-i-16",
+        "topic": "Device Security",
+        "prompt": "How do IoT devices commonly authenticate to a cloud broker using mutual TLS?",
+        "options": [
+          "The device sends its serial number in plain text",
+          "Each device presents its own X.509 client certificate and proves it holds the matching private key, while also checking the server's certificate",
+          "The broker trusts any device on the same Wi-Fi network",
+          "Devices share one username and password"
+        ],
+        "correctOption": 1,
+        "explanation": "Services such as AWS IoT Core use this approach. A compromised device's certificate can be revoked on its own."
+      },
+      {
+        "key": "iot-i-17",
+        "topic": "Device Security",
+        "prompt": "What does secure boot do on an IoT device?",
+        "options": [
+          "It encrypts the Wi-Fi password",
+          "It boots the device faster",
+          "It checks the firmware's cryptographic signature at start-up and refuses to run firmware that was not signed by the vendor",
+          "It hides the device from the network"
+        ],
+        "correctOption": 2,
+        "explanation": "Secure boot builds a chain of trust from code in ROM, so tampered firmware cannot run even if it is written to flash."
+      },
+      {
+        "key": "iot-i-18",
+        "topic": "Device Security",
+        "prompt": "Why do many devices use an A/B (dual-bank) layout for OTA updates?",
+        "options": [
+          "It lets two firmware versions run at the same time",
+          "It doubles the processing speed",
+          "The new firmware is written to the inactive bank, and if it fails to boot, the device can roll back to the previous working image",
+          "It removes the need to sign updates"
+        ],
+        "correctOption": 2,
+        "explanation": "Without a fallback, a power cut or a bad image during an update can leave a device \"bricked\" in the field."
+      },
+      {
+        "key": "iot-i-19",
+        "topic": "Telemetry",
+        "prompt": "Why do IoT devices usually synchronise their clocks, for example with NTP?",
+        "options": [
+          "It is required to read a sensor",
+          "NTP encrypts the readings",
+          "It makes the radio use less power",
+          "Device clocks drift, and readings from many devices need comparable timestamps; TLS certificate checks also need a roughly correct time"
+        ],
+        "correctOption": 3,
+        "explanation": "A device with a badly wrong clock may also reject valid certificates as \"not yet valid\" or \"expired\"."
+      },
+      {
+        "key": "iot-i-20",
+        "topic": "Protocols",
+        "prompt": "A radio band limits devices to a 1% duty cycle. A LoRa message takes 0.5 seconds to transmit. At most how often can the device send?",
+        "options": [
+          "About once every 0.5 seconds",
+          "About once every 5 seconds",
+          "About once every 500 seconds",
+          "About once every 50 seconds"
+        ],
+        "correctOption": 3,
+        "explanation": "A 1% duty cycle allows 0.5 s of transmission per 0.5 / 0.01 = 50 s. Duty-cycle limits apply in several regions, such as parts of the EU 868 MHz band."
+      }
+    ],
+    "Advanced": [
+      {
+        "key": "iot-a-01",
+        "topic": "Protocols",
+        "prompt": "What does an MQTT persistent session (Clean Session = false in MQTT 3.1.1) provide?",
+        "options": [
+          "The broker keeps the client's subscriptions and queues QoS 1 and 2 messages while it is offline, delivering them when it reconnects",
+          "The client never needs to reconnect",
+          "Messages are stored on the client forever",
+          "QoS 0 messages become guaranteed"
+        ],
+        "correctOption": 0,
+        "explanation": "MQTT 5 replaces this flag with Clean Start and a session expiry interval, so a session can be kept for a set time."
+      },
+      {
+        "key": "iot-a-02",
+        "topic": "Protocols",
+        "prompt": "A message is published at QoS 2, but a subscriber subscribed with QoS 1. At what QoS is it delivered to that subscriber?",
+        "options": [
+          "QoS 1",
+          "QoS 2",
+          "QoS 0",
+          "It is not delivered"
+        ],
+        "correctOption": 0,
+        "explanation": "The broker delivers at the lower of the published QoS and the subscription's granted QoS."
+      },
+      {
+        "key": "iot-a-03",
+        "topic": "Protocols",
+        "prompt": "What does an MQTT 5 shared subscription such as $share/workers/jobs/new do?",
+        "options": [
+          "It makes the topic read-only",
+          "It sends every message to every subscriber twice",
+          "It shares one client ID between devices",
+          "It spreads messages across the group's subscribers, so each message goes to only one of them"
+        ],
+        "correctOption": 3,
+        "explanation": "This load-balances processing across several backend workers without each one handling every message."
+      },
+      {
+        "key": "iot-a-04",
+        "topic": "Protocols",
+        "prompt": "MQTT encodes the Remaining Length field 7 bits per byte, least significant group first, with the top bit meaning \"more bytes follow\". Which bytes encode 321?",
+        "options": [
+          "0x01 0x41",
+          "0x41 0x02",
+          "0xC1 0x02",
+          "0x02 0xC1"
+        ],
+        "correctOption": 2,
+        "explanation": "321 = 2 × 128 + 65. The first byte is 65 (0x41) with the continuation bit set, giving 0xC1; the second is 2."
+      },
+      {
+        "key": "iot-a-05",
+        "topic": "Edge Computing",
+        "prompt": "A gateway logs a 20-byte record every 5 seconds into a 64 KiB (65,536-byte) buffer while offline. About how long can it buffer before the buffer is full?",
+        "options": [
+          "About 3 days",
+          "About 45 minutes",
+          "About 18 hours",
+          "About 4.5 hours"
+        ],
+        "correctOption": 3,
+        "explanation": "65,536 / 20 = 3,276 whole records, and 3,276 × 5 s = 16,380 s, about 4.55 hours. A store-and-forward design also needs a policy for when the buffer fills."
+      },
+      {
+        "key": "iot-a-06",
+        "topic": "Telemetry",
+        "prompt": "After a broker outage, why should devices add random jitter to their reconnect delays?",
+        "options": [
+          "To use a different topic each time",
+          "To make the connection more secure",
+          "So thousands of devices do not reconnect at the same instant and overload the broker again",
+          "Because TCP requires it"
+        ],
+        "correctOption": 2,
+        "explanation": "Without jitter, devices that failed together retry together, creating a \"thundering herd\". Exponential backoff with jitter spreads them out."
+      },
+      {
+        "key": "iot-a-07",
+        "topic": "Device Security",
+        "prompt": "Why store a device's private key in a secure element or TPM instead of ordinary flash?",
+        "options": [
+          "Flash memory cannot store keys",
+          "It makes the key shorter",
+          "It speeds up Wi-Fi",
+          "The key cannot be read out of the chip, even by someone with physical access, because signing happens inside it"
+        ],
+        "correctOption": 3,
+        "explanation": "Firmware in flash can often be dumped. A secure element keeps the key inside tamper-resistant hardware."
+      },
+      {
+        "key": "iot-a-08",
+        "topic": "Device Security",
+        "prompt": "Why are JTAG or SWD debug ports usually locked on production devices?",
+        "options": [
+          "They slow the device down",
+          "With physical access, an attacker could use them to read the firmware and secrets or load their own firmware",
+          "They use too much power when unused",
+          "They interfere with Wi-Fi"
+        ],
+        "correctOption": 1,
+        "explanation": "Debug access is essential during development, but on shipped devices it should be disabled or protected."
+      },
+      {
+        "key": "iot-a-09",
+        "topic": "Device Security",
+        "prompt": "What does anti-rollback protection prevent?",
+        "options": [
+          "Installing any update at all",
+          "Installing an older, correctly signed firmware version that has known vulnerabilities",
+          "Rolling back the device clock",
+          "Factory resets"
+        ],
+        "correctOption": 1,
+        "explanation": "A signature only proves the vendor made the firmware. A version counter in protected storage stops downgrades to vulnerable builds."
+      },
+      {
+        "key": "iot-a-10",
+        "topic": "Edge Computing",
+        "prompt": "Why are ML models often quantised to 8-bit integers before running on a microcontroller?",
+        "options": [
+          "Quantisation makes models more accurate",
+          "Microcontrollers cannot store numbers larger than 8 bits",
+          "The weights take about a quarter of the memory of 32-bit floats, and integer maths is faster and uses less power, usually with a small loss in accuracy",
+          "It is needed to send the model over MQTT"
+        ],
+        "correctOption": 2,
+        "explanation": "This is the basis of TinyML. Running inference on the device also keeps raw data local and cuts network traffic."
+      },
+      {
+        "key": "iot-a-11",
+        "topic": "Telemetry",
+        "prompt": "A sensor's 1-second readings are downsampled to 1-minute averages. How many points per day does it produce before and after?",
+        "options": [
+          "86,400 before and 60 after",
+          "1,440 before and 24 after",
+          "86,400 before and 1,440 after",
+          "3,600 before and 1,440 after"
+        ],
+        "correctOption": 2,
+        "explanation": "A day has 86,400 seconds and 1,440 minutes. Many systems keep raw data briefly and the aggregates for much longer."
+      },
+      {
+        "key": "iot-a-12",
+        "topic": "Protocols",
+        "prompt": "What does Thread, the network layer used by many Matter smart-home devices, provide?",
+        "options": [
+          "A low-power IPv6 mesh network over IEEE 802.15.4, connected to other networks through border routers",
+          "A cloud storage service",
+          "A high-bandwidth video link",
+          "A replacement for TLS"
+        ],
+        "correctOption": 0,
+        "explanation": "Because every Thread device has an IPv6 address, devices can be reached with standard IP protocols, with no protocol-translating hub needed."
+      },
+      {
+        "key": "iot-a-13",
+        "topic": "Protocols",
+        "prompt": "What is the main job of 6LoWPAN?",
+        "options": [
+          "Increasing radio range",
+          "Encrypting Bluetooth traffic",
+          "Assigning MQTT topics",
+          "Compressing IPv6 headers, and fragmenting packets where needed, so IPv6 can run over small IEEE 802.15.4 frames of at most 127 bytes"
+        ],
+        "correctOption": 3,
+        "explanation": "An uncompressed IPv6 header alone is 40 bytes, which would use up much of a small frame."
+      },
+      {
+        "key": "iot-a-14",
+        "topic": "Telemetry",
+        "prompt": "A device's crystal oscillator is accurate to ±20 ppm. Without synchronisation, about how far can its clock drift in one day?",
+        "options": [
+          "About 20 seconds",
+          "About 1.7 seconds",
+          "About 0.02 seconds",
+          "About 17 minutes"
+        ],
+        "correctOption": 1,
+        "explanation": "86,400 s × 20 / 1,000,000 = 1.728 s. Over a month that grows to nearly a minute, which is why devices resync regularly."
+      },
+      {
+        "key": "iot-a-15",
+        "topic": "Edge Computing",
+        "prompt": "What is a device shadow (or digital twin) in IoT platforms?",
+        "options": [
+          "A backup copy of the firmware",
+          "A cloud-side record of a device's reported and desired state, so apps can set a desired state while the device is offline and it syncs on reconnect",
+          "A second physical device used for testing",
+          "A log of failed logins"
+        ],
+        "correctOption": 1,
+        "explanation": "AWS IoT Device Shadow and Azure IoT Hub device twins work this way. Apps talk to the shadow instead of waiting for the device."
+      },
+      {
+        "key": "iot-a-16",
+        "topic": "Telemetry",
+        "prompt": "Devices publish telemetry with MQTT QoS 1. Why should the backend include a message ID or sequence number in its processing?",
+        "options": [
+          "QoS 1 removes message order",
+          "QoS 1 can deliver duplicates, so the backend needs a way to detect and ignore messages it has already processed",
+          "MQTT does not allow timestamps",
+          "It makes messages smaller"
+        ],
+        "correctOption": 1,
+        "explanation": "Making processing idempotent, so handling the same message twice has no extra effect, is the usual answer to at-least-once delivery."
+      },
+      {
+        "key": "iot-a-17",
+        "topic": "Sensors",
+        "prompt": "A complementary filter computes angle = 0.98 × (previous + gyroRate × dt) + 0.02 × accelAngle. The previous angle is 10°, the gyroscope reads 5°/s, dt is 0.1 s, and the accelerometer angle is 12°. What is the new angle?",
+        "options": [
+          "10.53",
+          "10.5",
+          "12",
+          "10.04"
+        ],
+        "correctOption": 0,
+        "explanation": "0.98 × (10 + 0.5) + 0.02 × 12 = 10.29 + 0.24 = 10.53. The gyroscope is smooth but drifts; the accelerometer is noisy but does not drift, so the filter blends them."
+      },
+      {
+        "key": "iot-a-18",
+        "topic": "Device Security",
+        "prompt": "Why must an IoT device verify the broker's TLS certificate instead of accepting any certificate?",
+        "options": [
+          "Otherwise an attacker could impersonate the broker in a man-in-the-middle attack, reading data and sending fake commands",
+          "Verification makes the connection faster",
+          "Certificates are only needed by browsers",
+          "It is required to compress data"
+        ],
+        "correctOption": 0,
+        "explanation": "Skipping verification is a common shortcut in prototypes. Devices often pin the expected CA certificate to narrow trust further."
+      },
+      {
+        "key": "iot-a-19",
+        "topic": "Protocols",
+        "prompt": "In LoRa, what is the effect of using a higher spreading factor?",
+        "options": [
+          "It allows larger payloads at the same airtime",
+          "Higher data rate and shorter range",
+          "No change to airtime",
+          "Longer range and better resistance to noise, but a lower data rate and longer airtime, so more energy per message"
+        ],
+        "correctOption": 3,
+        "explanation": "Networks often use adaptive data rate (ADR) so devices close to a gateway can use a lower spreading factor and save energy."
+      },
+      {
+        "key": "iot-a-20",
+        "topic": "Telemetry",
+        "prompt": "A fleet of 10,000 devices each publishes one message every 30 seconds. About how many messages per second does the broker receive?",
+        "options": [
+          "About 3,000",
+          "About 30",
+          "About 333",
+          "About 300,000"
+        ],
+        "correctOption": 2,
+        "explanation": "10,000 / 30 ≈ 333 messages per second on average. Real traffic is often burstier, so capacity planning adds headroom."
+      }
+    ]
+  }
+}
