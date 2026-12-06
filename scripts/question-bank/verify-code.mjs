@@ -14,7 +14,9 @@
 //   throws: 'Name'      the program must fail and stderr must mention Name
 //   compileFail: true   the compiler must reject the program (or a string its message must contain)
 // Add `option` alongside throws/compileFail to also tie it to the marked answer.
-// lang: python | pandas | cpp | go | rust | js | node | jsx | sql
+// lang: python | pandas | c | cpp | go | rust | js | node | jsx | sql
+//   c/cpp/go/rust  compiled to WebAssembly (WASI) and run in Node; wasm32 is a 32-bit,
+//                  little-endian target, like most microcontrollers
 //   sql     runs in node:sqlite; stdout is the last statement's rows as "a|b" joined by "; "
 //   pandas  a local Python that can import pandas, else Pyodide from PYODIDE_DIR
 //   node    CommonJS; packages resolve from the project's node_modules and CHECK_NODE_PATH
@@ -78,6 +80,7 @@ const have = {
   python: Boolean(pythonCmd),
   pandas: nativePandas || pyodide,
   cpp: Boolean(zigCmd),
+  c: Boolean(zigCmd),
   go: Boolean(goCmd),
   rust: Boolean(rustWasm),
   js: true,
@@ -158,6 +161,8 @@ function execute(check, dir) {
     case 'cpp':
       // WASI's C++ runtime has no exception unwinding, so programs that throw cannot run here.
       return compileThenRun([zigCmd, 'c++', '-target', 'wasm32-wasi', '-std=c++20', '-O0', '-w', '-fno-exceptions', write('main.cpp'), '-o', wasm])
+    case 'c':
+      return compileThenRun([zigCmd, 'cc', '-target', 'wasm32-wasi', '-std=c11', '-O0', '-w', write('main.c'), '-o', wasm])
     case 'go': {
       write('main.go')
       // Pin the language version so semantics such as per-iteration loop variables are fixed.

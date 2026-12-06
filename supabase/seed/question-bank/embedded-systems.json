@@ -1,0 +1,791 @@
+{
+  "skillId": "embedded-systems",
+  "levels": {
+    "Beginner": [
+      {
+        "key": "embedded-systems-b-01",
+        "topic": "Microcontrollers",
+        "prompt": "How does a microcontroller differ from a typical desktop microprocessor?",
+        "options": [
+          "A microcontroller has no CPU",
+          "A microcontroller puts the CPU, memory and peripherals such as timers and GPIO on one chip",
+          "A microprocessor includes all its memory on the chip",
+          "They are identical"
+        ],
+        "correctOption": 1,
+        "explanation": "Microcontrollers are built for low cost and low power in dedicated devices. Desktop processors rely on external RAM and chipsets."
+      },
+      {
+        "key": "embedded-systems-b-02",
+        "topic": "GPIO",
+        "prompt": "What is a GPIO pin?",
+        "options": [
+          "A general-purpose pin that software can configure as a digital input or output",
+          "A pin that only supplies power",
+          "A pin reserved for the clock",
+          "A wireless antenna"
+        ],
+        "correctOption": 0,
+        "explanation": "GPIOs read buttons and drive LEDs or relays. Many pins also have alternate functions such as UART or PWM."
+      },
+      {
+        "key": "embedded-systems-b-03",
+        "topic": "Bit Manipulation",
+        "prompt": "What does this C code print? (Assume <stdio.h> and <stdint.h> are included.)\n\n```c\nuint8_t reg = 0;\nreg |= (1 << 3);\nprintf(\"%u\", reg);\n```",
+        "options": [
+          "8",
+          "3",
+          "1",
+          "4"
+        ],
+        "correctOption": 0,
+        "explanation": "OR with a mask sets a bit without changing the others: bit 3 has value 2³ = 8."
+      },
+      {
+        "key": "embedded-systems-b-04",
+        "topic": "Bit Manipulation",
+        "prompt": "What does this C code print? (Assume <stdio.h> and <stdint.h> are included.)\n\n```c\nuint8_t reg = 0xFF;\nreg &= ~(1 << 2);\nprintf(\"%u\", reg);\n```",
+        "options": [
+          "255",
+          "4",
+          "251",
+          "253"
+        ],
+        "correctOption": 2,
+        "explanation": "AND with an inverted mask clears one bit: 255 - 4 = 251 (0xFB)."
+      },
+      {
+        "key": "embedded-systems-b-05",
+        "topic": "Bit Manipulation",
+        "prompt": "Which statement toggles bit 0 of reg, leaving the other bits unchanged?",
+        "options": [
+          "reg = (1 << 0);",
+          "reg |= (1 << 0);",
+          "reg &= (1 << 0);",
+          "reg ^= (1 << 0);"
+        ],
+        "correctOption": 3,
+        "explanation": "XOR with 1 flips a bit and XOR with 0 leaves it alone. A common use is blinking an LED."
+      },
+      {
+        "key": "embedded-systems-b-06",
+        "topic": "Circuits",
+        "prompt": "Why does a push-button input usually need a pull-up or pull-down resistor?",
+        "options": [
+          "To store the button state",
+          "To make the button easier to press",
+          "To increase the clock speed",
+          "Without one, the input \"floats\" when the button is open and reads random values"
+        ],
+        "correctOption": 3,
+        "explanation": "A pull-up holds the pin high until the button connects it to ground. Many MCUs have internal pull-ups you can enable."
+      },
+      {
+        "key": "embedded-systems-b-07",
+        "topic": "Inputs",
+        "prompt": "Why do button inputs need debouncing?",
+        "options": [
+          "Buttons need encryption",
+          "Buttons send analog signals",
+          "Mechanical contacts bounce, producing several rapid transitions for one press",
+          "To save power"
+        ],
+        "correctOption": 2,
+        "explanation": "Debounce in hardware (an RC filter) or software (ignore changes for about 10 to 50 ms)."
+      },
+      {
+        "key": "embedded-systems-b-08",
+        "topic": "ADC",
+        "prompt": "How many distinct values can a 10-bit ADC output?",
+        "options": [
+          "1,024",
+          "10",
+          "100",
+          "512"
+        ],
+        "correctOption": 0,
+        "explanation": "An n-bit converter has 2ⁿ levels: 2¹⁰ = 1,024, from 0 to 1,023."
+      },
+      {
+        "key": "embedded-systems-b-09",
+        "topic": "ADC",
+        "prompt": "A 10-bit ADC with a 3.3 V reference reads 512. About what voltage is that?",
+        "options": [
+          "0.512 V",
+          "3.3 V",
+          "1.65 V",
+          "2.5 V"
+        ],
+        "correctOption": 2,
+        "explanation": "V = reading × Vref / 2ⁿ = 512 × 3.3 / 1024 = 1.65 V, half the reference."
+      },
+      {
+        "key": "embedded-systems-b-10",
+        "topic": "PWM",
+        "prompt": "A 5 V PWM signal has a 25% duty cycle. What is its average voltage?",
+        "options": [
+          "1.25 V",
+          "2.5 V",
+          "5 V",
+          "0.25 V"
+        ],
+        "correctOption": 0,
+        "explanation": "Average = duty cycle × high voltage = 0.25 × 5 = 1.25 V. PWM is used to dim LEDs and control motor speed."
+      },
+      {
+        "key": "embedded-systems-b-11",
+        "topic": "Communication",
+        "prompt": "What is UART in embedded systems?",
+        "options": [
+          "A wireless protocol",
+          "An asynchronous serial interface using TX and RX lines, where both sides agree on a baud rate",
+          "A type of memory",
+          "A power regulator"
+        ],
+        "correctOption": 1,
+        "explanation": "There is no shared clock, so both ends must be set to the same speed and frame format, such as 115200 8N1."
+      },
+      {
+        "key": "embedded-systems-b-12",
+        "topic": "Interrupts",
+        "prompt": "What is the advantage of using an interrupt instead of polling a pin in a loop?",
+        "options": [
+          "Interrupts are easier to debug",
+          "The CPU responds to the event when it happens and can do other work or sleep in between",
+          "Polling uses no CPU",
+          "Interrupts never miss events"
+        ],
+        "correctOption": 1,
+        "explanation": "Polling wastes cycles and power checking for something that rarely happens."
+      },
+      {
+        "key": "embedded-systems-b-13",
+        "topic": "Reliability",
+        "prompt": "What does a watchdog timer do?",
+        "options": [
+          "It measures temperature",
+          "It resets the microcontroller if the software stops \"kicking\" it in time, for example after a hang",
+          "It keeps the time of day",
+          "It counts button presses"
+        ],
+        "correctOption": 1,
+        "explanation": "Firmware must reset the watchdog regularly. A crash or infinite loop stops that, and the watchdog restarts the system."
+      },
+      {
+        "key": "embedded-systems-b-14",
+        "topic": "Memory",
+        "prompt": "How do flash memory and RAM differ in a microcontroller?",
+        "options": [
+          "They are the same",
+          "RAM keeps data without power",
+          "Flash is faster to write than RAM",
+          "Flash keeps the program when power is off; RAM holds variables and is lost without power"
+        ],
+        "correctOption": 3,
+        "explanation": "Flash has limited write cycles, so data that changes often goes in RAM, or in EEPROM if it must survive power loss."
+      },
+      {
+        "key": "embedded-systems-b-15",
+        "topic": "Number Systems",
+        "prompt": "What is 0x2F in decimal?",
+        "options": [
+          "47",
+          "32",
+          "215",
+          "15"
+        ],
+        "correctOption": 0,
+        "explanation": "2 × 16 + 15 = 47. In binary it is 0010 1111; each hex digit maps to exactly four bits."
+      },
+      {
+        "key": "embedded-systems-b-16",
+        "topic": "Sensors",
+        "prompt": "How does a thermistor sense temperature?",
+        "options": [
+          "It produces light",
+          "Its electrical resistance changes with temperature",
+          "It measures pressure",
+          "It counts pulses"
+        ],
+        "correctOption": 1,
+        "explanation": "An NTC thermistor's resistance falls as it heats up. It is usually read through a voltage divider and an ADC."
+      },
+      {
+        "key": "embedded-systems-b-17",
+        "topic": "Firmware Design",
+        "prompt": "What is a \"super loop\" in embedded firmware?",
+        "options": [
+          "A hardware timer",
+          "A loop that runs only once",
+          "A main loop that runs forever, calling each task in turn",
+          "A recursive function"
+        ],
+        "correctOption": 2,
+        "explanation": "It is the simplest architecture, with interrupts for urgent events. An RTOS becomes useful as timing needs grow."
+      },
+      {
+        "key": "embedded-systems-b-18",
+        "topic": "Data Types",
+        "prompt": "What does this C code print? (Assume <stdio.h> and <stdint.h> are included.)\n\n```c\nuint8_t x = 250;\nx += 10;\nprintf(\"%u\", x);\n```",
+        "options": [
+          "255",
+          "260",
+          "4",
+          "10"
+        ],
+        "correctOption": 2,
+        "explanation": "uint8_t holds 0 to 255 and wraps modulo 256: 260 - 256 = 4. Unsigned wraparound is well defined in C."
+      },
+      {
+        "key": "embedded-systems-b-19",
+        "topic": "Circuits",
+        "prompt": "Two 10 kΩ resistors form a voltage divider from 5 V to ground. What is the voltage at the middle?",
+        "options": [
+          "0 V",
+          "5 V",
+          "1.25 V",
+          "2.5 V"
+        ],
+        "correctOption": 3,
+        "explanation": "Vout = Vin × R2 / (R1 + R2) = 5 × 10 / 20 = 2.5 V. Dividers scale sensor voltages into an ADC's range."
+      },
+      {
+        "key": "embedded-systems-b-20",
+        "topic": "Firmware",
+        "prompt": "What is firmware?",
+        "options": [
+          "A desktop application",
+          "A type of circuit board",
+          "A hardware fault",
+          "Software stored in a device's non-volatile memory that controls its hardware"
+        ],
+        "correctOption": 3,
+        "explanation": "It is usually updated less often than apps; safe over-the-air updates need a bootloader and a fallback image."
+      }
+    ],
+    "Intermediate": [
+      {
+        "key": "embedded-systems-i-01",
+        "topic": "C for Embedded",
+        "prompt": "Why should a variable shared between an interrupt handler and the main loop be declared volatile?",
+        "options": [
+          "It makes the variable read-only",
+          "It makes access atomic",
+          "It stores the variable in flash",
+          "It stops the compiler caching the value in a register, so every access really reads or writes memory"
+        ],
+        "correctOption": 3,
+        "explanation": "Without volatile, an optimised loop such as while (!flag) might never see the ISR's change."
+      },
+      {
+        "key": "embedded-systems-i-02",
+        "topic": "Interrupts",
+        "prompt": "Which is good practice inside an interrupt service routine?",
+        "options": [
+          "Allocate memory with malloc",
+          "Print debug messages with printf",
+          "Wait with a delay loop",
+          "Keep it short: record the event or set a flag and do the heavy work in the main loop or a task"
+        ],
+        "correctOption": 3,
+        "explanation": "Long ISRs delay other interrupts and can miss events. Blocking calls inside an ISR can deadlock the system."
+      },
+      {
+        "key": "embedded-systems-i-03",
+        "topic": "Communication",
+        "prompt": "How does I²C connect several devices?",
+        "options": [
+          "With a separate wire per device",
+          "Over two shared lines, SDA (data) and SCL (clock), with each device chosen by its address",
+          "Wirelessly",
+          "With four lines, one of them a chip select"
+        ],
+        "correctOption": 1,
+        "explanation": "The lines need pull-up resistors because devices only pull them low. Address clashes are a common wiring problem."
+      },
+      {
+        "key": "embedded-systems-i-04",
+        "topic": "Communication",
+        "prompt": "Which is true of SPI?",
+        "options": [
+          "It is asynchronous with no clock",
+          "It uses only two wires",
+          "It is full-duplex, with clock (SCK), MOSI and MISO lines and a chip-select line for each device",
+          "Devices are chosen by address bytes"
+        ],
+        "correctOption": 2,
+        "explanation": "SPI is usually faster than I²C but needs more pins as the number of devices grows."
+      },
+      {
+        "key": "embedded-systems-i-05",
+        "topic": "Communication",
+        "prompt": "A UART runs at 9600 baud with 8N1 framing (1 start bit, 8 data bits, 1 stop bit). How many bytes per second can it send at most?",
+        "options": [
+          "960",
+          "1,200",
+          "9,600",
+          "1,067"
+        ],
+        "correctOption": 0,
+        "explanation": "Each byte takes 10 bits on the wire, so 9600 / 10 = 960 bytes per second."
+      },
+      {
+        "key": "embedded-systems-i-06",
+        "topic": "Timers",
+        "prompt": "A 16 MHz clock goes through a prescaler of 64. How many timer ticks make 1 ms?",
+        "options": [
+          "250",
+          "1,000",
+          "16,000",
+          "64"
+        ],
+        "correctOption": 0,
+        "explanation": "The timer runs at 16 MHz / 64 = 250 kHz, a tick every 4 µs, so 1 ms is 250 ticks."
+      },
+      {
+        "key": "embedded-systems-i-07",
+        "topic": "C for Embedded",
+        "prompt": "What does this C code print? (Assume <stdio.h> and <stdint.h> are included.)\n\n```c\nstruct S { char a; int b; };\nprintf(\"%zu\", sizeof(struct S));\n```\n\nAssume a typical 32-bit target with 4-byte int.",
+        "options": [
+          "4",
+          "5",
+          "8",
+          "6"
+        ],
+        "correctOption": 2,
+        "explanation": "b must be 4-byte aligned, so 3 padding bytes follow a. Ordering members from largest to smallest reduces padding."
+      },
+      {
+        "key": "embedded-systems-i-08",
+        "topic": "Data Representation",
+        "prompt": "What does this C code print? (Assume <stdio.h> and <stdint.h> are included.)\n\n```c\nuint32_t v = 0x12345678;\nuint8_t *p = (uint8_t *)&v;\nprintf(\"%02X\", p[0]);\n```\n\nAssume a little-endian microcontroller.",
+        "options": [
+          "78",
+          "12",
+          "34",
+          "56"
+        ],
+        "correctOption": 0,
+        "explanation": "Little-endian systems store the least significant byte at the lowest address. Network protocols traditionally use big-endian."
+      },
+      {
+        "key": "embedded-systems-i-09",
+        "topic": "Bit Manipulation",
+        "prompt": "What does this C code print? (Assume <stdio.h> and <stdint.h> are included.)\n\n```c\nuint8_t reg = 0xA5;\nprintf(\"%u\", (reg >> 4) & 0x0F);\n```",
+        "options": [
+          "165",
+          "5",
+          "10",
+          "15"
+        ],
+        "correctOption": 2,
+        "explanation": "Shifting right by 4 moves the high nibble down, and the mask keeps 4 bits: 0xA = 10."
+      },
+      {
+        "key": "embedded-systems-i-10",
+        "topic": "Signals",
+        "prompt": "A sensor signal contains frequencies up to 5 kHz. What is the minimum sampling rate that avoids aliasing?",
+        "options": [
+          "2.5 kHz",
+          "5 kHz",
+          "More than 10 kHz",
+          "50 kHz"
+        ],
+        "correctOption": 2,
+        "explanation": "The Nyquist criterion requires sampling at more than twice the highest frequency. In practice you sample faster and use an anti-aliasing filter."
+      },
+      {
+        "key": "embedded-systems-i-11",
+        "topic": "RTOS",
+        "prompt": "What is the main reason to use a real-time operating system (RTOS)?",
+        "options": [
+          "To run a graphical desktop",
+          "Predictable scheduling of tasks by priority, so time-critical work meets its deadlines",
+          "To make code run faster in every case",
+          "To avoid writing drivers"
+        ],
+        "correctOption": 1,
+        "explanation": "Real-time means predictable timing, not necessarily fast. FreeRTOS and Zephyr are common examples."
+      },
+      {
+        "key": "embedded-systems-i-12",
+        "topic": "RTOS",
+        "prompt": "What is the difference between hard and soft real-time systems?",
+        "options": [
+          "In hard real-time a missed deadline is a failure; in soft real-time it only degrades quality",
+          "Hard real-time uses hardware and soft uses software",
+          "Soft real-time systems have no deadlines",
+          "They are the same"
+        ],
+        "correctOption": 0,
+        "explanation": "An airbag controller is hard real-time; video streaming is soft real-time."
+      },
+      {
+        "key": "embedded-systems-i-13",
+        "topic": "RTOS",
+        "prompt": "How does a mutex differ from a binary semaphore in most RTOSes?",
+        "options": [
+          "Mutexes can only be used in ISRs",
+          "They are identical",
+          "A semaphore has an owner and a mutex does not",
+          "A mutex has an owner that must release it and usually supports priority inheritance; a semaphore is a signal any task can give"
+        ],
+        "correctOption": 3,
+        "explanation": "Use mutexes to protect shared resources, and semaphores to signal events such as \"data ready\" from an ISR to a task."
+      },
+      {
+        "key": "embedded-systems-i-14",
+        "topic": "Hardware Access",
+        "prompt": "What is memory-mapped I/O?",
+        "options": [
+          "Peripheral registers appear at fixed memory addresses, so the CPU controls hardware with ordinary loads and stores",
+          "Storing files in RAM",
+          "Copying memory to a disk",
+          "Using virtual memory"
+        ],
+        "correctOption": 0,
+        "explanation": "In C, registers are typically accessed through volatile pointers to those addresses, often wrapped by a vendor header."
+      },
+      {
+        "key": "embedded-systems-i-15",
+        "topic": "DMA",
+        "prompt": "What does a DMA controller do?",
+        "options": [
+          "It schedules tasks",
+          "It encrypts memory",
+          "It manages power",
+          "It moves data between peripherals and memory without the CPU copying each byte"
+        ],
+        "correctOption": 3,
+        "explanation": "For example, it can fill a buffer from the ADC in the background and raise an interrupt when the buffer is full."
+      },
+      {
+        "key": "embedded-systems-i-16",
+        "topic": "Power",
+        "prompt": "How do battery-powered devices usually save power?",
+        "options": [
+          "By disabling interrupts",
+          "By running the CPU at full speed constantly",
+          "By polling sensors as fast as possible",
+          "By sleeping most of the time and waking on an interrupt or timer to do brief work"
+        ],
+        "correctOption": 3,
+        "explanation": "Average current is dominated by how long the device is awake, so finish the work quickly and go back to sleep."
+      },
+      {
+        "key": "embedded-systems-i-17",
+        "topic": "Fixed-Point",
+        "prompt": "In Q8.8 fixed-point format (8 integer bits, 8 fractional bits), what integer represents 1.5?",
+        "options": [
+          "15",
+          "384",
+          "150",
+          "256"
+        ],
+        "correctOption": 1,
+        "explanation": "Multiply by 2⁸: 1.5 × 256 = 384. Fixed-point avoids slow floating point on MCUs without an FPU."
+      },
+      {
+        "key": "embedded-systems-i-18",
+        "topic": "Data Representation",
+        "prompt": "What does this C code print? (Assume <stdio.h> and <stdint.h> are included.)\n\n```c\nint8_t x = (int8_t)0xFF;\nprintf(\"%d\", x);\n```",
+        "options": [
+          "-127",
+          "255",
+          "-1",
+          "0"
+        ],
+        "correctOption": 2,
+        "explanation": "In two's complement, all bits set means -1. Converting an out-of-range value to a signed type is implementation-defined, but on two's complement targets this gives -1."
+      },
+      {
+        "key": "embedded-systems-i-19",
+        "topic": "Boot Process",
+        "prompt": "What does a bootloader do on a microcontroller?",
+        "options": [
+          "It powers the board",
+          "It runs first after reset and can install a new firmware image, then starts the application",
+          "It compiles the code",
+          "It is the main application"
+        ],
+        "correctOption": 1,
+        "explanation": "Bootloaders enable field and over-the-air updates. A safe design keeps a working image if an update fails."
+      },
+      {
+        "key": "embedded-systems-i-20",
+        "topic": "C for Embedded",
+        "prompt": "What does this C code print? (Assume <stdio.h> and <stdint.h> are included.)\n\n```c\nunsigned int u = 1;\nint i = -1;\nprintf(\"%s\", i < u ? \"true\" : \"false\");\n```",
+        "options": [
+          "true",
+          "false",
+          "It does not compile",
+          "-1"
+        ],
+        "correctOption": 1,
+        "explanation": "i is converted to unsigned before the comparison, so -1 becomes UINT_MAX, which is larger than 1. Compilers warn about signed/unsigned comparisons."
+      }
+    ],
+    "Advanced": [
+      {
+        "key": "embedded-systems-a-01",
+        "topic": "RTOS",
+        "prompt": "What is priority inversion, and what commonly fixes it?",
+        "options": [
+          "A task runs too often; slowing the clock fixes it",
+          "Two tasks swap priorities on purpose; disabling interrupts fixes it",
+          "A high-priority task waits on a lock held by a low-priority task, which a medium-priority task keeps preempting; priority inheritance fixes it",
+          "Interrupts get lower priority than tasks; nested interrupts fix it"
+        ],
+        "correctOption": 2,
+        "explanation": "Priority inheritance temporarily raises the lock holder to the waiting task's priority. It famously caused resets on the Mars Pathfinder lander."
+      },
+      {
+        "key": "embedded-systems-a-02",
+        "topic": "Concurrency",
+        "prompt": "On an 8-bit MCU, the main loop reads a 16-bit counter that an ISR updates. What can go wrong, and how is it fixed?",
+        "options": [
+          "The ISR cannot write to it; use a global",
+          "Nothing, because 16-bit reads are always atomic",
+          "The counter overflows; make it 32-bit",
+          "The read takes two instructions, so the ISR can change it halfway; briefly disable interrupts or use an atomic block"
+        ],
+        "correctOption": 3,
+        "explanation": "This is a torn read. volatile alone does not fix it, because volatile does not make an access atomic."
+      },
+      {
+        "key": "embedded-systems-a-03",
+        "topic": "Scheduling",
+        "prompt": "What is the Liu and Layland utilisation bound for scheduling 3 periodic tasks with rate-monotonic priorities?",
+        "options": [
+          "About 78%",
+          "100%",
+          "69%",
+          "50%"
+        ],
+        "correctOption": 0,
+        "explanation": "U ≤ n(2^(1/n) - 1) = 3 × (2^(1/3) - 1) ≈ 0.780. If total utilisation is under this bound, all deadlines are met. The bound tends to about 69% as n grows."
+      },
+      {
+        "key": "embedded-systems-a-04",
+        "topic": "Scheduling",
+        "prompt": "In rate-monotonic scheduling, which task gets the highest priority?",
+        "options": [
+          "The task created first",
+          "The task with the longest execution time",
+          "The task with the shortest period",
+          "The task with the most code"
+        ],
+        "correctOption": 2,
+        "explanation": "It is a fixed-priority scheme and is optimal among fixed-priority schedulers for independent periodic tasks with deadlines equal to their periods."
+      },
+      {
+        "key": "embedded-systems-a-05",
+        "topic": "Memory",
+        "prompt": "How do embedded developers commonly detect stack overflow?",
+        "options": [
+          "Stack overflow cannot happen on microcontrollers",
+          "By printing the stack size",
+          "Fill the stack with a known pattern at start-up and check how much was overwritten, or use the MPU or RTOS checks",
+          "By increasing the clock speed"
+        ],
+        "correctOption": 2,
+        "explanation": "Stack overflows silently corrupt nearby memory and cause strange bugs. Static stack-usage analysis helps size each stack."
+      },
+      {
+        "key": "embedded-systems-a-06",
+        "topic": "Memory",
+        "prompt": "Why do many hard real-time systems avoid malloc after start-up?",
+        "options": [
+          "malloc is not part of C",
+          "Allocation time can vary and memory can fragment, so a request may fail unpredictably long after deployment",
+          "Heap memory is slower than flash",
+          "malloc needs an internet connection"
+        ],
+        "correctOption": 1,
+        "explanation": "Static allocation or fixed-size memory pools give predictable timing and no fragmentation."
+      },
+      {
+        "key": "embedded-systems-a-07",
+        "topic": "C for Embedded",
+        "prompt": "Does volatile make a variable safe to share between threads or an ISR?",
+        "options": [
+          "Only for floats",
+          "Yes, always",
+          "Only on 32-bit processors",
+          "No; it only stops the compiler optimising accesses away, and does not make them atomic or ordered"
+        ],
+        "correctOption": 3,
+        "explanation": "Use atomics, critical sections or RTOS primitives for synchronisation. volatile is meant for memory-mapped hardware and simple ISR flags."
+      },
+      {
+        "key": "embedded-systems-a-08",
+        "topic": "Hardware Access",
+        "prompt": "Why can a read-modify-write such as REG |= BIT on a register shared with an ISR be unsafe?",
+        "options": [
+          "Bitwise OR is not allowed on registers",
+          "An interrupt between the read and the write can change the register, and the main code then writes back a stale value",
+          "It always resets the MCU",
+          "Registers cannot be read"
+        ],
+        "correctOption": 1,
+        "explanation": "Protect it with a critical section, or use hardware set/clear registers or bit-banding, which change bits atomically."
+      },
+      {
+        "key": "embedded-systems-a-09",
+        "topic": "Data Structures",
+        "prompt": "What does this C code print? (Assume <stdio.h> and <stdint.h> are included.)\n\n```c\n#define SIZE 16\nuint8_t head = 15;\nhead = (head + 1) & (SIZE - 1);\nprintf(\"%u\", head);\n```",
+        "options": [
+          "1",
+          "16",
+          "15",
+          "0"
+        ],
+        "correctOption": 3,
+        "explanation": "With a power-of-two size, masking with SIZE - 1 is a fast modulo, so the ring buffer index wraps from 15 back to 0."
+      },
+      {
+        "key": "embedded-systems-a-10",
+        "topic": "Communication",
+        "prompt": "What is a CRC used for in embedded communication?",
+        "options": [
+          "Encrypting the data",
+          "Detecting accidental corruption in transmitted or stored data",
+          "Compressing packets",
+          "Assigning device addresses"
+        ],
+        "correctOption": 1,
+        "explanation": "CRCs catch burst errors well and are cheap in hardware. They are not cryptographic, so they do not stop deliberate tampering."
+      },
+      {
+        "key": "embedded-systems-a-11",
+        "topic": "Reliability",
+        "prompt": "Why is it a bad idea to kick the watchdog from a periodic timer interrupt?",
+        "options": [
+          "The interrupt keeps firing even if the main loop is stuck, so the watchdog never catches the hang",
+          "Timers cannot run during the watchdog",
+          "It uses too much power",
+          "Watchdogs cannot be reset by interrupts"
+        ],
+        "correctOption": 0,
+        "explanation": "Kick it only after confirming that all critical tasks have made progress, so it guards the whole system."
+      },
+      {
+        "key": "embedded-systems-a-12",
+        "topic": "ADC",
+        "prompt": "What is the size of one step (LSB) of a 12-bit ADC with a 3.3 V reference?",
+        "options": [
+          "About 3.2 mV",
+          "About 0.81 mV",
+          "About 0.27 mV",
+          "3.3 mV"
+        ],
+        "correctOption": 1,
+        "explanation": "3.3 V / 4096 ≈ 0.806 mV. Noise and reference accuracy often limit real precision before resolution does."
+      },
+      {
+        "key": "embedded-systems-a-13",
+        "topic": "Power",
+        "prompt": "A device draws 0.5 mA on average from a 2,000 mAh battery. Ignoring self-discharge, about how long does the battery last?",
+        "options": [
+          "About 4 years",
+          "About 40 days",
+          "About 167 days",
+          "About 4,000 days"
+        ],
+        "correctOption": 2,
+        "explanation": "2,000 / 0.5 = 4,000 hours, about 167 days. Real life is shorter because of self-discharge, temperature and voltage cut-off."
+      },
+      {
+        "key": "embedded-systems-a-14",
+        "topic": "Power",
+        "prompt": "A device draws 10 mA while awake for 1% of the time and 10 µA while asleep the rest of the time. What is its average current?",
+        "options": [
+          "About 0.01 mA",
+          "About 5 mA",
+          "About 1 mA",
+          "About 0.11 mA"
+        ],
+        "correctOption": 3,
+        "explanation": "0.01 × 10 mA + 0.99 × 0.01 mA ≈ 0.11 mA. The awake time dominates, so cutting it saves the most power."
+      },
+      {
+        "key": "embedded-systems-a-15",
+        "topic": "Drivers",
+        "prompt": "Why separate a hardware abstraction layer (HAL) from application code?",
+        "options": [
+          "It makes the code run faster",
+          "The application uses a stable interface, so the code can move to another chip by changing only the HAL",
+          "HALs are required by C",
+          "It removes the need for drivers"
+        ],
+        "correctOption": 1,
+        "explanation": "It also makes testing easier, because the HAL can be replaced with fakes on a PC."
+      },
+      {
+        "key": "embedded-systems-a-16",
+        "topic": "Interrupts",
+        "prompt": "Which factor increases interrupt latency?",
+        "options": [
+          "Long sections of code with interrupts disabled",
+          "Shorter ISRs",
+          "A faster clock",
+          "Higher interrupt priority"
+        ],
+        "correctOption": 0,
+        "explanation": "Latency is the time from the event to the first ISR instruction. Keeping critical sections short keeps it low and predictable."
+      },
+      {
+        "key": "embedded-systems-a-17",
+        "topic": "Communication",
+        "prompt": "Why use functions such as htonl() when sending a 32-bit value over a network?",
+        "options": [
+          "They check it for errors",
+          "They compress the value",
+          "They encrypt it",
+          "They convert from the host's byte order to network byte order (big-endian), so different machines agree on the value"
+        ],
+        "correctOption": 3,
+        "explanation": "On a big-endian host the conversion does nothing. Always convert at the boundary, never in the middle of your logic."
+      },
+      {
+        "key": "embedded-systems-a-18",
+        "topic": "C for Embedded",
+        "prompt": "When is a pointer to a register declared as const volatile?",
+        "options": [
+          "For a value stored in flash only",
+          "Never; the qualifiers contradict each other",
+          "For a read-only hardware register, such as a status register, whose value hardware can change",
+          "For a variable that never changes"
+        ],
+        "correctOption": 2,
+        "explanation": "const stops the code writing to it, and volatile makes every read fetch the current hardware value."
+      },
+      {
+        "key": "embedded-systems-a-19",
+        "topic": "C for Embedded",
+        "prompt": "Why is 1 << 31 risky on a target with 32-bit int?",
+        "options": [
+          "The result does not fit in a signed int, which is undefined behaviour in C; write 1u << 31 instead",
+          "It always equals zero",
+          "Shifts by more than 8 are not allowed",
+          "It is fine on all compilers"
+        ],
+        "correctOption": 0,
+        "explanation": "Shifting a 1 into the sign bit of a signed int overflows it. Use unsigned types for bit masks."
+      },
+      {
+        "key": "embedded-systems-a-20",
+        "topic": "Power",
+        "prompt": "What does brown-out detection do?",
+        "options": [
+          "It resets or holds the MCU when the supply voltage drops below a safe level, avoiding erratic behaviour",
+          "It detects overheating",
+          "It measures battery capacity",
+          "It dims the display"
+        ],
+        "correctOption": 0,
+        "explanation": "At low voltage, flash writes and logic can fail unpredictably. A clean reset is much safer."
+      }
+    ]
+  }
+}
