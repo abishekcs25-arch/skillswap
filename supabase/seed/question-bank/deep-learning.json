@@ -1,0 +1,791 @@
+{
+  "skillId": "deep-learning",
+  "levels": {
+    "Beginner": [
+      {
+        "key": "deep-learning-b-01",
+        "topic": "Neural Networks",
+        "prompt": "What does a single artificial neuron compute?",
+        "options": [
+          "A random number scaled by its inputs",
+          "The average of its inputs",
+          "The largest of its inputs",
+          "A weighted sum of its inputs plus a bias, passed through an activation function"
+        ],
+        "correctOption": 3,
+        "explanation": "Training adjusts the weights and bias. The activation function adds the non-linearity that lets networks model complex patterns."
+      },
+      {
+        "key": "deep-learning-b-02",
+        "topic": "Activation Functions",
+        "prompt": "What does ReLU output for the inputs -3 and 2?",
+        "options": [
+          "0 and 2",
+          "-3 and 2",
+          "0 and 1",
+          "3 and 2"
+        ],
+        "correctOption": 0,
+        "explanation": "ReLU(x) = max(0, x): negative inputs become 0 and positive inputs pass through unchanged."
+      },
+      {
+        "key": "deep-learning-b-03",
+        "topic": "Activation Functions",
+        "prompt": "Why do neural networks need non-linear activation functions?",
+        "options": [
+          "They reduce the number of parameters",
+          "They make training faster on GPUs",
+          "Without them, any stack of layers collapses into a single linear transformation",
+          "They prevent overfitting"
+        ],
+        "correctOption": 2,
+        "explanation": "A composition of linear functions is still linear, so depth would add nothing. Non-linearities let the network approximate complex functions."
+      },
+      {
+        "key": "deep-learning-b-04",
+        "topic": "Training",
+        "prompt": "What is one epoch?",
+        "options": [
+          "One layer of the network",
+          "One gradient update",
+          "One complete pass of the training data through the model",
+          "One prediction"
+        ],
+        "correctOption": 2,
+        "explanation": "With 10,000 examples and a batch size of 100, one epoch is 100 gradient updates."
+      },
+      {
+        "key": "deep-learning-b-05",
+        "topic": "Training",
+        "prompt": "What does the batch size control?",
+        "options": [
+          "How many epochs to train for",
+          "How many layers the model has",
+          "How many training examples are used to compute each gradient update",
+          "The size of the test set"
+        ],
+        "correctOption": 2,
+        "explanation": "Larger batches give smoother gradient estimates and use the GPU better, but need more memory."
+      },
+      {
+        "key": "deep-learning-b-06",
+        "topic": "Training",
+        "prompt": "What usually happens if the learning rate is far too high?",
+        "options": [
+          "Training converges more accurately",
+          "The loss oscillates or diverges instead of decreasing",
+          "The model stops using its biases",
+          "Nothing; the optimiser corrects it automatically"
+        ],
+        "correctOption": 1,
+        "explanation": "Each step overshoots the minimum. Too low a rate has the opposite problem: very slow progress."
+      },
+      {
+        "key": "deep-learning-b-07",
+        "topic": "Generalisation",
+        "prompt": "Training loss keeps falling while validation loss starts rising. What is happening?",
+        "options": [
+          "The validation set is too large",
+          "The model is underfitting",
+          "The learning rate is too low",
+          "The model is overfitting the training data"
+        ],
+        "correctOption": 3,
+        "explanation": "The model is memorising training-specific noise. Remedies include early stopping, more data, augmentation and regularisation."
+      },
+      {
+        "key": "deep-learning-b-08",
+        "topic": "Regularisation",
+        "prompt": "What does dropout do during training?",
+        "options": [
+          "It randomly sets a fraction of activations to zero, so the network cannot rely on any single unit",
+          "It removes the worst training examples",
+          "It lowers the learning rate",
+          "It deletes layers that are not useful"
+        ],
+        "correctOption": 0,
+        "explanation": "Dropout acts like training many thinned networks at once, which reduces overfitting. It is switched off at inference time."
+      },
+      {
+        "key": "deep-learning-b-09",
+        "topic": "Output Layers",
+        "prompt": "Which output layer and loss suit classifying an image into exactly one of 10 classes?",
+        "options": [
+          "One unit with no activation and hinge loss",
+          "One unit with ReLU and mean squared error",
+          "10 units with sigmoid and mean absolute error",
+          "10 units with softmax, trained with cross-entropy loss"
+        ],
+        "correctOption": 3,
+        "explanation": "Softmax turns the 10 scores into probabilities that sum to 1, and cross-entropy penalises low probability on the true class."
+      },
+      {
+        "key": "deep-learning-b-10",
+        "topic": "Output Layers",
+        "prompt": "Which output layer suits a yes/no (binary) classification?",
+        "options": [
+          "Two units with ReLU",
+          "One unit with a sigmoid activation, trained with binary cross-entropy",
+          "One unit with ReLU and mean squared error",
+          "Ten units with softmax"
+        ],
+        "correctOption": 1,
+        "explanation": "Sigmoid squashes the output into (0, 1), which is read as the probability of the positive class."
+      },
+      {
+        "key": "deep-learning-b-11",
+        "topic": "Training",
+        "prompt": "What does backpropagation compute?",
+        "options": [
+          "The number of layers needed",
+          "The network's predictions",
+          "The best learning rate",
+          "The gradient of the loss with respect to every weight, using the chain rule from the output back to the input"
+        ],
+        "correctOption": 3,
+        "explanation": "An optimiser such as SGD or Adam then uses these gradients to update the weights."
+      },
+      {
+        "key": "deep-learning-b-12",
+        "topic": "Architecture",
+        "prompt": "How many trainable parameters does a fully connected layer with 10 inputs and 5 outputs (with biases) have?",
+        "options": [
+          "55",
+          "50",
+          "15",
+          "60"
+        ],
+        "correctOption": 0,
+        "explanation": "Each of the 5 outputs has 10 weights and 1 bias: 5 × (10 + 1) = 55."
+      },
+      {
+        "key": "deep-learning-b-13",
+        "topic": "CNNs",
+        "prompt": "What kind of data are convolutional neural networks especially suited to?",
+        "options": [
+          "Grid-like data such as images",
+          "Unordered sets of database rows",
+          "Encrypted text",
+          "Single numbers"
+        ],
+        "correctOption": 0,
+        "explanation": "Convolutions reuse the same small filters across the whole image, capturing local patterns with far fewer parameters than dense layers."
+      },
+      {
+        "key": "deep-learning-b-14",
+        "topic": "CNNs",
+        "prompt": "What is the output size of 2 × 2 max pooling with stride 2 applied to a 28 × 28 feature map?",
+        "options": [
+          "26 × 26",
+          "27 × 27",
+          "14 × 14",
+          "7 × 7"
+        ],
+        "correctOption": 2,
+        "explanation": "Each non-overlapping 2 × 2 block becomes one value, halving each dimension."
+      },
+      {
+        "key": "deep-learning-b-15",
+        "topic": "CNNs",
+        "prompt": "What does 2 × 2 max pooling output for the block [[1, 3], [2, 0]]?",
+        "options": [
+          "1.5",
+          "3",
+          "6",
+          "0"
+        ],
+        "correctOption": 1,
+        "explanation": "Max pooling keeps the largest value in each window. Average pooling would give 1.5."
+      },
+      {
+        "key": "deep-learning-b-16",
+        "topic": "RNNs",
+        "prompt": "What makes recurrent neural networks suitable for sequences?",
+        "options": [
+          "They carry a hidden state from one time step to the next",
+          "They process every element independently",
+          "They only work on images",
+          "They have no weights"
+        ],
+        "correctOption": 0,
+        "explanation": "The same weights are applied at every step, and the hidden state summarises what has been seen so far."
+      },
+      {
+        "key": "deep-learning-b-17",
+        "topic": "Hardware",
+        "prompt": "Why are GPUs used to train neural networks?",
+        "options": [
+          "GPUs reduce the number of parameters",
+          "GPUs have more storage than CPUs",
+          "Neural networks only run on graphics hardware",
+          "Training is dominated by large matrix operations that GPUs run in parallel across thousands of cores"
+        ],
+        "correctOption": 3,
+        "explanation": "Matrix multiplication is highly parallel. Specialised units such as tensor cores accelerate it further."
+      },
+      {
+        "key": "deep-learning-b-18",
+        "topic": "Loss Functions",
+        "prompt": "Which loss function is standard for predicting a continuous value, such as a house price?",
+        "options": [
+          "Cross-entropy",
+          "Mean squared error",
+          "Hinge loss",
+          "Accuracy"
+        ],
+        "correctOption": 1,
+        "explanation": "MSE penalises large errors heavily. Mean absolute error is less sensitive to outliers."
+      },
+      {
+        "key": "deep-learning-b-19",
+        "topic": "Evaluation",
+        "prompt": "What is a validation set used for?",
+        "options": [
+          "Training the weights",
+          "Tuning hyperparameters and deciding when to stop training, without touching the test set",
+          "Replacing the test set",
+          "Storing the final model"
+        ],
+        "correctOption": 1,
+        "explanation": "If you tune on the test set, its score becomes optimistic. The test set should be used once, at the end."
+      },
+      {
+        "key": "deep-learning-b-20",
+        "topic": "Tensors",
+        "prompt": "In PyTorch's usual (N, C, H, W) layout, what is the shape of a batch of 32 RGB images that are 64 × 64 pixels?",
+        "options": [
+          "(3, 32, 64, 64)",
+          "(32, 64, 64, 3)",
+          "(32, 3, 64, 64)",
+          "(64, 64, 3, 32)"
+        ],
+        "correctOption": 2,
+        "explanation": "N is the batch size, C the channels (3 for RGB), and H and W the height and width. TensorFlow defaults to channels-last (N, H, W, C)."
+      }
+    ],
+    "Intermediate": [
+      {
+        "key": "deep-learning-i-01",
+        "topic": "CNNs",
+        "prompt": "A 32 × 32 input passes through a 5 × 5 convolution with stride 1 and no padding. What is the output size?",
+        "options": [
+          "30 × 30",
+          "32 × 32",
+          "27 × 27",
+          "28 × 28"
+        ],
+        "correctOption": 3,
+        "explanation": "Output = (W - K + 2P) / S + 1 = (32 - 5 + 0) / 1 + 1 = 28."
+      },
+      {
+        "key": "deep-learning-i-02",
+        "topic": "CNNs",
+        "prompt": "A 64 × 64 input passes through a 3 × 3 convolution with stride 2 and padding 1. What is the output size?",
+        "options": [
+          "32 × 32",
+          "31 × 31",
+          "64 × 64",
+          "33 × 33"
+        ],
+        "correctOption": 0,
+        "explanation": "floor((64 - 3 + 2 × 1) / 2) + 1 = floor(31.5) + 1 = 32. Stride 2 roughly halves each dimension."
+      },
+      {
+        "key": "deep-learning-i-03",
+        "topic": "CNNs",
+        "prompt": "How many parameters does a convolution layer with 16 filters of size 3 × 3 over a 3-channel input have, including biases?",
+        "options": [
+          "432",
+          "448",
+          "144",
+          "160"
+        ],
+        "correctOption": 1,
+        "explanation": "Each filter has 3 × 3 × 3 = 27 weights plus 1 bias, and there are 16 filters: 16 × 28 = 448. The count does not depend on the image size."
+      },
+      {
+        "key": "deep-learning-i-04",
+        "topic": "Training Dynamics",
+        "prompt": "What is the largest value the derivative of the sigmoid function can take?",
+        "options": [
+          "0.5",
+          "1",
+          "0.25",
+          "4"
+        ],
+        "correctOption": 2,
+        "explanation": "σ'(x) = σ(x)(1 - σ(x)), which peaks at x = 0 with 0.5 × 0.5. Multiplying many such factors in backpropagation makes gradients vanish in deep sigmoid networks."
+      },
+      {
+        "key": "deep-learning-i-05",
+        "topic": "Activation Functions",
+        "prompt": "Why does ReLU usually train deep networks faster than sigmoid?",
+        "options": [
+          "Its gradient is 1 for every positive input, so it does not saturate there and gradients shrink less",
+          "It has more parameters",
+          "It outputs probabilities",
+          "It is differentiable everywhere"
+        ],
+        "correctOption": 0,
+        "explanation": "Sigmoid saturates near 0 and 1, where its gradient is almost zero. ReLU is also very cheap to compute."
+      },
+      {
+        "key": "deep-learning-i-06",
+        "topic": "Normalisation",
+        "prompt": "What does batch normalisation do?",
+        "options": [
+          "It divides every weight by the batch size",
+          "It normalises a layer's inputs using the mean and variance of the current mini-batch, then applies a learned scale and shift",
+          "It sorts the training data",
+          "It removes outliers from the batch"
+        ],
+        "correctOption": 1,
+        "explanation": "It stabilises and speeds up training and allows higher learning rates. The learned scale and shift keep the layer expressive."
+      },
+      {
+        "key": "deep-learning-i-07",
+        "topic": "Optimisers",
+        "prompt": "What does the Adam optimiser combine?",
+        "options": [
+          "Two different loss functions",
+          "Dropout and weight decay",
+          "Batch norm and ReLU",
+          "Momentum (a running average of gradients) and per-parameter learning rates scaled by a running average of squared gradients"
+        ],
+        "correctOption": 3,
+        "explanation": "Adam adapts the step size for each weight and includes bias correction for the early steps. It is a common default."
+      },
+      {
+        "key": "deep-learning-i-08",
+        "topic": "Optimisers",
+        "prompt": "With momentum update v ← 0.9 × v + g, what is the new v if v = 2 and the gradient g = 1?",
+        "options": [
+          "1.9",
+          "3",
+          "2.8",
+          "2.9"
+        ],
+        "correctOption": 2,
+        "explanation": "0.9 × 2 + 1 = 2.8. Momentum accumulates past gradients, smoothing noisy updates and speeding up travel along consistent directions."
+      },
+      {
+        "key": "deep-learning-i-09",
+        "topic": "Regularisation",
+        "prompt": "With inverted dropout and a drop probability of 0.5, an activation of 3 survives during training. What value is passed on?",
+        "options": [
+          "6",
+          "3",
+          "1.5",
+          "0"
+        ],
+        "correctOption": 0,
+        "explanation": "Survivors are scaled by 1 / (1 - p) = 2, so the expected activation stays the same and no rescaling is needed at inference."
+      },
+      {
+        "key": "deep-learning-i-10",
+        "topic": "Regularisation",
+        "prompt": "What is early stopping?",
+        "options": [
+          "Removing layers that stop learning",
+          "Stopping each epoch halfway",
+          "Stopping training after one epoch",
+          "Stopping training when validation performance stops improving, and keeping the best weights"
+        ],
+        "correctOption": 3,
+        "explanation": "It limits overfitting by watching the validation loss, usually with a patience of several epochs."
+      },
+      {
+        "key": "deep-learning-i-11",
+        "topic": "Regularisation",
+        "prompt": "What does L2 regularisation (weight decay) add to training?",
+        "options": [
+          "Extra layers",
+          "Random noise in the inputs",
+          "A penalty proportional to the sum of squared weights, which pushes weights toward zero",
+          "A larger learning rate"
+        ],
+        "correctOption": 2,
+        "explanation": "Smaller weights give smoother functions that generalise better. AdamW applies weight decay separately from the adaptive gradient update."
+      },
+      {
+        "key": "deep-learning-i-12",
+        "topic": "Transfer Learning",
+        "prompt": "What is transfer learning?",
+        "options": [
+          "Starting from a model pretrained on a large dataset and fine-tuning it for a new, related task",
+          "Moving a model from CPU to GPU",
+          "Copying weights between layers",
+          "Training two models at once"
+        ],
+        "correctOption": 0,
+        "explanation": "Pretrained features such as edges and textures carry over, so you need far less labelled data for the new task."
+      },
+      {
+        "key": "deep-learning-i-13",
+        "topic": "Data",
+        "prompt": "What is data augmentation?",
+        "options": [
+          "Adding more layers",
+          "Creating modified copies of training examples, such as flipped or cropped images, to improve generalisation",
+          "Collecting a larger test set",
+          "Removing noisy labels"
+        ],
+        "correctOption": 1,
+        "explanation": "Augmentations should preserve the label. A flipped cat is still a cat, but a flipped \"6\" might look like another digit."
+      },
+      {
+        "key": "deep-learning-i-14",
+        "topic": "RNNs",
+        "prompt": "How do LSTMs reduce the vanishing gradient problem of plain RNNs?",
+        "options": [
+          "They process sequences in reverse only",
+          "They remove the hidden state",
+          "They use a very large learning rate",
+          "A gated cell state lets information and gradients flow across many time steps with little change"
+        ],
+        "correctOption": 3,
+        "explanation": "The forget, input and output gates control what is kept, added and exposed. GRUs are a simpler gated variant."
+      },
+      {
+        "key": "deep-learning-i-15",
+        "topic": "Embeddings",
+        "prompt": "How many parameters does an embedding layer have for a vocabulary of 10,000 tokens and 300-dimensional vectors?",
+        "options": [
+          "10,300",
+          "3,000,000",
+          "300",
+          "30,000"
+        ],
+        "correctOption": 1,
+        "explanation": "It is a lookup table with one learned 300-number row per token: 10,000 × 300."
+      },
+      {
+        "key": "deep-learning-i-16",
+        "topic": "Softmax",
+        "prompt": "What happens to a softmax distribution when you divide the logits by a temperature greater than 1?",
+        "options": [
+          "The ranking of classes changes",
+          "It becomes sharper, closer to one-hot",
+          "It becomes flatter, closer to uniform",
+          "Nothing"
+        ],
+        "correctOption": 2,
+        "explanation": "Dividing by T > 1 shrinks differences between logits. Language models use temperature to control how random the sampling is."
+      },
+      {
+        "key": "deep-learning-i-17",
+        "topic": "Loss Functions",
+        "prompt": "The model gives the true class a probability of 0.5. What is the cross-entropy loss for this example, using the natural log?",
+        "options": [
+          "About 0.69",
+          "About 0.5",
+          "About 1.39",
+          "0"
+        ],
+        "correctOption": 0,
+        "explanation": "Loss = -ln(0.5) = ln 2 ≈ 0.693. A probability of 1 would give 0 loss."
+      },
+      {
+        "key": "deep-learning-i-18",
+        "topic": "CNNs",
+        "prompt": "What is the receptive field of two stacked 3 × 3 convolutions with stride 1?",
+        "options": [
+          "3 × 3",
+          "6 × 6",
+          "9 × 9",
+          "5 × 5"
+        ],
+        "correctOption": 3,
+        "explanation": "Each layer adds kernel size - 1 = 2 pixels: 3 + 2 = 5. Stacking small filters gives large receptive fields with fewer parameters than one big filter."
+      },
+      {
+        "key": "deep-learning-i-19",
+        "topic": "Initialisation",
+        "prompt": "What is the purpose of Xavier (Glorot) or He initialisation?",
+        "options": [
+          "Choosing the learning rate",
+          "Setting all weights to zero",
+          "Setting the scale of the random initial weights so activations and gradients keep a stable variance from layer to layer",
+          "Picking the number of layers"
+        ],
+        "correctOption": 2,
+        "explanation": "He initialisation is designed for ReLU. Starting all weights equal would make every unit in a layer learn the same thing."
+      },
+      {
+        "key": "deep-learning-i-20",
+        "topic": "Training",
+        "prompt": "How does a smaller mini-batch typically change the gradient estimates?",
+        "options": [
+          "They become exact",
+          "They become noisier, which can help escape sharp minima but makes each step less precise",
+          "They stop changing",
+          "They become larger in magnitude"
+        ],
+        "correctOption": 1,
+        "explanation": "Each mini-batch gradient is an estimate of the full-data gradient, and its variance shrinks as the batch grows."
+      }
+    ],
+    "Advanced": [
+      {
+        "key": "deep-learning-a-01",
+        "topic": "Attention",
+        "prompt": "In scaled dot-product attention with key dimension d_k = 64, what are the scores QKᵀ divided by?",
+        "options": [
+          "8",
+          "64",
+          "4096",
+          "1"
+        ],
+        "correctOption": 0,
+        "explanation": "They are divided by √d_k = 8. Without it, large dot products push softmax into regions with tiny gradients."
+      },
+      {
+        "key": "deep-learning-a-02",
+        "topic": "Attention",
+        "prompt": "How does the cost of standard self-attention grow with sequence length n?",
+        "options": [
+          "Quadratically, O(n²), because every token attends to every other token",
+          "Linearly, O(n)",
+          "Logarithmically",
+          "It does not depend on n"
+        ],
+        "correctOption": 0,
+        "explanation": "This is why long contexts are expensive, and why efficient-attention variants and kernels such as FlashAttention exist."
+      },
+      {
+        "key": "deep-learning-a-03",
+        "topic": "Transformers",
+        "prompt": "Why do transformers need positional encodings?",
+        "options": [
+          "To replace the feed-forward layers",
+          "To reduce the vocabulary size",
+          "To normalise the activations",
+          "Self-attention by itself treats its input as a set and has no notion of token order"
+        ],
+        "correctOption": 3,
+        "explanation": "Position information is added through fixed sinusoids, learned embeddings or rotary encodings (RoPE)."
+      },
+      {
+        "key": "deep-learning-a-04",
+        "topic": "Transformers",
+        "prompt": "What does multi-head attention provide?",
+        "options": [
+          "Several attention operations in parallel, each in its own learned subspace, so the model can attend to different relationships at once",
+          "One attention operation repeated over more epochs",
+          "Attention over multiple GPUs only",
+          "A way to remove the softmax"
+        ],
+        "correctOption": 0,
+        "explanation": "The head outputs are concatenated and projected back to the model dimension."
+      },
+      {
+        "key": "deep-learning-a-05",
+        "topic": "Architecture",
+        "prompt": "Why do residual connections (y = x + F(x)) allow very deep networks to train?",
+        "options": [
+          "They halve the number of parameters",
+          "The identity path lets gradients flow directly to earlier layers, and layers only need to learn a residual correction",
+          "They remove the need for activations",
+          "They act as dropout"
+        ],
+        "correctOption": 1,
+        "explanation": "ResNets with over 100 layers train well because of them, and every transformer block uses them."
+      },
+      {
+        "key": "deep-learning-a-06",
+        "topic": "Normalisation",
+        "prompt": "Why do transformers usually use layer normalisation instead of batch normalisation?",
+        "options": [
+          "Layer norm has no parameters",
+          "Layer norm normalises across the features of each example, so it does not depend on the batch size or on other sequences",
+          "Batch norm cannot be used on GPUs",
+          "Layer norm is the same as dropout"
+        ],
+        "correctOption": 1,
+        "explanation": "Batch statistics are unreliable with small batches or variable-length sequences, and layer norm behaves the same in training and inference."
+      },
+      {
+        "key": "deep-learning-a-07",
+        "topic": "Transformers",
+        "prompt": "What does the causal mask in a decoder-only transformer do?",
+        "options": [
+          "It hides padding from the loss",
+          "It stops each position attending to later positions, so a token is predicted only from earlier tokens",
+          "It randomly drops attention heads",
+          "It masks out rare words"
+        ],
+        "correctOption": 1,
+        "explanation": "Masked scores are set to -∞ before softmax. This lets the whole sequence be trained in parallel while keeping generation left-to-right."
+      },
+      {
+        "key": "deep-learning-a-08",
+        "topic": "Attention",
+        "prompt": "A query q = [1, 0] attends to keys k1 = [1, 0] and k2 = [0, 1] with unscaled dot-product scores. Roughly what weight does k1 get?",
+        "options": [
+          "0.27",
+          "0.5",
+          "1.0",
+          "0.73"
+        ],
+        "correctOption": 3,
+        "explanation": "The scores are 1 and 0, and softmax gives e / (e + 1) ≈ 0.731 for k1 and about 0.269 for k2."
+      },
+      {
+        "key": "deep-learning-a-09",
+        "topic": "Training Stability",
+        "prompt": "A gradient vector [3, 4] is clipped by norm to a maximum of 1. What does it become?",
+        "options": [
+          "[0.6, 0.8]",
+          "[1, 1]",
+          "[0.3, 0.4]",
+          "[0.75, 1]"
+        ],
+        "correctOption": 0,
+        "explanation": "Its norm is 5, so it is scaled by 1 / 5. Clipping by norm keeps the direction and limits the step size."
+      },
+      {
+        "key": "deep-learning-a-10",
+        "topic": "RNNs",
+        "prompt": "What is the standard remedy for exploding gradients when training RNNs?",
+        "options": [
+          "Using sigmoid in every layer",
+          "Increasing the learning rate",
+          "Removing the hidden state",
+          "Gradient clipping"
+        ],
+        "correctOption": 3,
+        "explanation": "Repeated multiplication by the same weight matrix over time can blow gradients up. Clipping caps their size; gated cells address vanishing."
+      },
+      {
+        "key": "deep-learning-a-11",
+        "topic": "Optimisation",
+        "prompt": "Why do many transformer training runs use learning-rate warmup?",
+        "options": [
+          "Increasing the learning rate gradually over the first steps avoids unstable updates while Adam's statistics and the weights are still poorly estimated",
+          "It shortens training",
+          "It removes the need for a learning-rate schedule",
+          "It reduces memory use"
+        ],
+        "correctOption": 0,
+        "explanation": "Warmup is usually followed by a decay schedule, such as cosine or inverse square root."
+      },
+      {
+        "key": "deep-learning-a-12",
+        "topic": "Transformers",
+        "prompt": "How many weights do the Q, K, V and output projections of one attention layer have when d_model = 512 and there are no biases?",
+        "options": [
+          "786,432",
+          "262,144",
+          "2,048",
+          "1,048,576"
+        ],
+        "correctOption": 3,
+        "explanation": "Each projection is 512 × 512 = 262,144 weights, and there are four. Splitting into heads does not change the total."
+      },
+      {
+        "key": "deep-learning-a-13",
+        "topic": "Efficiency",
+        "prompt": "What is mixed-precision training?",
+        "options": [
+          "Training half the layers on CPU",
+          "Using integers for all weights",
+          "Running most operations in 16-bit floats (FP16 or BF16) while keeping key values such as master weights in FP32",
+          "Alternating between two learning rates"
+        ],
+        "correctOption": 2,
+        "explanation": "It roughly halves memory use and speeds up maths on tensor cores. FP16 needs loss scaling to stop small gradients underflowing; BF16 has FP32's range."
+      },
+      {
+        "key": "deep-learning-a-14",
+        "topic": "Model Compression",
+        "prompt": "What is knowledge distillation?",
+        "options": [
+          "Converting weights to 8-bit integers",
+          "Removing half the layers of a model",
+          "Training a smaller student model to match the softened output probabilities of a larger teacher model",
+          "Training on a cleaned dataset"
+        ],
+        "correctOption": 2,
+        "explanation": "The teacher's soft probabilities carry information about how classes relate, which helps the student generalise."
+      },
+      {
+        "key": "deep-learning-a-15",
+        "topic": "Generative Models",
+        "prompt": "How is a GAN trained?",
+        "options": [
+          "A model predicts the next pixel",
+          "One network learns to compress and decompress images",
+          "A generator learns to produce realistic samples while a discriminator learns to tell real from generated ones, in a two-player game",
+          "Two identical networks vote on outputs"
+        ],
+        "correctOption": 2,
+        "explanation": "Their competing objectives push the generator toward the data distribution. Training can be unstable, for example through mode collapse."
+      },
+      {
+        "key": "deep-learning-a-16",
+        "topic": "Generative Models",
+        "prompt": "What does the reparameterisation trick in a VAE do?",
+        "options": [
+          "It removes the encoder",
+          "It writes the sample as z = μ + σ · ε with ε drawn from N(0, 1), so gradients can flow back to μ and σ",
+          "It replaces sampling with taking the mean",
+          "It doubles the latent size"
+        ],
+        "correctOption": 1,
+        "explanation": "Sampling directly is not differentiable. Moving the randomness into ε makes z a differentiable function of the network outputs."
+      },
+      {
+        "key": "deep-learning-a-17",
+        "topic": "Normalisation",
+        "prompt": "How does batch normalisation behave at inference time?",
+        "options": [
+          "It is removed and the activations are left unnormalised",
+          "It computes statistics over the test batch",
+          "It uses running averages of the mean and variance collected during training, not the statistics of the current batch",
+          "It uses the statistics of the first training batch"
+        ],
+        "correctOption": 2,
+        "explanation": "This makes a prediction independent of whatever else is in the batch. Forgetting model.eval() in PyTorch is a classic bug."
+      },
+      {
+        "key": "deep-learning-a-18",
+        "topic": "CNNs",
+        "prompt": "How many weights does a depthwise separable 3 × 3 convolution from 32 to 64 channels have, without biases?",
+        "options": [
+          "288",
+          "18,432",
+          "2,048",
+          "2,336"
+        ],
+        "correctOption": 3,
+        "explanation": "Depthwise: 3 × 3 × 32 = 288. Pointwise 1 × 1: 32 × 64 = 2,048. Total 2,336, about 8 times fewer than a standard convolution's 18,432. MobileNet is built on this."
+      },
+      {
+        "key": "deep-learning-a-19",
+        "topic": "Activation Functions",
+        "prompt": "What is the \"dying ReLU\" problem?",
+        "options": [
+          "ReLU makes the loss negative",
+          "ReLU slowly reduces the learning rate",
+          "Units whose input is negative for every example output zero and get zero gradient, so they stop learning",
+          "ReLU removes layers during training"
+        ],
+        "correctOption": 2,
+        "explanation": "A large update can push a unit's bias so far negative that it never activates again. Leaky ReLU and GELU keep a small gradient for negative inputs."
+      },
+      {
+        "key": "deep-learning-a-20",
+        "topic": "Regularisation",
+        "prompt": "With label smoothing ε = 0.1 over 5 classes, what is the target probability for the true class?",
+        "options": [
+          "0.9",
+          "0.92",
+          "1.0",
+          "0.98"
+        ],
+        "correctOption": 1,
+        "explanation": "Target = (1 - ε) × one-hot + ε / K = 0.9 + 0.02 = 0.92, and each other class gets 0.02. This discourages overconfident predictions."
+      }
+    ]
+  }
+}
