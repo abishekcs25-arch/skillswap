@@ -14,14 +14,18 @@
 //   throws: 'Name'      the program must fail and stderr must mention Name
 //   compileFail: true   the compiler must reject the program (or a string its message must contain)
 // Add `option` alongside throws/compileFail to also tie it to the marked answer.
-// lang: python | pandas | cpp | go | rust | js | sql (sql runs in node:sqlite; src is the
-// script, stdout is the last statement's rows as "a|b" joined by "; "). pandas uses a local
-// Python that can import pandas, or else Pyodide from PYODIDE_DIR (see run-pyodide.mjs).
+// lang: python | pandas | cpp | go | rust | js | node | jsx | sql
+//   sql     runs in node:sqlite; stdout is the last statement's rows as "a|b" joined by "; "
+//   pandas  a local Python that can import pandas, else Pyodide from PYODIDE_DIR
+//   node    CommonJS; packages resolve from the project's node_modules and CHECK_NODE_PATH
+//   jsx     like node, after compiling JSX with the project's TypeScript
+// needs: ['express']  skip (not fail) when a package cannot be resolved.
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { spawnSync } from 'node:child_process'
 import { pathToFileURL } from 'node:url'
+import { createRequire } from 'node:module'
 import { DatabaseSync } from 'node:sqlite'
 
 const HERE = import.meta.dirname
@@ -61,6 +65,15 @@ const PYODIDE_RUNNER = path.join(HERE, 'run-pyodide.mjs')
 const nativePandas = Boolean(pythonCmd) && works(pythonCmd, ['-E', '-c', 'import pandas']) !== null
 const pyodide = !nativePandas && Boolean(process.env.PYODIDE_DIR) &&
   fs.existsSync(path.join(process.env.PYODIDE_DIR, 'node_modules', 'pyodide', 'pyodide.mjs'))
+// node/jsx checks are CommonJS, so packages resolve through NODE_PATH: the project's
+// node_modules (React, TypeScript) plus CHECK_NODE_PATH for extras such as express or jsdom.
+const PROJECT_MODULES = path.join(HERE, '..', '..', 'node_modules')
+const MODULE_DIRS = [PROJECT_MODULES, ...(process.env.CHECK_NODE_PATH ?? '').split(path.delimiter).filter(Boolean)]
+const requireFrom = MODULE_DIRS.map((dir) => createRequire(path.join(dir, 'noop.js')))
+/** The require function that can find a package, or undefined. */
+const finderOf = (name) => requireFrom.find((req) => { try { req.resolve(name); return true } catch { return false } })
+const resolvable = (name) => Boolean(finderOf(name))
+const typescript = finderOf('typescript')?.('typescript') ?? null
 const have = {
   python: Boolean(pythonCmd),
   pandas: nativePandas || pyodide,
@@ -68,6 +81,8 @@ const have = {
   go: Boolean(goCmd),
   rust: Boolean(rustWasm),
   js: true,
+  node: true,
+  jsx: Boolean(typescript),
   sql: true,
 }
 
@@ -118,6 +133,24 @@ function execute(check, dir) {
         : spawnSync(process.execPath, [PYODIDE_RUNNER, write('main.py')], { ...opts, timeout: 180000 })
       return { compiled: !/SyntaxError/.test(r.stderr ?? ''), status: r.status, stdout: r.stdout ?? '', stderr: r.stderr ?? '' }
     }
+    case 'node':
+    case 'jsx': {
+      let code = check.src
+      if (check.lang === 'jsx') {
+        const t = typescript.transpileModule(code, {
+          fileName: 'main.tsx',
+          reportDiagnostics: true,
+          compilerOptions: { jsx: typescript.JsxEmit.ReactJSX, module: typescript.ModuleKind.CommonJS, target: typescript.ScriptTarget.ES2022, esModuleInterop: true },
+        })
+        if (t.diagnostics?.length) return { compiled: false, status: 1, stdout: '', stderr: t.diagnostics.map((d) => typescript.flattenDiagnosticMessageText(d.messageText, ' ')).join(' / ') }
+        code = t.outputText
+      }
+      const file = path.join(dir, 'main.cjs')
+      fs.writeFileSync(file, code)
+      const env = { ...process.env, NODE_PATH: MODULE_DIRS.join(path.delimiter) }
+      const r = spawnSync(process.execPath, [file], { ...opts, env })
+      return { compiled: !/SyntaxError/.test(r.stderr), status: r.status, stdout: r.stdout, stderr: r.stderr }
+    }
     case 'js': {
       const r = spawnSync(process.execPath, [write('main.mjs')], opts)
       return { compiled: !/SyntaxError/.test(r.stderr), status: r.status, stdout: r.stdout, stderr: r.stderr }
@@ -158,6 +191,12 @@ for (const file of files) {
     if (!have[check.lang]) {
       skipped++
       console.log(`SKIP ${check.key.padEnd(12)} no ${check.lang} toolchain`)
+      return
+    }
+    const missing = (check.needs ?? []).filter((name) => !resolvable(name))
+    if (missing.length) {
+      skipped++
+      console.log(`SKIP ${check.key.padEnd(12)} needs ${missing.join(', ')} (set CHECK_NODE_PATH to a node_modules folder that has it)`)
       return
     }
     const q = byKey[check.key]

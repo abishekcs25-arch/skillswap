@@ -1,0 +1,791 @@
+{
+  "skillId": "react",
+  "levels": {
+    "Beginner": [
+      {
+        "key": "react-b-01",
+        "topic": "JSX",
+        "prompt": "What is JSX in React?",
+        "options": [
+          "A CSS preprocessor",
+          "A separate templating language that runs in the browser",
+          "A syntax extension that a compiler turns into ordinary JavaScript function calls that create React elements",
+          "A new version of HTML"
+        ],
+        "correctOption": 2,
+        "explanation": "A build tool such as Babel, SWC or TypeScript compiles <h1>Hi</h1> into a call like jsx(\"h1\", { children: \"Hi\" })."
+      },
+      {
+        "key": "react-b-02",
+        "topic": "Components",
+        "prompt": "Why must a React component's name start with a capital letter, as in <Profile />?",
+        "options": [
+          "Capitalised names render faster",
+          "It is only a style convention",
+          "Lowercase tags are treated as built-in HTML elements, so <profile /> would not call your component",
+          "Lowercase names are reserved for hooks"
+        ],
+        "correctOption": 2,
+        "explanation": "JSX uses the first letter to decide between a string tag (\"div\") and a variable reference (Profile)."
+      },
+      {
+        "key": "react-b-03",
+        "topic": "Props",
+        "prompt": "A component receives props. What may it do with them?",
+        "options": [
+          "Read them but never modify them",
+          "Modify them to update the parent",
+          "Modify them only inside useEffect",
+          "Delete them after the first render"
+        ],
+        "correctOption": 0,
+        "explanation": "Props are read-only inputs owned by the parent. To change something over time a component uses its own state."
+      },
+      {
+        "key": "react-b-04",
+        "topic": "Lists",
+        "prompt": "Why does React ask for a key prop on each item when rendering a list with map?",
+        "options": [
+          "Keys are sent to the server",
+          "Keys are needed for CSS styling",
+          "Keys make the list sorted",
+          "Keys let React match items between renders, so it can update, reorder or remove the right elements"
+        ],
+        "correctOption": 3,
+        "explanation": "Keys must be unique among siblings and stable over time; database IDs are ideal."
+      },
+      {
+        "key": "react-b-05",
+        "topic": "State",
+        "prompt": "What does useState return?",
+        "options": [
+          "A promise that resolves to the value",
+          "Only the current value",
+          "An object with get and set methods",
+          "An array with the current value and a function to update it"
+        ],
+        "correctOption": 3,
+        "explanation": "You usually destructure it: const [count, setCount] = useState(0). Calling the setter schedules a re-render."
+      },
+      {
+        "key": "react-b-06",
+        "topic": "JSX",
+        "prompt": "What text does <App /> render?\n\n```jsx\nfunction Greeting({ name }) {\n  return <h1>Hello, {name}!</h1>\n}\n\nfunction App() {\n  return <Greeting name=\"Asha\" />\n}\n```",
+        "options": [
+          "Hello, Asha!",
+          "Hello, {name}!",
+          "Hello, !",
+          "Hello, name!"
+        ],
+        "correctOption": 0,
+        "explanation": "Curly braces embed JavaScript expressions in JSX, and props arrive as an object that can be destructured."
+      },
+      {
+        "key": "react-b-07",
+        "topic": "JSX",
+        "prompt": "Which attribute sets a CSS class on an element in JSX?",
+        "options": [
+          "styleClass",
+          "class",
+          "cssClass",
+          "className"
+        ],
+        "correctOption": 3,
+        "explanation": "class is a reserved word in JavaScript, so JSX uses the DOM property name className. Likewise for becomes htmlFor."
+      },
+      {
+        "key": "react-b-08",
+        "topic": "Conditional Rendering",
+        "prompt": "What text does <App /> render?\n\n```jsx\nfunction App() {\n  const isLoggedIn = false\n  return <p>{isLoggedIn ? 'Welcome back' : 'Please log in'}</p>\n}\n```",
+        "options": [
+          "Welcome back",
+          "Please log in",
+          "false",
+          "Nothing"
+        ],
+        "correctOption": 1,
+        "explanation": "The ternary operator picks one of two expressions to render, which is the usual way to choose between two UI states."
+      },
+      {
+        "key": "react-b-09",
+        "topic": "Events",
+        "prompt": "What is wrong with <button onClick={save()}>Save</button>?",
+        "options": [
+          "save is called during rendering instead of when the button is clicked",
+          "onClick must be written in lowercase",
+          "Buttons cannot have click handlers",
+          "Nothing; it is correct"
+        ],
+        "correctOption": 0,
+        "explanation": "Pass the function itself, onClick={save}, or a wrapper, onClick={() => save(id)}."
+      },
+      {
+        "key": "react-b-10",
+        "topic": "JSX",
+        "prompt": "What does a fragment, <>...</>, do?",
+        "options": [
+          "It creates a new component",
+          "It groups several children without adding an extra element to the DOM",
+          "It hides its children",
+          "It renders its children twice"
+        ],
+        "correctOption": 1,
+        "explanation": "A component must return a single root. Fragments satisfy that without an unnecessary wrapper div. Use <Fragment key={...}> when a key is needed."
+      },
+      {
+        "key": "react-b-11",
+        "topic": "Styling",
+        "prompt": "How are inline styles written in JSX?",
+        "options": [
+          "Only through className",
+          "As a CSS string, such as style=\"font-size: 16px\"",
+          "As an object with camelCase properties, such as style={{ fontSize: 16 }}",
+          "As an array of rules"
+        ],
+        "correctOption": 2,
+        "explanation": "The outer braces embed a JavaScript expression, and the inner braces are the object. A plain number is treated as pixels for most properties."
+      },
+      {
+        "key": "react-b-12",
+        "topic": "Data Flow",
+        "prompt": "How does a child component tell its parent that something happened?",
+        "options": [
+          "By changing its props",
+          "By calling a callback function that the parent passed down as a prop",
+          "By editing the parent's state variable directly",
+          "Children cannot communicate with parents"
+        ],
+        "correctOption": 1,
+        "explanation": "Data flows down through props, and events flow up through callbacks, such as onSelect={handleSelect}."
+      },
+      {
+        "key": "react-b-13",
+        "topic": "Forms",
+        "prompt": "What is a controlled input?",
+        "options": [
+          "An input with the disabled attribute",
+          "An input whose value comes from React state and is updated through onChange",
+          "An input that validates itself",
+          "An input rendered on the server"
+        ],
+        "correctOption": 1,
+        "explanation": "React state becomes the single source of truth, which makes validation and formatting straightforward."
+      },
+      {
+        "key": "react-b-14",
+        "topic": "State",
+        "prompt": "The button below is clicked three times. What does it show afterwards?\n\n```jsx\nimport { useState } from 'react'\n\nfunction App() {\n  const [count, setCount] = useState(0)\n  return <button onClick={() => setCount(count + 1)}>{count}</button>\n}\n```",
+        "options": [
+          "3",
+          "0",
+          "1",
+          "6"
+        ],
+        "correctOption": 0,
+        "explanation": "Each click sets the state to the current value plus one, and React re-renders with the new value."
+      },
+      {
+        "key": "react-b-15",
+        "topic": "Lists",
+        "prompt": "What text content does <App /> render?\n\n```jsx\nfunction App() {\n  const letters = ['a', 'b', 'c']\n  return <ul>{letters.map((x) => <li key={x}>{x.toUpperCase()}</li>)}</ul>\n}\n```",
+        "options": [
+          "a, b, c",
+          "abc",
+          "ABC",
+          "Nothing, because map returns an array"
+        ],
+        "correctOption": 2,
+        "explanation": "JSX can render an array of elements, and map is the usual way to turn data into a list of elements."
+      },
+      {
+        "key": "react-b-16",
+        "topic": "Rendering",
+        "prompt": "When does React re-render a component?",
+        "options": [
+          "Only when its props are modified by the component itself",
+          "Only when the page reloads",
+          "Every second",
+          "When its state changes or its parent re-renders"
+        ],
+        "correctOption": 3,
+        "explanation": "Re-rendering means calling the component function again; React then updates only the parts of the DOM that changed."
+      },
+      {
+        "key": "react-b-17",
+        "topic": "Effects",
+        "prompt": "When does an effect with an empty dependency array, useEffect(fn, []), run?",
+        "options": [
+          "Never",
+          "Before every render",
+          "After every render",
+          "Once after the component first mounts (twice in development under StrictMode)"
+        ],
+        "correctOption": 3,
+        "explanation": "StrictMode deliberately mounts, unmounts and remounts components in development to expose effects that are missing a cleanup."
+      },
+      {
+        "key": "react-b-18",
+        "topic": "Props",
+        "prompt": "In <Card><p>Hi</p></Card>, how does Card access the paragraph?",
+        "options": [
+          "Through props.content",
+          "Through props.children",
+          "Through this.slot",
+          "It cannot; Card ignores nested elements"
+        ],
+        "correctOption": 1,
+        "explanation": "Anything between a component's opening and closing tags is passed as the children prop."
+      },
+      {
+        "key": "react-b-19",
+        "topic": "Props",
+        "prompt": "What text does <App /> render?\n\n```jsx\nfunction Btn({ label = 'OK' }) {\n  return <button>{label}</button>\n}\n\nfunction App() {\n  return <Btn />\n}\n```",
+        "options": [
+          "Nothing",
+          "undefined",
+          "OK",
+          "label"
+        ],
+        "correctOption": 2,
+        "explanation": "A default value in the destructuring pattern is used when the prop is not passed (or is undefined)."
+      },
+      {
+        "key": "react-b-20",
+        "topic": "Rendering",
+        "prompt": "What does React's reconciliation do after a state change?",
+        "options": [
+          "It compares the new element tree with the previous one and applies only the needed changes to the real DOM",
+          "It rebuilds the whole page from scratch",
+          "It reloads the component's JavaScript file",
+          "It sends the new tree to the server"
+        ],
+        "correctOption": 0,
+        "explanation": "Changing the DOM is relatively slow, so React works out the minimal set of updates first."
+      }
+    ],
+    "Intermediate": [
+      {
+        "key": "react-i-01",
+        "topic": "Conditional Rendering",
+        "prompt": "What text does <App /> render?\n\n```jsx\nfunction App() {\n  const count = 0\n  return <div>{count && <p>You have items</p>}</div>\n}\n```",
+        "options": [
+          "false",
+          "Nothing",
+          "You have items",
+          "0"
+        ],
+        "correctOption": 3,
+        "explanation": "0 && x evaluates to 0, and React renders the number 0. Use count > 0 && ... or a ternary to render nothing."
+      },
+      {
+        "key": "react-i-02",
+        "topic": "State",
+        "prompt": "The button below is clicked once. What does it show afterwards?\n\n```jsx\nimport { useState } from 'react'\n\nfunction App() {\n  const [count, setCount] = useState(0)\n  function add() {\n    setCount(count + 1)\n    setCount(count + 1)\n  }\n  return <button onClick={add}>{count}</button>\n}\n```",
+        "options": [
+          "2",
+          "1",
+          "0",
+          "3"
+        ],
+        "correctOption": 1,
+        "explanation": "Both calls read the same count (0) from this render, so both ask for 1. Updates are batched and the state becomes 1."
+      },
+      {
+        "key": "react-i-03",
+        "topic": "State",
+        "prompt": "The button below is clicked once. What does it show afterwards?\n\n```jsx\nimport { useState } from 'react'\n\nfunction App() {\n  const [count, setCount] = useState(0)\n  function add() {\n    setCount((c) => c + 1)\n    setCount((c) => c + 1)\n  }\n  return <button onClick={add}>{count}</button>\n}\n```",
+        "options": [
+          "1",
+          "2",
+          "0",
+          "4"
+        ],
+        "correctOption": 1,
+        "explanation": "Updater functions are queued and each receives the result of the previous one, so the two updates add up."
+      },
+      {
+        "key": "react-i-04",
+        "topic": "Effects",
+        "prompt": "When does useEffect(fn, [userId]) run fn?",
+        "options": [
+          "Only when the component unmounts",
+          "Before every render",
+          "After the first render, and again after any render in which userId changed",
+          "Only once, however userId changes"
+        ],
+        "correctOption": 2,
+        "explanation": "React compares each dependency with Object.is. Leaving the array out runs the effect after every render."
+      },
+      {
+        "key": "react-i-05",
+        "topic": "Effects",
+        "prompt": "When does the cleanup function returned from an effect run?",
+        "options": [
+          "Only when the page closes",
+          "Immediately after the effect",
+          "Before the effect runs again because its dependencies changed, and when the component unmounts",
+          "Never, unless it is called manually"
+        ],
+        "correctOption": 2,
+        "explanation": "Cleanups undo what the effect set up, such as subscriptions, timers or event listeners."
+      },
+      {
+        "key": "react-i-06",
+        "topic": "Hooks",
+        "prompt": "What is useRef typically used for?",
+        "options": [
+          "Storing state that should re-render the UI",
+          "Keeping a mutable value in .current that persists across renders without causing a re-render, or referencing a DOM element",
+          "Fetching data",
+          "Defining CSS references"
+        ],
+        "correctOption": 1,
+        "explanation": "Changing ref.current does not trigger a render. Use it for timers, previous values and DOM nodes, not for values shown on screen."
+      },
+      {
+        "key": "react-i-07",
+        "topic": "Performance",
+        "prompt": "What does useMemo do?",
+        "options": [
+          "It stores values in localStorage",
+          "It caches a component's rendered HTML on disk",
+          "It prevents a component from ever re-rendering",
+          "It caches the result of a calculation and recalculates only when its dependencies change"
+        ],
+        "correctOption": 3,
+        "explanation": "Use it for expensive calculations, or to keep an object's identity stable for memoised children."
+      },
+      {
+        "key": "react-i-08",
+        "topic": "Performance",
+        "prompt": "What does useCallback return?",
+        "options": [
+          "A function that runs asynchronously",
+          "The result of calling the function",
+          "The same function instance between renders as long as its dependencies do not change",
+          "A debounced function"
+        ],
+        "correctOption": 2,
+        "explanation": "useCallback(fn, deps) is equivalent to useMemo(() => fn, deps). It matters when the function is passed to memoised children or used as an effect dependency."
+      },
+      {
+        "key": "react-i-09",
+        "topic": "Performance",
+        "prompt": "What does wrapping a component in React.memo do?",
+        "options": [
+          "It skips re-rendering the component when its props are shallowly equal to the previous props",
+          "It caches the component's data from the server",
+          "It makes the component render only once ever",
+          "It converts it into a class component"
+        ],
+        "correctOption": 0,
+        "explanation": "Shallow comparison means a new object, array or function prop on every render defeats it."
+      },
+      {
+        "key": "react-i-10",
+        "topic": "State",
+        "prompt": "Two sibling components need the same changing value. What is the usual React approach?",
+        "options": [
+          "Keep two copies and sync them with effects",
+          "Lift the state up to their closest common parent and pass it down as props",
+          "Store it in a global variable",
+          "Have one sibling edit the other's props"
+        ],
+        "correctOption": 1,
+        "explanation": "One source of truth avoids the two copies drifting apart."
+      },
+      {
+        "key": "react-i-11",
+        "topic": "Context",
+        "prompt": "What text does <App /> render?\n\n```jsx\nimport { createContext, useContext } from 'react'\n\nconst Theme = createContext('light')\n\nfunction Label() {\n  return <span>{useContext(Theme)}</span>\n}\n\nfunction App() {\n  return (\n    <>\n      <Theme.Provider value=\"dark\"><Label /></Theme.Provider>\n      <Label />\n    </>\n  )\n}\n```",
+        "options": [
+          "darklight",
+          "darkdark",
+          "lightlight",
+          "lightdark"
+        ],
+        "correctOption": 0,
+        "explanation": "useContext reads the value from the nearest Provider above the component. With no Provider, it gets the default passed to createContext."
+      },
+      {
+        "key": "react-i-12",
+        "topic": "Lists",
+        "prompt": "Why can using the array index as a key cause bugs?",
+        "options": [
+          "It makes lists render in reverse",
+          "Indexes are not allowed as keys",
+          "When items are inserted, removed or reordered, an index can point to a different item, so state and inputs end up attached to the wrong row",
+          "Indexes are strings, not numbers"
+        ],
+        "correctOption": 2,
+        "explanation": "Index keys are fine for static lists that never change order. Otherwise use a stable ID from the data."
+      },
+      {
+        "key": "react-i-13",
+        "topic": "State",
+        "prompt": "Why might this fail to re-render?\n\n```jsx\nuser.name = 'Ravi'\nsetUser(user)\n```",
+        "options": [
+          "It always re-renders correctly",
+          "setUser only accepts strings",
+          "Objects cannot be stored in state",
+          "The same object reference is passed, so React sees no change; create a new object such as setUser({ ...user, name: 'Ravi' })"
+        ],
+        "correctOption": 3,
+        "explanation": "React compares state with Object.is. Mutating an object in place keeps its identity, so treat state as immutable."
+      },
+      {
+        "key": "react-i-14",
+        "topic": "Hooks",
+        "prompt": "What is a custom hook?",
+        "options": [
+          "A function whose name starts with use and which calls other hooks, so stateful logic can be shared between components",
+          "A component that returns null",
+          "A hook provided by a library only",
+          "A class method"
+        ],
+        "correctOption": 0,
+        "explanation": "Each component that calls a custom hook gets its own independent state. useFetch or useLocalStorage are common examples."
+      },
+      {
+        "key": "react-i-15",
+        "topic": "Hooks",
+        "prompt": "Why must hooks not be called inside if statements or loops?",
+        "options": [
+          "It is only a style rule",
+          "Hooks are slower inside conditions",
+          "Conditions cannot contain function calls",
+          "React identifies each hook by its call order, which must be the same on every render"
+        ],
+        "correctOption": 3,
+        "explanation": "If a hook is skipped on one render, every later hook would read another hook's state. The eslint-plugin-react-hooks rules catch this."
+      },
+      {
+        "key": "react-i-16",
+        "topic": "State",
+        "prompt": "A component stores fullName in state and updates it with an effect whenever firstName or lastName change. What is a better approach?",
+        "options": [
+          "Calculate fullName during rendering from firstName and lastName",
+          "Add more effects to keep it in sync",
+          "Store fullName in a ref",
+          "Use a global variable"
+        ],
+        "correctOption": 0,
+        "explanation": "Derived values should be computed, not stored. Redundant state causes extra renders and can briefly show stale values."
+      },
+      {
+        "key": "react-i-17",
+        "topic": "Effects",
+        "prompt": "How does useLayoutEffect differ from useEffect?",
+        "options": [
+          "They are identical",
+          "useLayoutEffect runs on the server only",
+          "useLayoutEffect runs before rendering",
+          "useLayoutEffect runs after the DOM updates but before the browser paints, so it can measure layout without flicker"
+        ],
+        "correctOption": 3,
+        "explanation": "It blocks painting, so use it only for layout measurement. Most effects belong in useEffect."
+      },
+      {
+        "key": "react-i-18",
+        "topic": "StrictMode",
+        "prompt": "Why might a component's render function run twice in development?",
+        "options": [
+          "StrictMode calls it twice on purpose to expose side effects in rendering",
+          "React has a bug in development",
+          "The browser renders everything twice",
+          "Because the component has two hooks"
+        ],
+        "correctOption": 0,
+        "explanation": "Render functions should be pure. This double call happens only in development; production renders once."
+      },
+      {
+        "key": "react-i-19",
+        "topic": "Effects",
+        "prompt": "What order are the messages logged in when <App /> mounts (without StrictMode)?\n\n```jsx\nimport { useEffect } from 'react'\n\nfunction App() {\n  console.log('render')\n  useEffect(() => {\n    console.log('effect')\n  }, [])\n  return null\n}\n```",
+        "options": [
+          "effect, then render",
+          "render, then effect",
+          "Only render",
+          "Only effect"
+        ],
+        "correctOption": 1,
+        "explanation": "Rendering happens first. Effects run after React has committed the result to the DOM."
+      },
+      {
+        "key": "react-i-20",
+        "topic": "Forms",
+        "prompt": "Why do submit handlers usually call e.preventDefault()?",
+        "options": [
+          "To clear the inputs",
+          "To validate the form automatically",
+          "To stop the browser's default form submission, which would reload the page",
+          "To stop the event reaching React"
+        ],
+        "correctOption": 2,
+        "explanation": "The handler can then send the data with fetch and update the UI without a full reload."
+      }
+    ],
+    "Advanced": [
+      {
+        "key": "react-a-01",
+        "topic": "Reconciliation",
+        "prompt": "At the same position in the tree, a <Counter /> is replaced by a <div> and then by a <Counter /> again. What happens to the Counter's state?",
+        "options": [
+          "It is saved in the div",
+          "It is kept, because the component name is the same",
+          "It is lost: changing the element type unmounts the old subtree, so the new Counter starts fresh",
+          "React throws an error"
+        ],
+        "correctOption": 2,
+        "explanation": "React preserves state only while the same component type stays at the same position in the tree."
+      },
+      {
+        "key": "react-a-02",
+        "topic": "Reconciliation",
+        "prompt": "Why might you render <Profile key={userId} />?",
+        "options": [
+          "Changing the key makes React remount Profile, resetting all of its state when the user changes",
+          "Keys are only for lists, so this does nothing",
+          "To make Profile render faster",
+          "To pass userId as a prop"
+        ],
+        "correctOption": 0,
+        "explanation": "A different key means a different component instance. This is cleaner than resetting state in an effect."
+      },
+      {
+        "key": "react-a-03",
+        "topic": "Effects",
+        "prompt": "What does the counter below show over time?\n\n```jsx\nconst [count, setCount] = useState(0)\nuseEffect(() => {\n  const id = setInterval(() => setCount(count + 1), 1000)\n  return () => clearInterval(id)\n}, [])\n```",
+        "options": [
+          "It increases by 1 every second",
+          "It goes to 1 and stays there, because the interval's callback always sees count = 0",
+          "It stays at 0",
+          "It increases by 2 every second"
+        ],
+        "correctOption": 1,
+        "explanation": "The effect ran once and captured count from the first render, a stale closure. Use setCount((c) => c + 1) or add count to the dependencies."
+      },
+      {
+        "key": "react-a-04",
+        "topic": "Concurrency",
+        "prompt": "What is useTransition for?",
+        "options": [
+          "Moving a component to another page",
+          "Animating CSS transitions",
+          "Marking a state update as non-urgent, so React can keep the UI responsive and interrupt that render for urgent input",
+          "Running an effect before paint"
+        ],
+        "correctOption": 2,
+        "explanation": "Typing stays responsive while a large list re-renders in the background. isPending lets you show a loading hint."
+      },
+      {
+        "key": "react-a-05",
+        "topic": "Suspense",
+        "prompt": "What does a <Suspense fallback={<Spinner />}> boundary do?",
+        "options": [
+          "It catches JavaScript errors",
+          "It shows the fallback while a component inside it is waiting, such as a lazily loaded component or data being loaded",
+          "It pauses all rendering on the page",
+          "It delays the component by a fixed time"
+        ],
+        "correctOption": 1,
+        "explanation": "Error boundaries catch errors; Suspense handles waiting. They are often used together."
+      },
+      {
+        "key": "react-a-06",
+        "topic": "Server Components",
+        "prompt": "Which is true of React Server Components, as used in the Next.js App Router?",
+        "options": [
+          "They render on the server and cannot use state or effects such as useState and useEffect",
+          "They run in the browser after hydration",
+          "They must be class components",
+          "They cannot fetch data"
+        ],
+        "correctOption": 0,
+        "explanation": "Interactive parts go in Client Components marked with \"use client\". Server Components can be async and read data directly, and their code is not sent to the browser."
+      },
+      {
+        "key": "react-a-07",
+        "topic": "Hydration",
+        "prompt": "What commonly causes a hydration mismatch error?",
+        "options": [
+          "Using CSS modules",
+          "Using too many components",
+          "The client's first render differs from the server-rendered HTML, for example because it uses Date.now() or Math.random()",
+          "Calling useState in a component"
+        ],
+        "correctOption": 2,
+        "explanation": "Hydration attaches React to existing HTML and expects identical markup. Move browser-only values into an effect, which runs only on the client."
+      },
+      {
+        "key": "react-a-08",
+        "topic": "State",
+        "prompt": "The button below is clicked three times. What does it show afterwards?\n\n```jsx\nimport { useState } from 'react'\n\nlet calls = 0\nfunction initial() {\n  calls++\n  return 0\n}\n\nfunction App() {\n  const [n, setN] = useState(initial)\n  return <button onClick={() => setN(n + 1)}>{calls}</button>\n}\n```",
+        "options": [
+          "0",
+          "4",
+          "3",
+          "1"
+        ],
+        "correctOption": 3,
+        "explanation": "Passing the function itself (not initial()) makes React call it only on the first render. useState(initial()) would call it on every render."
+      },
+      {
+        "key": "react-a-09",
+        "topic": "Batching",
+        "prompt": "In React 18 and later, what happens to several state updates made inside a setTimeout callback?",
+        "options": [
+          "Only the last update is applied and the others are lost",
+          "Each one causes its own re-render",
+          "They are ignored",
+          "They are batched into a single re-render, as they are in event handlers"
+        ],
+        "correctOption": 3,
+        "explanation": "Automatic batching applies to updates from timeouts, promises and native events. flushSync opts out when you really need an immediate render."
+      },
+      {
+        "key": "react-a-10",
+        "topic": "Performance",
+        "prompt": "A child wrapped in React.memo receives style={{ color: 'red' }} from its parent. Why does it still re-render whenever the parent does?",
+        "options": [
+          "React.memo only works for class components",
+          "React.memo does not work with style props",
+          "Colors force re-renders",
+          "A new object is created on every render, so the prop is never shallowly equal to the previous one"
+        ],
+        "correctOption": 3,
+        "explanation": "Move the constant object out of the component, or keep it stable with useMemo."
+      },
+      {
+        "key": "react-a-11",
+        "topic": "Refs",
+        "prompt": "The button below is clicked three times. What does it show afterwards?\n\n```jsx\nimport { useRef } from 'react'\n\nfunction App() {\n  const clicks = useRef(0)\n  return <button onClick={() => { clicks.current++ }}>{clicks.current}</button>\n}\n```",
+        "options": [
+          "1",
+          "3",
+          "0",
+          "It throws an error"
+        ],
+        "correctOption": 2,
+        "explanation": "Changing ref.current does not trigger a re-render, so the screen still shows the value from the first render. Use state for anything displayed."
+      },
+      {
+        "key": "react-a-12",
+        "topic": "Error Handling",
+        "prompt": "Which errors does an error boundary not catch?",
+        "options": [
+          "Errors in child components' lifecycle methods",
+          "Errors thrown while rendering child components",
+          "Errors thrown inside event handlers and asynchronous code such as setTimeout",
+          "Errors in deeply nested children"
+        ],
+        "correctOption": 2,
+        "explanation": "Error boundaries catch errors during rendering. Use try/catch inside event handlers and async code."
+      },
+      {
+        "key": "react-a-13",
+        "topic": "Portals",
+        "prompt": "What does createPortal(child, document.body) do?",
+        "options": [
+          "It moves the component to a new React root with its own context",
+          "It opens a new browser window",
+          "It renders child on the server",
+          "It renders child into a different DOM node while keeping it in the same place in the React tree, so context and event bubbling still follow the React tree"
+        ],
+        "correctOption": 3,
+        "explanation": "Portals are used for modals and tooltips that must escape a parent's overflow or z-index."
+      },
+      {
+        "key": "react-a-14",
+        "topic": "Reducers",
+        "prompt": "The button below is clicked once. What does it show afterwards?\n\n```jsx\nimport { useReducer } from 'react'\n\nfunction reducer(state, action) {\n  switch (action) {\n    case 'inc': return state + 1\n    case 'dec': return state - 1\n    default: return state\n  }\n}\n\nfunction App() {\n  const [n, dispatch] = useReducer(reducer, 0)\n  return (\n    <button onClick={() => { dispatch('inc'); dispatch('inc'); dispatch('dec') }}>\n      {n}\n    </button>\n  )\n}\n```",
+        "options": [
+          "-1",
+          "1",
+          "2",
+          "0"
+        ],
+        "correctOption": 1,
+        "explanation": "Dispatched actions are queued and applied in order through the reducer: 0 → 1 → 2 → 1. The reducer must be a pure function."
+      },
+      {
+        "key": "react-a-15",
+        "topic": "Effects",
+        "prompt": "Tracker renders with n = 0, then re-renders with n = 1. What is logged, in order?\n\n```jsx\nimport { useEffect } from 'react'\n\nfunction Tracker({ n }) {\n  useEffect(() => {\n    console.log('effect ' + n)\n    return () => console.log('cleanup ' + n)\n  }, [n])\n  return null\n}\n```",
+        "options": [
+          "cleanup 0, effect 0, effect 1",
+          "effect 0, effect 1, cleanup 0",
+          "effect 0, cleanup 1, effect 1",
+          "effect 0, cleanup 0, effect 1"
+        ],
+        "correctOption": 3,
+        "explanation": "Before running the new effect, React runs the previous effect's cleanup, which still sees the old n."
+      },
+      {
+        "key": "react-a-16",
+        "topic": "Forms",
+        "prompt": "An input has value={name} but no onChange handler. What happens when the user types?",
+        "options": [
+          "Nothing changes, because the input is controlled by state that never updates; React also warns about it",
+          "The text changes normally",
+          "The page reloads",
+          "React throws an error and unmounts the input"
+        ],
+        "correctOption": 0,
+        "explanation": "Add onChange, use defaultValue for an uncontrolled input, or add readOnly if it is meant to be read-only."
+      },
+      {
+        "key": "react-a-17",
+        "topic": "Context",
+        "prompt": "A provider renders <Ctx.Provider value={{ user, setUser }}>. Why can this re-render every consumer whenever the provider re-renders?",
+        "options": [
+          "A new object is created each render, so every consumer sees a changed value",
+          "Context always re-renders the whole app",
+          "Consumers re-render only when the page reloads",
+          "Objects cannot be passed through context"
+        ],
+        "correctOption": 0,
+        "explanation": "Wrap the value in useMemo, or split it into separate contexts, so consumers re-render only when the data really changes."
+      },
+      {
+        "key": "react-a-18",
+        "topic": "Code Splitting",
+        "prompt": "What does const Chart = React.lazy(() => import('./Chart')) achieve?",
+        "options": [
+          "Chart renders more slowly on purpose",
+          "Chart's code is put in a separate bundle and loaded the first time it renders, inside a Suspense boundary",
+          "Chart is rendered on the server only",
+          "Chart is loaded before the rest of the app"
+        ],
+        "correctOption": 1,
+        "explanation": "This shrinks the initial JavaScript bundle, so pages that do not use the component load faster."
+      },
+      {
+        "key": "react-a-19",
+        "topic": "State",
+        "prompt": "The button below is clicked once. What is logged?\n\n```jsx\nimport { useState } from 'react'\n\nfunction App() {\n  const [count, setCount] = useState(0)\n  function add() {\n    setCount(count + 1)\n    console.log(count)\n  }\n  return <button onClick={add}>{count}</button>\n}\n```",
+        "options": [
+          "0",
+          "1",
+          "undefined",
+          "Nothing"
+        ],
+        "correctOption": 0,
+        "explanation": "State is a snapshot for each render. setCount schedules a new render; the count variable in this handler stays 0."
+      },
+      {
+        "key": "react-a-20",
+        "topic": "Refs",
+        "prompt": "In React 19, what is logged when <App /> mounts?\n\n```jsx\nimport { useEffect, useRef } from 'react'\n\nfunction MyInput({ ref }) {\n  return <input ref={ref} />\n}\n\nfunction App() {\n  const inputRef = useRef(null)\n  useEffect(() => {\n    console.log(inputRef.current.tagName)\n  }, [])\n  return <MyInput ref={inputRef} />\n}\n```",
+        "options": [
+          "undefined",
+          "INPUT",
+          "It throws because ref cannot be passed as a prop",
+          "MYINPUT"
+        ],
+        "correctOption": 1,
+        "explanation": "Since React 19, function components receive ref as a regular prop, so forwardRef is no longer needed for this."
+      }
+    ]
+  }
+}
