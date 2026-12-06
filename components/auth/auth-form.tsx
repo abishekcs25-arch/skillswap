@@ -20,8 +20,18 @@ import { resetStore, refresh } from '@/lib/data/store'
  * link such as /login?next=//evil.example cannot send someone to another site.
  */
 function safeNextPath(next: string | null): string {
-  if (!next || !next.startsWith('/') || next.startsWith('//') || next.startsWith('/\\')) return '/dashboard'
-  return next
+  const fallback = '/dashboard'
+  // Browsers drop tabs and newlines from URLs and treat "\" like "/", so "/\t/evil.example"
+  // would become "//evil.example". Reject those characters outright.
+  if (!next || !next.startsWith('/') || /[\u0000-\u001F\u007F\\]/.test(next)) return fallback
+  try {
+    // Resolve exactly as the browser would and keep it only if it stays on this site.
+    const url = new URL(next, window.location.origin)
+    if (url.origin !== window.location.origin) return fallback
+    return url.pathname + url.search + url.hash
+  } catch {
+    return fallback
+  }
 }
 
 interface AuthFormProps {
