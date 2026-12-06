@@ -1,31 +1,247 @@
 'use client'
 
-import { useState } from 'react'
-import { ArrowRight, BadgeCheck, BookOpen, CalendarDays, CheckCircle2, CircleDashed, Info, RotateCcw, ShieldCheck, Star, Trophy } from 'lucide-react'
+import { useEffect, useMemo, useState } from 'react'
+import {
+  AlertCircle,
+  ArrowRight,
+  Award,
+  BadgeCheck,
+  BookOpen,
+  CircleDashed,
+  Info,
+  ShieldCheck,
+  Star,
+  Trophy,
+} from 'lucide-react'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import { Progress } from '@/components/ui/progress'
 import { Separator } from '@/components/ui/separator'
 import { PageHeader } from '@/components/shared/page-header'
 import { SkillIcon } from '@/components/shared/skill-icon'
 import { Rating } from '@/components/shared/rating'
 import { VerifiedBadge } from '@/components/shared/status-badges'
-import { DEFAULT_ASSESSMENT_HISTORY } from '@/lib/data/assessments'
+import { LEVELS, MCQ_PASS_MARK } from '@/lib/assessments/config'
+import type { VerificationRecord } from '@/lib/assessments/types'
 import { getSkill } from '@/lib/data/skills'
-import type { ProficiencyLevel } from '@/lib/types'
+import { currentUser, useAppState } from '@/lib/data/store'
+import type { SkillId } from '@/lib/types'
 import { cn } from '@/lib/utils'
 
-const VERIFIED = [
-  { skillId: 'java' as const, levels: ['Beginner', 'Intermediate'] as ProficiencyLevel[], scores: [92, 84] },
-  { skillId: 'dbms' as const, levels: ['Beginner'] as ProficiencyLevel[], scores: [91] },
-]
-
-export function VerificationPage() {
-  const [retakes, setRetakes] = useState<string[]>([])
-  const triggerRetake = (label: string) => setRetakes((current) => [...current, label])
-  return <div className="flex flex-col gap-6"><PageHeader title="Verification" description="Track knowledge verification separately from teaching reputation." actions={<Button render={<a href="/assessments" />} nativeButton={false}>Take an assessment<ArrowRight data-icon="inline-end" /></Button>} /><Alert><ShieldCheck /><AlertTitle>Verification is level-specific</AlertTitle><AlertDescription>Passing Java at Intermediate unlocks that teaching level. It does not automatically verify Java Advanced or other skills. You may offer to teach without verification.</AlertDescription></Alert><div className="grid gap-4 sm:grid-cols-3"><Stat icon={BadgeCheck} value="3" label="Verified levels" /><Stat icon={BookOpen} value="2" label="Verified skills" /><Stat icon={Trophy} value="84%" label="Average score" /></div><div className="grid gap-6 lg:grid-cols-[1.15fr_0.85fr]"><Card><CardHeader><CardTitle>Teaching eligibility</CardTitle><CardDescription>Levels you have qualified for through assessment.</CardDescription></CardHeader><CardContent className="flex flex-col gap-4">{VERIFIED.map((item) => <div key={item.skillId} className="rounded-lg border p-4"><div className="flex items-center gap-3"><SkillIcon skillId={item.skillId} /><div className="min-w-0"><p className="font-medium">{getSkill(item.skillId).name}</p><p className="text-xs text-muted-foreground">You can teach at {item.levels.length} qualified {item.levels.length === 1 ? 'level' : 'levels'}</p></div><VerifiedBadge className="ml-auto hidden sm:flex" /></div><div className="mt-4 flex flex-wrap gap-2">{item.levels.map((level, index) => <div key={level} className="flex items-center gap-2 rounded-md bg-success/10 px-3 py-2 text-sm text-success"><BadgeCheck className="size-4" />{level}<span className="text-xs opacity-80">{item.scores[index]}%</span></div>)}<button type="button" onClick={() => triggerRetake(getSkill(item.skillId).name)} className="rounded-md border border-dashed px-3 py-2 text-xs text-muted-foreground hover:bg-muted"><RotateCcw className="mr-1 inline size-3" />Retake</button></div>{retakes.includes(getSkill(item.skillId).name) && <p className="mt-3 text-xs text-primary">Retake selected. Choose the skill and level on the assessment page.</p>}</div>)}<div className="rounded-lg border border-dashed p-4"><div className="flex items-center gap-3"><CircleDashed className="size-5 text-muted-foreground" /><div><p className="text-sm font-medium">Advanced levels not yet verified</p><p className="text-xs text-muted-foreground">You can still offer to teach Advanced while unverified.</p></div></div></div></CardContent></Card><Card><CardHeader><CardTitle>Teaching reputation</CardTitle><CardDescription>Built from completed learner exchanges, not tests.</CardDescription></CardHeader><CardContent className="flex flex-col gap-5"><div className="flex items-center gap-4"><span className="flex size-12 items-center justify-center rounded-full bg-warning/15 text-warning"><Star className="size-6 fill-warning" /></span><div><p className="text-2xl font-semibold">4.7</p><Rating value={4.7} reviewCount={18} /></div></div><Separator /><div className="flex flex-col gap-3"><div className="flex justify-between text-sm"><span className="text-muted-foreground">Completed sessions</span><span className="font-medium">24</span></div><Progress value={68} aria-label="Session progress" /><p className="text-xs text-muted-foreground">Your next milestone is 30 completed sessions.</p></div><div className="flex gap-2 rounded-lg bg-muted p-3 text-xs text-muted-foreground"><Info className="size-4 shrink-0" />Learner ratings measure teaching experience. They never replace knowledge verification.</div></CardContent></Card></div><Card><CardHeader><CardTitle>Assessment history</CardTitle><CardDescription>Every attempt, including retakes and unsuccessful attempts.</CardDescription></CardHeader><CardContent><div className="flex flex-col">{DEFAULT_ASSESSMENT_HISTORY.map((record, index) => <div key={record.id} className={cn('flex flex-wrap items-center gap-3 py-4', index > 0 && 'border-t')}><SkillIcon skillId={record.skillId} size="sm" /><div className="min-w-32 flex-1"><p className="text-sm font-medium">{getSkill(record.skillId).name} · {record.level}</p><p className="text-xs text-muted-foreground">{record.mode === 'mcq' ? 'Knowledge check' : 'Practical challenge'} · {record.date}</p></div><span className="text-sm font-semibold">{record.score}%</span><Badge variant={record.passed ? 'default' : 'secondary'}>{record.passed ? 'Passed' : 'Retake available'}</Badge><CalendarDays className="hidden size-4 text-muted-foreground sm:block" /></div>)}</div></CardContent></Card></div>
+function formatDate(iso: string) {
+  return iso ? new Date(iso).toLocaleDateString(undefined, { dateStyle: 'medium' }) : ''
 }
 
-function Stat({ icon: Icon, value, label }: { icon: typeof BadgeCheck; value: string; label: string }) { return <Card><CardContent className="flex items-center gap-3"><span className="flex size-10 items-center justify-center rounded-lg bg-secondary text-primary"><Icon className="size-5" /></span><div><p className="text-xl font-semibold">{value}</p><p className="text-xs text-muted-foreground">{label}</p></div></CardContent></Card> }
+export function VerificationPage() {
+  const [record, setRecord] = useState<VerificationRecord | null>(null)
+  const [error, setError] = useState<string | null>(null)
+  const { ready } = useAppState()
+  const me = ready ? currentUser() : null
+
+  useEffect(() => {
+    let cancelled = false
+    fetch('/api/verification', { cache: 'no-store' })
+      .then(async (response) => {
+        const data = await response.json()
+        if (!response.ok) throw new Error(data.error || 'Unable to load your verification record.')
+        if (!cancelled) setRecord(data as VerificationRecord)
+      })
+      .catch((e) => {
+        if (!cancelled) setError(e instanceof Error ? e.message : 'Unable to load your verification record.')
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
+  const badges = record?.badges ?? []
+  const history = record?.history ?? []
+
+  const grouped = useMemo(() => {
+    const map = new Map<SkillId, typeof badges>()
+    for (const b of badges) map.set(b.skillId, [...(map.get(b.skillId) ?? []), b])
+    for (const list of map.values()) list.sort((a, b) => LEVELS.indexOf(a.level) - LEVELS.indexOf(b.level))
+    return Array.from(map.entries())
+  }, [badges])
+
+  const averageScore = history.length
+    ? Math.round(history.reduce((sum, item) => sum + item.score, 0) / history.length)
+    : null
+
+  return (
+    <div className="flex flex-col gap-6">
+      <PageHeader
+        title="Verification"
+        description="Your earned skill badges and every assessment attempt."
+        actions={
+          <Button render={<a href="/assessments" />} nativeButton={false}>
+            Take an assessment
+            <ArrowRight data-icon="inline-end" />
+          </Button>
+        }
+      />
+
+      <Alert>
+        <ShieldCheck />
+        <AlertTitle>Badges come only from server-graded assessments</AlertTitle>
+        <AlertDescription>
+          Pass a knowledge check with {MCQ_PASS_MARK}% or more, or pass every hidden test in a practical challenge,
+          to earn a badge for that skill and level.
+        </AlertDescription>
+      </Alert>
+
+      {error && (
+        <Alert variant="destructive">
+          <AlertCircle />
+          <AlertTitle>Could not load your record</AlertTitle>
+          <AlertDescription>{error}</AlertDescription>
+        </Alert>
+      )}
+
+      <div className="grid gap-4 sm:grid-cols-3">
+        <Stat icon={BadgeCheck} value={record ? String(badges.length) : '—'} label="Verified badges" />
+        <Stat icon={BookOpen} value={record ? String(grouped.length) : '—'} label="Verified skills" />
+        <Stat icon={Trophy} value={averageScore === null ? '—' : `${averageScore}%`} label="Average score" />
+      </div>
+
+      <div className="grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
+        <Card>
+          <CardHeader>
+            <CardTitle>Earned badges</CardTitle>
+            <CardDescription>One badge per skill and level you have passed.</CardDescription>
+          </CardHeader>
+          <CardContent className="flex flex-col gap-4">
+            {!record && !error ? (
+              <p className="text-sm text-muted-foreground">Loading…</p>
+            ) : grouped.length === 0 ? (
+              <div className="rounded-lg border border-dashed p-6 text-center text-sm text-muted-foreground">
+                No badges yet. Pass an assessment to earn your first one.
+              </div>
+            ) : (
+              grouped.map(([skillId, entries]) => (
+                <div key={skillId} className="rounded-lg border p-4">
+                  <div className="flex items-center gap-3">
+                    <SkillIcon skillId={skillId} />
+                    <div className="min-w-0">
+                      <p className="font-medium">{getSkill(skillId).name}</p>
+                      <p className="text-xs text-muted-foreground">
+                        {entries.length} {entries.length === 1 ? 'badge' : 'badges'}
+                      </p>
+                    </div>
+                    <VerifiedBadge className="ml-auto hidden sm:flex" />
+                  </div>
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {entries.map((entry) => (
+                      <div
+                        key={entry.id}
+                        className="flex flex-wrap items-center gap-2 rounded-md bg-success/10 px-3 py-2 text-sm text-success"
+                        title={`Earned ${formatDate(entry.earnedAt)}`}
+                      >
+                        <Award className="size-4" />
+                        <span>{entry.level}</span>
+                        {entry.score !== null && <span className="text-xs font-medium">{entry.score}%</span>}
+                        <span className="text-[11px] opacity-80">{entry.badgeCode}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ))
+            )}
+            <div className="rounded-lg border border-dashed p-4">
+              <div className="flex items-center gap-3">
+                <CircleDashed className="size-5 shrink-0 text-muted-foreground" />
+                <div>
+                  <p className="text-sm font-medium">Other levels stay open</p>
+                  <p className="text-xs text-muted-foreground">
+                    Take any skill and level from the Assessments page to earn more badges.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Teaching reputation</CardTitle>
+            <CardDescription>Built from completed exchanges and learner reviews, not tests.</CardDescription>
+          </CardHeader>
+          <CardContent className="flex flex-col gap-5">
+            <div className="flex items-center gap-4">
+              <span className="flex size-12 items-center justify-center rounded-full bg-warning/15 text-warning">
+                <Star className="size-6 fill-warning" />
+              </span>
+              <div>
+                <p className="text-2xl font-semibold">{me && me.reviewCount ? me.rating.toFixed(1) : '—'}</p>
+                {me && me.reviewCount ? (
+                  <Rating value={me.rating} reviewCount={me.reviewCount} />
+                ) : (
+                  <p className="text-xs text-muted-foreground">No reviews yet</p>
+                )}
+              </div>
+            </div>
+            <Separator />
+            <div className="flex justify-between text-sm">
+              <span className="text-muted-foreground">Completed sessions</span>
+              <span className="font-medium">{me ? me.completedSessions : '—'}</span>
+            </div>
+            <div className="flex gap-2 rounded-lg bg-muted p-3 text-xs text-muted-foreground">
+              <Info className="size-4 shrink-0" />
+              Learner ratings measure teaching experience. They never replace knowledge verification.
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Assessment history</CardTitle>
+          <CardDescription>Every submitted attempt, newest first.</CardDescription>
+        </CardHeader>
+        <CardContent>
+          {record && history.length === 0 ? (
+            <p className="text-sm text-muted-foreground">No attempts yet.</p>
+          ) : (
+            <div className="flex flex-col">
+              {history.map((item, index) => (
+                <div key={item.id} className={cn('flex flex-wrap items-center gap-3 py-4', index > 0 && 'border-t')}>
+                  <SkillIcon skillId={item.skillId} size="sm" />
+                  <div className="min-w-32 flex-1">
+                    <p className="text-sm font-medium">
+                      {getSkill(item.skillId).name} · {item.level}
+                    </p>
+                    <p className="text-xs text-muted-foreground">
+                      {item.mode === 'mcq'
+                        ? `Knowledge check · ${item.correctCount}/${item.totalCount} correct`
+                        : `Practical challenge · ${item.correctCount}/${item.totalCount} tests`}{' '}
+                      · {formatDate(item.completedAt)}
+                    </p>
+                  </div>
+                  <span className="text-sm font-semibold">{item.score}%</span>
+                  <Badge variant={item.passed ? 'default' : 'secondary'}>{item.passed ? 'Passed' : 'Not passed'}</Badge>
+                </div>
+              ))}
+            </div>
+          )}
+        </CardContent>
+      </Card>
+    </div>
+  )
+}
+
+function Stat({ icon: Icon, value, label }: { icon: typeof BadgeCheck; value: string; label: string }) {
+  return (
+    <Card>
+      <CardContent className="flex items-center gap-3">
+        <span className="flex size-10 items-center justify-center rounded-lg bg-secondary text-primary">
+          <Icon className="size-5" />
+        </span>
+        <div>
+          <p className="text-xl font-semibold">{value}</p>
+          <p className="text-xs text-muted-foreground">{label}</p>
+        </div>
+      </CardContent>
+    </Card>
+  )
+}

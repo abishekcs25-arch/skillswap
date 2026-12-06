@@ -1,5 +1,6 @@
 'use client'
 
+import { useMemo } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { ShieldCheck } from 'lucide-react'
@@ -21,10 +22,23 @@ import {
 import { LogoMark } from '@/components/shared/logo'
 import { SidebarUserMenu } from '@/components/app-shell/user-menu'
 import { APP_NAV } from '@/lib/navigation'
+import { currentUser, useAppState } from '@/lib/data/store'
+import { buildConversations } from '@/lib/data/messages'
 
 export function AppSidebar() {
   const pathname = usePathname()
   const { isMobile, setOpenMobile } = useSidebar()
+  const { state, ready } = useAppState()
+  const isAdmin = ready && currentUser().role === 'admin'
+
+  // Live counts: requests waiting for your reply, and unread messages.
+  const badges = useMemo((): Record<string, number> => {
+    if (!ready) return {} as Record<string, number>
+    const waiting = state.exchanges.filter((e) => e.status === 'pending' && e.respondentId === state.meId).length
+    const unread = buildConversations(state.messages, state.exchanges, state.meId, state.lastRead)
+      .reduce((sum, conversation) => sum + conversation.unread, 0)
+    return { '/exchanges': waiting, '/messages': unread }
+  }, [ready, state])
 
   const closeOnMobile = () => {
     if (isMobile) setOpenMobile(false)
@@ -66,7 +80,7 @@ export function AppSidebar() {
                         <item.icon />
                         <span>{item.title}</span>
                       </SidebarMenuButton>
-                      {item.badge && <SidebarMenuBadge>{item.badge}</SidebarMenuBadge>}
+                      {(badges[item.href] ?? 0) > 0 && <SidebarMenuBadge>{badges[item.href]}</SidebarMenuBadge>}
                     </SidebarMenuItem>
                   )
                 })}
@@ -78,12 +92,14 @@ export function AppSidebar() {
 
       <SidebarFooter>
         <SidebarMenu>
+          {isAdmin && (
           <SidebarMenuItem>
             <SidebarMenuButton tooltip="Admin console" render={<Link href="/admin" onClick={closeOnMobile} />}>
               <ShieldCheck />
               <span>Admin console</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
+          )}
           <SidebarMenuItem>
             <SidebarUserMenu />
           </SidebarMenuItem>

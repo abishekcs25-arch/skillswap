@@ -1,5 +1,5 @@
 import { ArrowLeftRight, ClipboardCheck, Sparkles, UserRoundPlus } from 'lucide-react'
-import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+
 import { SectionHeading } from '@/components/landing/section-heading'
 
 const STEPS = [
@@ -27,31 +27,29 @@ const STEPS = [
 
 export function HowItWorks() {
   return (
-    <section id="how-it-works" aria-labelledby="how-it-works-title" className="scroll-mt-16 py-20 md:py-24">
-      <div className="mx-auto flex max-w-7xl flex-col gap-12 px-4 md:px-6">
+    <section id="how-it-works" aria-labelledby="how-it-works-title" className="scroll-mt-16 py-24 md:py-32">
+      <div className="mx-auto flex max-w-7xl flex-col gap-14 px-4 md:px-6">
         <SectionHeading
           id="how-it-works-title"
           eyebrow="How SkillSwap works"
           title="From sign-up to your first session in four steps"
           description="A simple, structured flow so both partners know exactly what they are teaching and learning."
         />
-        <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {/* A guided walk-through: one row per step, a giant step number on the left. */}
+        <ol className="flex flex-col border-t">
           {STEPS.map((step, index) => (
-            <li key={step.title}>
-              <Card className="h-full">
-                <CardHeader className="gap-4">
-                  <div className="flex items-center justify-between">
-                    <span className="flex size-10 items-center justify-center rounded-lg bg-secondary text-primary">
-                      <step.icon aria-hidden="true" className="size-5" />
-                    </span>
-                    <span className="font-mono text-sm text-muted-foreground">0{index + 1}</span>
-                  </div>
-                  <div className="flex flex-col gap-1.5">
-                    <CardTitle>{step.title}</CardTitle>
-                    <CardDescription>{step.description}</CardDescription>
-                  </div>
-                </CardHeader>
-              </Card>
+            <li
+              key={step.title}
+              className="group grid grid-cols-[auto_1fr] items-baseline gap-x-6 gap-y-2 border-b py-8 md:grid-cols-[10rem_1fr_1.2fr] md:py-10"
+            >
+              <span className="font-display text-5xl font-semibold tracking-tight text-lavender transition-colors group-hover:text-primary md:text-7xl">
+                0{index + 1}
+              </span>
+              <h3 className="flex items-center gap-3 font-display text-2xl font-semibold md:text-3xl">
+                <step.icon aria-hidden="true" className="size-6 shrink-0 text-primary" />
+                {step.title}
+              </h3>
+              <p className="col-span-2 text-pretty text-muted-foreground md:col-span-1 md:text-lg">{step.description}</p>
             </li>
           ))}
         </ol>

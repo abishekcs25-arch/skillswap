@@ -1,0 +1,791 @@
+{
+  "skillId": "java",
+  "levels": {
+    "Beginner": [
+      {
+        "key": "java-b-01",
+        "topic": "OOP",
+        "prompt": "Which keyword creates a new object from a class in Java?",
+        "options": [
+          "class",
+          "new",
+          "this",
+          "static"
+        ],
+        "correctOption": 1,
+        "explanation": "The new operator allocates an object and runs its constructor. class declares a type, this refers to the current object, and static marks class-level members."
+      },
+      {
+        "key": "java-b-02",
+        "topic": "Syntax",
+        "prompt": "Which method declaration does the JVM recognise as the entry point of a Java application?",
+        "options": [
+          "public static void Main(String[] args)",
+          "public static int main(String[] args)",
+          "public static void main(String[] args)",
+          "public static void main(String args)"
+        ],
+        "correctOption": 2,
+        "explanation": "The launcher looks for a void method named main (Java is case-sensitive) that takes a String array. Returning int or taking a single String does not match."
+      },
+      {
+        "key": "java-b-03",
+        "topic": "Data Types",
+        "prompt": "An instance field is declared as int count; and never assigned. What value does it hold when the object is created?",
+        "options": [
+          "null",
+          "0",
+          "An unpredictable garbage value",
+          "It does not compile until a value is assigned"
+        ],
+        "correctOption": 1,
+        "explanation": "Fields get default values: 0 for numeric types, false for boolean and null for references. Only local variables must be assigned before use; fields are never garbage."
+      },
+      {
+        "key": "java-b-04",
+        "topic": "Data Types",
+        "prompt": "How many bits does the Java int type use?",
+        "options": [
+          "It depends on the operating system",
+          "16 on every platform",
+          "64 on every platform",
+          "32 on every platform"
+        ],
+        "correctOption": 3,
+        "explanation": "Java fixes primitive sizes in the language specification: int is always a 32-bit signed integer, unlike C where int size depends on the platform."
+      },
+      {
+        "key": "java-b-05",
+        "topic": "Strings",
+        "prompt": "Which method returns the number of characters in a String s?",
+        "options": [
+          "s.size()",
+          "s.length()",
+          "s.length",
+          "s.count()"
+        ],
+        "correctOption": 1,
+        "explanation": "String has a length() method. Arrays use the length field without parentheses, and size() belongs to collections such as List."
+      },
+      {
+        "key": "java-b-06",
+        "topic": "Strings",
+        "prompt": "Which expression checks whether two String variables a and b contain the same characters?",
+        "options": [
+          "a == b",
+          "a.equals(b)",
+          "a = b",
+          "a.same(b)"
+        ],
+        "correctOption": 1,
+        "explanation": "equals compares the characters. == compares references, so two different String objects with the same text can give false. a = b is an assignment, not a comparison."
+      },
+      {
+        "key": "java-b-07",
+        "topic": "Loops",
+        "prompt": "What does this code print?\n\n```java\nint sum = 0;\nfor (int i = 1; i <= 4; i++) {\n    sum += i;\n}\nSystem.out.println(sum);\n```",
+        "options": [
+          "15",
+          "6",
+          "4",
+          "10"
+        ],
+        "correctOption": 3,
+        "explanation": "The loop adds 1 + 2 + 3 + 4 = 10. Answering 6 forgets that i <= 4 includes 4."
+      },
+      {
+        "key": "java-b-08",
+        "topic": "Operators",
+        "prompt": "What does System.out.println(7 / 2); print?",
+        "options": [
+          "3",
+          "3.5",
+          "4",
+          "3.0"
+        ],
+        "correctOption": 0,
+        "explanation": "Both operands are int, so Java performs integer division and discards the fraction. Writing 7 / 2.0 would give 3.5."
+      },
+      {
+        "key": "java-b-09",
+        "topic": "Operators",
+        "prompt": "What does System.out.println(17 % 5); print?",
+        "options": [
+          "12",
+          "3",
+          "3.4",
+          "2"
+        ],
+        "correctOption": 3,
+        "explanation": "The % operator gives the remainder: 17 = 5 × 3 + 2, so the result is 2. 3 is the quotient, not the remainder."
+      },
+      {
+        "key": "java-b-10",
+        "topic": "OOP",
+        "prompt": "Which access modifier makes a member visible only inside its own class?",
+        "options": [
+          "No modifier (package-private)",
+          "protected",
+          "public",
+          "private"
+        ],
+        "correctOption": 3,
+        "explanation": "private restricts access to the declaring class. Package-private (no modifier) still allows every class in the same package, and protected adds subclasses."
+      },
+      {
+        "key": "java-b-11",
+        "topic": "OOP",
+        "prompt": "What return type does a constructor declare?",
+        "options": [
+          "None; a constructor has no return type, not even void",
+          "void",
+          "The class type, written before the name",
+          "Object"
+        ],
+        "correctOption": 0,
+        "explanation": "A constructor has no return type. If you write void before it, it becomes an ordinary method that happens to share the class name."
+      },
+      {
+        "key": "java-b-12",
+        "topic": "OOP",
+        "prompt": "Which keyword makes one class inherit from another class?",
+        "options": [
+          "inherits",
+          "implements",
+          "extends",
+          "super"
+        ],
+        "correctOption": 2,
+        "explanation": "A class uses extends for a superclass and implements for interfaces. super calls the parent constructor or methods; inherits is not a Java keyword."
+      },
+      {
+        "key": "java-b-13",
+        "topic": "OOP",
+        "prompt": "How many classes can a Java class directly extend?",
+        "options": [
+          "Any number",
+          "Up to two",
+          "At most one",
+          "None; only interfaces can be extended"
+        ],
+        "correctOption": 2,
+        "explanation": "Java has single inheritance for classes: a class extends at most one class (Object if none is named), but it may implement many interfaces."
+      },
+      {
+        "key": "java-b-14",
+        "topic": "Exceptions",
+        "prompt": "Which block runs after a try block whether or not an exception was thrown (unless the JVM exits)?",
+        "options": [
+          "finally",
+          "catch",
+          "final",
+          "throw"
+        ],
+        "correctOption": 0,
+        "explanation": "finally always runs after try and any matching catch. catch only runs when an exception matches, and final is an unrelated keyword for constants."
+      },
+      {
+        "key": "java-b-15",
+        "topic": "Loops",
+        "prompt": "Which loop always executes its body at least once?",
+        "options": [
+          "for",
+          "while",
+          "do-while",
+          "Enhanced for (for-each)"
+        ],
+        "correctOption": 2,
+        "explanation": "do-while checks its condition after the body, so the body runs once even when the condition is false. while and for check first."
+      },
+      {
+        "key": "java-b-16",
+        "topic": "Arrays",
+        "prompt": "What happens when this code runs?\n\n```java\nint[] a = new int[3];\na[3] = 1;\n```",
+        "options": [
+          "An ArrayIndexOutOfBoundsException is thrown at runtime",
+          "The compiler rejects it",
+          "The array grows to hold four elements",
+          "The assignment is silently ignored"
+        ],
+        "correctOption": 0,
+        "explanation": "Valid indexes for a length-3 array are 0, 1 and 2. The compiler does not check index values, so the JVM throws ArrayIndexOutOfBoundsException at runtime."
+      },
+      {
+        "key": "java-b-17",
+        "topic": "Data Types",
+        "prompt": "Which conversion needs an explicit cast in Java?",
+        "options": [
+          "char to int",
+          "int to long",
+          "int to double",
+          "double to int"
+        ],
+        "correctOption": 3,
+        "explanation": "double to int can lose information, so it is a narrowing conversion and needs (int). The other three are widening conversions that happen automatically."
+      },
+      {
+        "key": "java-b-18",
+        "topic": "OOP",
+        "prompt": "What does the static keyword mean on a field?",
+        "options": [
+          "The field cannot be changed after it is set",
+          "One copy of the field is shared by all instances of the class",
+          "The field is visible only inside its class",
+          "Each object gets its own fresh copy of the field"
+        ],
+        "correctOption": 1,
+        "explanation": "A static field belongs to the class, so all objects share it. Making a value unchangeable is what final does; restricting visibility is what private does."
+      },
+      {
+        "key": "java-b-19",
+        "topic": "Syntax",
+        "prompt": "What happens if code assigns a new value to a final local variable that has already been initialised?",
+        "options": [
+          "The code does not compile",
+          "A runtime exception is thrown",
+          "The assignment is silently ignored",
+          "The variable stops being final"
+        ],
+        "correctOption": 0,
+        "explanation": "The compiler enforces final: a second assignment is a compile-time error, so the mistake never reaches runtime."
+      },
+      {
+        "key": "java-b-20",
+        "topic": "Collections",
+        "prompt": "Which class is the usual choice for a resizable list whose elements are read by index?",
+        "options": [
+          "HashMap",
+          "HashSet",
+          "ArrayList",
+          "TreeSet"
+        ],
+        "correctOption": 2,
+        "explanation": "ArrayList is backed by an array, so get(i) is constant time and it grows as needed. Sets do not support index access, and HashMap stores key-value pairs."
+      }
+    ],
+    "Intermediate": [
+      {
+        "key": "java-i-01",
+        "topic": "Strings",
+        "prompt": "What does this code print?\n\n```java\nString s = \"java\";\ns.toUpperCase();\nSystem.out.println(s);\n```",
+        "options": [
+          "JAVA",
+          "java",
+          "Java",
+          "It does not compile"
+        ],
+        "correctOption": 1,
+        "explanation": "Strings are immutable. toUpperCase returns a new String, and this code discards it, so s still refers to \"java\". Writing s = s.toUpperCase() would print JAVA."
+      },
+      {
+        "key": "java-i-02",
+        "topic": "Strings",
+        "prompt": "What does this code print?\n\n```java\nString a = \"hi\";\nString b = \"hi\";\nString c = new String(\"hi\");\nSystem.out.println((a == b) + \" \" + (a == c));\n```",
+        "options": [
+          "true true",
+          "true false",
+          "false false",
+          "false true"
+        ],
+        "correctOption": 1,
+        "explanation": "Identical string literals share one object from the string pool, so a == b is true. new String always creates a separate object, so a == c is false even though a.equals(c) is true."
+      },
+      {
+        "key": "java-i-03",
+        "topic": "OOP",
+        "prompt": "A subclass declares an instance method with the same name and parameter list as an instance method of its superclass. What is this called?",
+        "options": [
+          "Hiding",
+          "Overloading",
+          "Overriding",
+          "Shadowing"
+        ],
+        "correctOption": 2,
+        "explanation": "Same signature in a subclass is overriding, resolved at runtime by the object type. Overloading means different parameter lists; hiding applies to static methods."
+      },
+      {
+        "key": "java-i-04",
+        "topic": "OOP",
+        "prompt": "What does this code print?\n\n```java\nclass Animal {\n    String sound() { return \"...\"; }\n}\nclass Dog extends Animal {\n    String sound() { return \"Woof\"; }\n}\n\nAnimal a = new Dog();\nSystem.out.println(a.sound());\n```",
+        "options": [
+          "It does not compile",
+          "...",
+          "Woof",
+          "A ClassCastException is thrown"
+        ],
+        "correctOption": 2,
+        "explanation": "Instance methods use dynamic dispatch: the call is chosen by the runtime type (Dog), not the variable type (Animal). This is runtime polymorphism."
+      },
+      {
+        "key": "java-i-05",
+        "topic": "Collections",
+        "prompt": "What does this code print?\n\n```java\nSet<String> s = new HashSet<>(List.of(\"a\", \"b\", \"a\", \"c\", \"b\"));\nSystem.out.println(s.size());\n```",
+        "options": [
+          "5",
+          "3",
+          "2",
+          "An IllegalArgumentException is thrown"
+        ],
+        "correctOption": 1,
+        "explanation": "List.of accepts duplicates, and copying into a HashSet keeps one of each value: a, b and c. Set.of with duplicates would throw IllegalArgumentException, which is the tempting wrong answer."
+      },
+      {
+        "key": "java-i-06",
+        "topic": "Collections",
+        "prompt": "What does this code print?\n\n```java\nMap<String, Integer> m = new HashMap<>();\nm.put(\"x\", 1);\nm.put(\"x\", 2);\nSystem.out.println(m.get(\"x\") + \" \" + m.size());\n```",
+        "options": [
+          "1 1",
+          "2 1",
+          "2 2",
+          "1 2"
+        ],
+        "correctOption": 1,
+        "explanation": "A map holds one value per key. The second put replaces the value for \"x\", so the map has one entry whose value is 2."
+      },
+      {
+        "key": "java-i-07",
+        "topic": "Exceptions",
+        "prompt": "Which of these is a checked exception that a method must catch or declare with throws?",
+        "options": [
+          "IOException",
+          "NullPointerException",
+          "ArithmeticException",
+          "ArrayIndexOutOfBoundsException"
+        ],
+        "correctOption": 0,
+        "explanation": "IOException extends Exception but not RuntimeException, so the compiler checks it. The other three extend RuntimeException and are unchecked."
+      },
+      {
+        "key": "java-i-08",
+        "topic": "Exceptions",
+        "prompt": "What does this code print?\n\n```java\nstatic int f() {\n    try {\n        return 1;\n    } finally {\n        System.out.print(\"F\");\n    }\n}\n\nSystem.out.println(f());\n```",
+        "options": [
+          "F1",
+          "1F",
+          "1",
+          "F"
+        ],
+        "correctOption": 0,
+        "explanation": "The return value 1 is computed, then the finally block runs and prints F, and only then does f() return to println, which prints 1."
+      },
+      {
+        "key": "java-i-09",
+        "topic": "Streams",
+        "prompt": "What does this code print?\n\n```java\nList<Integer> nums = List.of(1, 2, 3, 4, 5, 6);\nint r = nums.stream()\n            .filter(n -> n % 2 == 0)\n            .mapToInt(n -> n * n)\n            .sum();\nSystem.out.println(r);\n```",
+        "options": [
+          "21",
+          "91",
+          "12",
+          "56"
+        ],
+        "correctOption": 3,
+        "explanation": "filter keeps 2, 4 and 6; mapToInt squares them to 4, 16 and 36; sum gives 56. 91 is the sum of all six squares, and 12 is the sum of the even numbers."
+      },
+      {
+        "key": "java-i-10",
+        "topic": "OOP",
+        "prompt": "Since Java 8, which feature lets an interface supply a method body that implementing classes inherit?",
+        "options": [
+          "Default methods",
+          "Abstract methods",
+          "Final methods",
+          "Synchronized methods"
+        ],
+        "correctOption": 0,
+        "explanation": "A default method has a body inside the interface, so existing implementations get it without changes. Interface methods cannot be final or synchronized."
+      },
+      {
+        "key": "java-i-11",
+        "topic": "OOP",
+        "prompt": "Which statement about abstract classes is true?",
+        "options": [
+          "A class can extend several abstract classes",
+          "An abstract class can be instantiated with new",
+          "Every method in an abstract class must be abstract",
+          "An abstract class can have constructors and instance fields"
+        ],
+        "correctOption": 3,
+        "explanation": "Abstract classes can hold state and constructors (called by subclasses through super). They cannot be instantiated directly, may mix concrete and abstract methods, and still follow single inheritance."
+      },
+      {
+        "key": "java-i-12",
+        "topic": "Collections",
+        "prompt": "A class used as a HashMap key overrides equals() but not hashCode(). What is the likely result?",
+        "options": [
+          "Nothing changes, because HashMap only uses equals()",
+          "The class does not compile",
+          "HashMap throws an exception on put()",
+          "Two equal keys can land in different buckets, so get() with an equal key may return null"
+        ],
+        "correctOption": 3,
+        "explanation": "HashMap first uses hashCode to pick a bucket, then equals inside it. Without a matching hashCode, equal objects usually hash differently, breaking the contract that equal objects have equal hash codes."
+      },
+      {
+        "key": "java-i-13",
+        "topic": "Collections",
+        "prompt": "Which operation is O(1) on ArrayList but O(n) on LinkedList?",
+        "options": [
+          "get(i), reading an element by index",
+          "add(e), appending at the end",
+          "contains(o), searching for a value",
+          "size(), counting the elements"
+        ],
+        "correctOption": 0,
+        "explanation": "ArrayList indexes straight into its backing array; LinkedList must walk node by node. Appending is amortised O(1) for both, contains is O(n) for both, and both track size."
+      },
+      {
+        "key": "java-i-14",
+        "topic": "Generics",
+        "prompt": "Why does List<int> not compile?",
+        "options": [
+          "Generics only accept String and Object",
+          "List is not a generic type",
+          "The primitive must be written as Int",
+          "Type arguments must be reference types, so List<Integer> is required"
+        ],
+        "correctOption": 3,
+        "explanation": "Generics work with reference types only. Use the wrapper Integer; autoboxing converts between int and Integer when you add and read values."
+      },
+      {
+        "key": "java-i-15",
+        "topic": "Collections",
+        "prompt": "What happens when this code runs?\n\n```java\nMap<String, Integer> stock = new HashMap<>();\nint n = stock.get(\"pen\");\n```",
+        "options": [
+          "n is set to null",
+          "n is set to 0",
+          "The code does not compile",
+          "A NullPointerException is thrown"
+        ],
+        "correctOption": 3,
+        "explanation": "get returns null for a missing key, and unboxing null into an int throws NullPointerException. getOrDefault(\"pen\", 0) avoids this."
+      },
+      {
+        "key": "java-i-16",
+        "topic": "Loops",
+        "prompt": "What does this code print?\n\n```java\nint count = 0;\nfor (int i = 0; i < 3; i++) {\n    for (int j = 0; j < 3; j++) {\n        if (j == i) break;\n        count++;\n    }\n}\nSystem.out.println(count);\n```",
+        "options": [
+          "9",
+          "6",
+          "3",
+          "0"
+        ],
+        "correctOption": 2,
+        "explanation": "break leaves only the inner loop. For i = 0, 1, 2 the inner loop counts 0, 1 and 2 iterations before j reaches i, giving 0 + 1 + 2 = 3."
+      },
+      {
+        "key": "java-i-17",
+        "topic": "OOP",
+        "prompt": "What does this code print?\n\n```java\nclass A {\n    A() { System.out.print(\"A\"); }\n}\nclass B extends A {\n    B() { System.out.print(\"B\"); }\n}\n\nnew B();\n```",
+        "options": [
+          "AB",
+          "B",
+          "BA",
+          "A"
+        ],
+        "correctOption": 0,
+        "explanation": "A constructor first calls its superclass constructor (an implicit super()), so A runs before the body of B."
+      },
+      {
+        "key": "java-i-18",
+        "topic": "Strings",
+        "prompt": "Why is StringBuilder preferred over + when building a String inside a loop of 10,000 iterations?",
+        "options": [
+          "A String cannot hold more than 1,000 characters",
+          "StringBuilder is thread-safe",
+          "append() changes one growing buffer instead of creating a new String each time",
+          "The + operator does not compile inside loops"
+        ],
+        "correctOption": 2,
+        "explanation": "Each s = s + x copies the whole string into a new object, so the loop costs O(n²). StringBuilder appends in place. StringBuffer, not StringBuilder, is the synchronized one."
+      },
+      {
+        "key": "java-i-19",
+        "topic": "Syntax",
+        "prompt": "What does this code print?\n\n```java\nint x = 2;\nswitch (x) {\n    case 1: System.out.print(\"one \");\n    case 2: System.out.print(\"two \");\n    case 3: System.out.print(\"three \");\n    default: System.out.print(\"other\");\n}\n```",
+        "options": [
+          "two",
+          "two three other",
+          "two other",
+          "two three"
+        ],
+        "correctOption": 1,
+        "explanation": "Classic switch labels fall through: execution starts at case 2 and continues through every following label until a break or the end. Arrow labels (case 2 ->) do not fall through."
+      },
+      {
+        "key": "java-i-20",
+        "topic": "OOP",
+        "prompt": "A field is declared protected in class A, which is in package p1. Which code can access it directly?",
+        "options": [
+          "Only subclasses of A",
+          "Only class A",
+          "Classes in package p1, and subclasses of A in any package",
+          "Every class in the program"
+        ],
+        "correctOption": 2,
+        "explanation": "protected includes package access plus subclass access. That makes it wider than package-private and narrower than public."
+      }
+    ],
+    "Advanced": [
+      {
+        "key": "java-a-01",
+        "topic": "JVM",
+        "prompt": "With default JVM settings, what does this code print?\n\n```java\nInteger a = 127, b = 127;\nInteger c = 128, d = 128;\nSystem.out.println((a == b) + \" \" + (c == d));\n```",
+        "options": [
+          "true false",
+          "true true",
+          "false false",
+          "false true"
+        ],
+        "correctOption": 0,
+        "explanation": "Autoboxing uses Integer.valueOf, which returns cached objects for -128 to 127, so a and b are the same object. 128 is outside the cache, so c and d are different objects. Compare boxed values with equals."
+      },
+      {
+        "key": "java-a-02",
+        "topic": "OOP",
+        "prompt": "What does this code print?\n\n```java\nclass P {\n    static String who() { return \"P\"; }\n}\nclass C extends P {\n    static String who() { return \"C\"; }\n}\n\nP p = new C();\nSystem.out.println(p.who());\n```",
+        "options": [
+          "C",
+          "P",
+          "It does not compile",
+          "A NullPointerException is thrown"
+        ],
+        "correctOption": 1,
+        "explanation": "Static methods are hidden, not overridden. The call is bound at compile time using the declared type P, so the object type C is ignored."
+      },
+      {
+        "key": "java-a-03",
+        "topic": "Multithreading",
+        "prompt": "Two threads each run counter++ 10,000 times on a shared field declared volatile int counter = 0. Which statement is guaranteed?",
+        "options": [
+          "A ConcurrentModificationException is thrown",
+          "The final value is exactly 20,000, because volatile makes ++ atomic",
+          "The final value can be less than 20,000, because ++ is a read-modify-write that is not atomic",
+          "The final value can be greater than 20,000"
+        ],
+        "correctOption": 2,
+        "explanation": "volatile guarantees visibility, not atomicity. Two threads can read the same value and both write value + 1, losing an update. Use AtomicInteger or synchronization."
+      },
+      {
+        "key": "java-a-04",
+        "topic": "Collections",
+        "prompt": "What happens when this code runs?\n\n```java\nList<Integer> list = new ArrayList<>(List.of(1, 2, 3, 4));\nfor (Integer x : list) {\n    if (x == 2) list.remove(x);\n}\n```",
+        "options": [
+          "The code does not compile",
+          "The loop finishes and list is [1, 3, 4]",
+          "An IndexOutOfBoundsException is thrown",
+          "A ConcurrentModificationException is thrown"
+        ],
+        "correctOption": 3,
+        "explanation": "The for-each loop uses an iterator. Removing through the list (not the iterator) changes modCount, and the iterator detects it on the next call to next(). Use Iterator.remove or removeIf."
+      },
+      {
+        "key": "java-a-05",
+        "topic": "Multithreading",
+        "prompt": "Thread 1 locks A and then B; thread 2 locks B and then A. Which change reliably prevents deadlock?",
+        "options": [
+          "Declare both lock objects volatile",
+          "Make every thread acquire the locks in the same global order",
+          "Call Thread.yield() between the two acquisitions",
+          "Give one thread a higher priority"
+        ],
+        "correctOption": 1,
+        "explanation": "Deadlock needs a circular wait. A single lock order removes the cycle. volatile, yield and priorities change timing but leave the cycle possible."
+      },
+      {
+        "key": "java-a-06",
+        "topic": "Collections",
+        "prompt": "Since Java 8, what does HashMap do when many keys collide in one bucket of a sufficiently large table?",
+        "options": [
+          "It throws an exception once the bucket exceeds eight entries",
+          "It converts that bucket from a linked list to a balanced tree, so lookups there take O(log n)",
+          "It keeps O(1) lookups by giving each colliding key its own table",
+          "Later colliding keys overwrite earlier ones"
+        ],
+        "correctOption": 1,
+        "explanation": "Once a bucket passes a threshold (8 entries, with a table of at least 64), it is treeified into a red-black tree. Lookups in that bucket then take O(log n) instead of O(n) (guaranteed when the colliding keys have distinct hashes or are Comparable)."
+      },
+      {
+        "key": "java-a-07",
+        "topic": "Collections",
+        "prompt": "What does this code print?\n\n```java\nSet<List<Integer>> set = new HashSet<>();\nList<Integer> key = new ArrayList<>(List.of(1, 2));\nset.add(key);\nkey.add(3);\nSystem.out.println(set.contains(key));\n```",
+        "options": [
+          "It does not compile",
+          "true",
+          "A ConcurrentModificationException is thrown",
+          "false"
+        ],
+        "correctOption": 3,
+        "explanation": "The list was stored under the hash of [1, 2]. Mutating it changes its hashCode, so contains looks for a different hash and fails, even though the same object is in the set. Never mutate a key while it is in a hash-based collection."
+      },
+      {
+        "key": "java-a-08",
+        "topic": "Generics",
+        "prompt": "Which parameter type lets a method add Integer values to a List<Integer>, a List<Number> or a List<Object>?",
+        "options": [
+          "List<?>",
+          "List<? extends Integer>",
+          "List<Integer>",
+          "List<? super Integer>"
+        ],
+        "correctOption": 3,
+        "explanation": "A lower-bounded wildcard accepts Integer or any supertype, and is safe to write Integer into (\"producer extends, consumer super\"). extends and ? only allow reading, and List<Integer> rejects List<Number>."
+      },
+      {
+        "key": "java-a-09",
+        "topic": "Generics",
+        "prompt": "Which of these does not compile because of type erasure?",
+        "options": [
+          "Two overloads in one class: void f(List<String> x) and void f(List<Integer> x)",
+          "List<String> a = new ArrayList<>();",
+          "static <T extends Comparable<T>> T max(List<T> xs)",
+          "Map<String, List<Integer>> m = new HashMap<>();"
+        ],
+        "correctOption": 0,
+        "explanation": "After erasure both overloads become f(List), a name clash the compiler rejects. The other declarations are ordinary generic code."
+      },
+      {
+        "key": "java-a-10",
+        "topic": "Exceptions",
+        "prompt": "What does f() return?\n\n```java\nstatic int f() {\n    int x = 1;\n    try {\n        return x;\n    } finally {\n        x = 2;\n    }\n}\n```",
+        "options": [
+          "0",
+          "2",
+          "1",
+          "It does not compile"
+        ],
+        "correctOption": 2,
+        "explanation": "The return value is evaluated and saved before finally runs. Changing the local variable afterwards does not change the saved value."
+      },
+      {
+        "key": "java-a-11",
+        "topic": "Exceptions",
+        "prompt": "What does this code print?\n\n```java\nstatic int g() {\n    try {\n        throw new RuntimeException(\"boom\");\n    } finally {\n        return 7;\n    }\n}\n\nSystem.out.println(g());\n```",
+        "options": [
+          "7",
+          "The RuntimeException \"boom\" propagates and nothing is printed",
+          "It does not compile",
+          "0"
+        ],
+        "correctOption": 0,
+        "explanation": "A return inside finally completes the method normally and silently discards the pending exception. This is why returning from finally is considered a bug."
+      },
+      {
+        "key": "java-a-12",
+        "topic": "Multithreading",
+        "prompt": "Which of these does not on its own create a happens-before relationship between two threads?",
+        "options": [
+          "A thread writes a volatile field that another thread then reads",
+          "A thread calls start() on another thread",
+          "A thread unlocks a monitor that another thread then locks",
+          "One thread writes a plain field and another thread later reads it"
+        ],
+        "correctOption": 3,
+        "explanation": "The Java Memory Model gives no ordering guarantee for plain fields: the reader may see a stale value. Thread start, monitor unlock/lock and volatile write/read are all happens-before edges."
+      },
+      {
+        "key": "java-a-13",
+        "topic": "Strings",
+        "prompt": "What does this code print?\n\n```java\nString s1 = \"ab\";\nString s2 = \"a\" + \"b\";\nString part = \"a\";\nString s3 = part + \"b\";\nSystem.out.println((s1 == s2) + \" \" + (s1 == s3));\n```",
+        "options": [
+          "true true",
+          "true false",
+          "false false",
+          "false true"
+        ],
+        "correctOption": 1,
+        "explanation": "\"a\" + \"b\" is a compile-time constant, folded to the pooled literal \"ab\". part is not a constant variable, so part + \"b\" is built at runtime into a new String object."
+      },
+      {
+        "key": "java-a-14",
+        "topic": "Streams",
+        "prompt": "What does this code print?\n\n```java\nOptional<Integer> r = Stream.of(1, 2, 3, 4)\n        .peek(n -> System.out.print(n))\n        .filter(n -> n > 1)\n        .findFirst();\nSystem.out.println(\" \" + r.get());\n```",
+        "options": [
+          "12 2",
+          "1234 2",
+          "234 2",
+          "12 1"
+        ],
+        "correctOption": 0,
+        "explanation": "Streams are lazy and process one element at a time through the whole pipeline. findFirst short-circuits as soon as 2 passes the filter, so only 1 and 2 are peeked."
+      },
+      {
+        "key": "java-a-15",
+        "topic": "Multithreading",
+        "prompt": "A task submitted to an ExecutorService throws an exception. What happens when you call get() on its Future?",
+        "options": [
+          "get() blocks forever",
+          "get() returns null",
+          "get() rethrows the original exception unchanged",
+          "get() throws an ExecutionException whose cause is the original exception"
+        ],
+        "correctOption": 3,
+        "explanation": "The executor captures the failure in the Future. get() wraps it in ExecutionException; call getCause() to see the original."
+      },
+      {
+        "key": "java-a-16",
+        "topic": "Multithreading",
+        "prompt": "Counter has a static int total and a synchronized instance method increment() that does total++. Two threads call increment() on two different Counter objects. Is total protected?",
+        "options": [
+          "Yes; static fields are thread-safe automatically",
+          "Yes; synchronized always locks the whole class",
+          "No; each thread locks its own Counter object, so the updates can race",
+          "No; synchronized methods cannot access static fields"
+        ],
+        "correctOption": 2,
+        "explanation": "A synchronized instance method locks this. Different objects mean different locks, so both threads can run at once. Use a static synchronized method or lock on Counter.class."
+      },
+      {
+        "key": "java-a-17",
+        "topic": "OOP",
+        "prompt": "Which statement about record Point(int x, int y) {} is true?",
+        "options": [
+          "It generates setters that reassign x and y",
+          "It can extend another class",
+          "Its fields are final, and equals, hashCode and toString are generated from x and y",
+          "Its equals method compares references by default"
+        ],
+        "correctOption": 2,
+        "explanation": "Records are shallowly immutable data carriers. They implicitly extend java.lang.Record (so they cannot extend another class) and derive equals, hashCode and toString from their components."
+      },
+      {
+        "key": "java-a-18",
+        "topic": "OOP",
+        "prompt": "Why does this switch expression compile without a default branch?\n\n```java\nsealed interface Shape permits Circle, Square {}\nrecord Circle(double r) implements Shape {}\nrecord Square(double s) implements Shape {}\n\nstatic double area(Shape sh) {\n    return switch (sh) {\n        case Circle c -> Math.PI * c.r() * c.r();\n        case Square q -> q.s() * q.s();\n    };\n}\n```",
+        "options": [
+          "Shape is sealed, so the compiler knows Circle and Square cover every case",
+          "Switch expressions never need a default branch",
+          "Records always provide a default case",
+          "The compiler inserts a default that returns 0"
+        ],
+        "correctOption": 0,
+        "explanation": "A sealed interface lists all its permitted subtypes, so the compiler can prove the pattern switch is exhaustive. Without sealed, a default branch would be required."
+      },
+      {
+        "key": "java-a-19",
+        "topic": "Data Types",
+        "prompt": "What does this code print?\n\n```java\nint big = Integer.MAX_VALUE;\nlong result = big + 1;\nSystem.out.println(result);\n```",
+        "options": [
+          "It does not compile",
+          "2147483648",
+          "-2147483648",
+          "An ArithmeticException is thrown"
+        ],
+        "correctOption": 2,
+        "explanation": "big + 1 is computed in int arithmetic and overflows (wraps around) before the result is widened to long. Write big + 1L to get 2147483648. Integer overflow never throws."
+      },
+      {
+        "key": "java-a-20",
+        "topic": "OOP",
+        "prompt": "What does this code print?\n\n```java\nclass Base {\n    Base() { show(); }\n    void show() { System.out.println(\"Base\"); }\n}\nclass Derived extends Base {\n    int value = 5;\n    void show() { System.out.println(\"Derived \" + value); }\n}\n\nnew Derived();\n```",
+        "options": [
+          "Derived 5",
+          "Derived 0",
+          "Base",
+          "A NullPointerException is thrown"
+        ],
+        "correctOption": 1,
+        "explanation": "Base runs first and calls show(), which dispatches to Derived. Derived field initialisers have not run yet, so value still holds its default 0. Avoid calling overridable methods from constructors."
+      }
+    ]
+  }
+}

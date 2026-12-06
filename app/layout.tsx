@@ -1,12 +1,14 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Geist_Mono, Inter } from 'next/font/google'
+import { Bricolage_Grotesque, Geist_Mono, Inter } from 'next/font/google'
 import { Toaster } from '@/components/ui/sonner'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import './globals.css'
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
 const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono' })
+/** Display face for headings and the big landing wordmark. */
+const bricolage = Bricolage_Grotesque({ subsets: ['latin'], variable: '--font-bricolage', display: 'swap' })
 
 export const metadata: Metadata = {
   title: {
@@ -15,7 +17,6 @@ export const metadata: Metadata = {
   },
   description:
     'SkillSwap is a peer-to-peer skill exchange platform. Teach Java, Python, C++, DSA, DBMS or Machine Learning, verify your level through assessments, and get matched with learning partners — no fees involved.',
-  generator: 'v0.app',
   icons: {
     icon: [
       { url: '/icon-light-32x32.png', media: '(prefers-color-scheme: light)' },
@@ -28,7 +29,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   colorScheme: 'light',
-  themeColor: '#ffffff',
+  themeColor: '#f5f3ee',
 }
 
 export default function RootLayout({
@@ -37,7 +38,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${geistMono.variable} bg-background`}>
+    <html lang="en" className={`${inter.variable} ${geistMono.variable} ${bricolage.variable} bg-background`}>
       <body className="antialiased">
         <TooltipProvider>{children}</TooltipProvider>
         <Toaster theme="light" position="bottom-right" richColors closeButton />

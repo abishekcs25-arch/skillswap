@@ -22,7 +22,7 @@ export function SiteHeader() {
               <li key={item.href}>
                 <a
                   href={item.href}
-                  className="rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+                  className="rounded-md px-3 py-2 text-[0.95rem] font-medium text-foreground underline decoration-foreground/25 underline-offset-[6px] transition-colors hover:decoration-primary hover:text-primary"
                 >
                   {item.title}
                 </a>
@@ -35,14 +35,15 @@ export function SiteHeader() {
           <Button variant="ghost" render={<Link href="/login" />} nativeButton={false}>
             Log in
           </Button>
-          <Button render={<Link href="/register" />} nativeButton={false}>
+          <Button className="border-2 border-ink bg-lime text-lime-foreground shadow-hard-sm hover:bg-lime/90" render={<Link href="/register" />} nativeButton={false}>
             Get started
           </Button>
         </div>
 
         <Sheet open={open} onOpenChange={setOpen}>
-          <SheetTrigger render={<Button variant="ghost" size="icon" className="ml-auto md:hidden" aria-label="Open menu" />}>
-            <Menu />
+          <SheetTrigger render={<Button size="sm" className="ml-auto border-2 border-ink bg-lime text-lime-foreground shadow-hard-sm hover:bg-lime/90 md:hidden" aria-label="Open menu" />}>
+            <Menu data-icon="inline-start" />
+            <span className="font-mono text-xs uppercase tracking-wider">Menu</span>
           </SheetTrigger>
           <SheetContent side="right" className="w-72">
             <SheetHeader>

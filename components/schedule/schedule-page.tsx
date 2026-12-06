@@ -29,18 +29,19 @@ import {
 } from '@/lib/data/schedule'
 import { getSkill } from '@/lib/data/skills'
 import { actions, useAppState } from '@/lib/data/store'
-import { CURRENT_USER, getUser } from '@/lib/data/users'
+import { currentUser, currentUserId, getUser } from '@/lib/data/store'
 import { formatClock, formatDayLabel, formatShortDate, formatWhen } from '@/lib/format'
 import { useNow } from '@/hooks/use-now'
 import type { SkillId, User } from '@/lib/types'
 
-const ME = CURRENT_USER.id
+// The signed-in member; the store only renders these pages once it has loaded.
+const me = () => currentUserId()
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
 const DEFAULT_TIME = '19:00'
 
 function partnerOf(session: Session): User | undefined {
-  return getUser(session.teacherId === ME ? session.learnerId : session.teacherId)
+  return getUser(session.teacherId === me() ? session.learnerId : session.teacherId)
 }
 
 export function SchedulePage() {
@@ -60,11 +61,11 @@ export function SchedulePage() {
 
   if (!ready) return <ScheduleSkeleton />
 
-  const mine = state.sessions.filter((s) => s.teacherId === ME || s.learnerId === ME)
+  const mine = state.sessions.filter((s) => s.teacherId === me() || s.learnerId === me())
   const upcoming = mine.filter((s) => s.status === 'scheduled').sort((a, b) => a.startsAt.localeCompare(b.startsAt))
   const past = mine.filter((s) => s.status !== 'scheduled').sort((a, b) => b.startsAt.localeCompare(a.startsAt))
   const onSelectedDay = mine.filter((s) => s.startsAt.slice(0, 10) === selectedDate).sort((a, b) => a.startsAt.localeCompare(b.startsAt))
-  const bookable = state.exchanges.filter((e) => e.status === 'accepted' && (e.initiatorId === ME || e.respondentId === ME))
+  const bookable = state.exchanges.filter((e) => e.status === 'accepted' && (e.initiatorId === me() || e.respondentId === me()))
   const todayKey = toDateKey(now)
   const selected = new Date(`${selectedDate}T12:00`)
 
@@ -211,8 +212,8 @@ function TimingFields({ date, time, duration, onDate, onTime, onDuration, partne
   const valid = isValidDateTime(startsAt)
   const start = valid ? parseLocal(startsAt) : null
   const past = start !== null && start.getTime() <= now.getTime()
-  const conflicts = start && partner ? findConflicts(sessions, [ME, partner.id], start, duration, ignoreSessionId) : []
-  const bothFree = start && partner ? isFreeAt(CURRENT_USER, start) && isFreeAt(partner, start) : null
+  const conflicts = start && partner ? findConflicts(sessions, [me(), partner.id], start, duration, ignoreSessionId) : []
+  const bothFree = start && partner ? isFreeAt(currentUser(), start) && isFreeAt(partner, start) : null
 
   return (
     <div className="flex flex-col gap-4">
@@ -235,7 +236,7 @@ function TimingFields({ date, time, duration, onDate, onTime, onDuration, partne
         </div>
       </div>
       {past && <Hint tone="warn">That time has already passed.</Hint>}
-      {conflicts.length > 0 && start && <Hint tone="warn">{conflicts[0].teacherId === ME || conflicts[0].learnerId === ME ? 'You already have' : `${partner?.name ?? 'Your partner'} already has`} a session at {formatClock(parseLocal(conflicts[0].startsAt))} that day.</Hint>}
+      {conflicts.length > 0 && start && <Hint tone="warn">{conflicts[0].teacherId === me() || conflicts[0].learnerId === me() ? 'You already have' : `${partner?.name ?? 'Your partner'} already has`} a session at {formatClock(parseLocal(conflicts[0].startsAt))} that day.</Hint>}
       {!past && conflicts.length === 0 && bothFree === true && <Hint tone="ok">You are both usually free then.</Hint>}
       {!past && conflicts.length === 0 && bothFree === false && partner && <Hint tone="info">Outside your shared availability. You can still book it if {partner.name.split(' ')[0]} agrees in messages.</Hint>}
     </div>
@@ -251,9 +252,9 @@ function Hint({ tone, children }: { tone: 'ok' | 'warn' | 'info'; children: Reac
 function BookingForm({ exchanges, sessions, now, initialExchangeId, initialDate, onClose }: { exchanges: SkillExchange[]; sessions: Session[]; now: Date; initialExchangeId?: string; initialDate: string; onClose: () => void }) {
   const [exchangeId, setExchangeId] = useState(exchanges.find((e) => e.id === initialExchangeId)?.id ?? exchanges[0].id)
   const exchange = exchanges.find((e) => e.id === exchangeId) ?? exchanges[0]
-  const partner = getUser(otherPartyId(exchange, ME))
+  const partner = getUser(otherPartyId(exchange, me()))
   const skillChoices = useMemo(() => {
-    const terms = exchangeTerms(exchange, ME)
+    const terms = exchangeTerms(exchange, me())
     const choices: { skillId: SkillId; label: string }[] = []
     if (terms.learning) choices.push({ skillId: terms.learning.skillId, label: `You learn ${getSkill(terms.learning.skillId).name}` })
     if (terms.teaching) choices.push({ skillId: terms.teaching.skillId, label: `You teach ${getSkill(terms.teaching.skillId).name}` })
@@ -271,7 +272,7 @@ function BookingForm({ exchanges, sessions, now, initialExchangeId, initialDate,
   const [notes, setNotes] = useState('')
 
   const suggestions = useMemo(
-    () => (partner ? suggestSlots(CURRENT_USER, partner, sessions, now, { count: 4, durationMinutes: duration }) : []),
+    () => (partner ? suggestSlots(currentUser(), partner, sessions, now, { count: 4, durationMinutes: duration }) : []),
     [partner, sessions, now, duration],
   )
 
@@ -298,7 +299,7 @@ function BookingForm({ exchanges, sessions, now, initialExchangeId, initialDate,
             <div className="flex flex-wrap gap-2">
               {exchanges.map((item) => (
                 <Button key={item.id} type="button" size="sm" variant={item.id === exchange.id ? 'secondary' : 'outline'} aria-pressed={item.id === exchange.id} onClick={() => { setExchangeId(item.id); setSkillId(null) }}>
-                  {getUser(otherPartyId(item, ME))?.name ?? 'Student'}
+                  {getUser(otherPartyId(item, me()))?.name ?? 'Student'}
                 </Button>
               ))}
             </div>
@@ -420,7 +421,7 @@ function SessionCard({ session, now, onReschedule, onCancel, onComplete }: { ses
   const partner = partnerOf(session)
   const start = parseLocal(session.startsAt)
   const started = start.getTime() <= now.getTime()
-  const teaching = session.teacherId === ME
+  const teaching = session.teacherId === me()
   return (
     <div className="flex flex-col gap-3 rounded-lg border p-3">
       <div className="flex items-start justify-between gap-3">
