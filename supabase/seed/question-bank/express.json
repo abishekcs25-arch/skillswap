@@ -1,0 +1,791 @@
+{
+  "skillId": "express",
+  "levels": {
+    "Beginner": [
+      {
+        "key": "express-b-01",
+        "topic": "Basics",
+        "prompt": "What is Express?",
+        "options": [
+          "A front-end UI library",
+          "A database for Node.js",
+          "A minimal web framework for Node.js that provides routing and middleware",
+          "A replacement for the Node.js runtime"
+        ],
+        "correctOption": 2,
+        "explanation": "Express sits on top of Node's http module and adds routing, middleware and helpers such as res.json."
+      },
+      {
+        "key": "express-b-02",
+        "topic": "Routing",
+        "prompt": "A client sends GET /hello. What is the response body?\n\n```js\nconst express = require('express')\nconst app = express()\n\napp.get('/hello', (req, res) => {\n  res.send('Hi')\n})\n```",
+        "options": [
+          "Hi",
+          "hello",
+          "Cannot GET /hello",
+          "An empty body"
+        ],
+        "correctOption": 0,
+        "explanation": "app.get registers a handler for GET requests to that exact path, and res.send writes the body and ends the response."
+      },
+      {
+        "key": "express-b-03",
+        "topic": "Routing",
+        "prompt": "A client sends GET /users/42. What is the response body?\n\n```js\nconst express = require('express')\nconst app = express()\n\napp.get('/users/:id', (req, res) => {\n  res.send('User ' + req.params.id)\n})\n```",
+        "options": [
+          "Cannot GET /users/42",
+          "User :id",
+          "User undefined",
+          "User 42"
+        ],
+        "correctOption": 3,
+        "explanation": "A segment starting with : is a route parameter. Its value is available as a string in req.params."
+      },
+      {
+        "key": "express-b-04",
+        "topic": "Requests",
+        "prompt": "A client sends GET /search?q=shoes. What is the response body?\n\n```js\nconst express = require('express')\nconst app = express()\n\napp.get('/search', (req, res) => {\n  res.send(req.query.q)\n})\n```",
+        "options": [
+          "undefined",
+          "q=shoes",
+          "shoes",
+          "{\"q\":\"shoes\"}"
+        ],
+        "correctOption": 2,
+        "explanation": "The query string is parsed into req.query. The route path itself does not include the query string."
+      },
+      {
+        "key": "express-b-05",
+        "topic": "Responses",
+        "prompt": "Which Content-Type header does res.json({ ok: true }) set?",
+        "options": [
+          "application/x-www-form-urlencoded",
+          "text/html",
+          "text/plain",
+          "application/json"
+        ],
+        "correctOption": 3,
+        "explanation": "res.json serialises the value with JSON.stringify and sets the header (with charset=utf-8), so clients know how to parse the body."
+      },
+      {
+        "key": "express-b-06",
+        "topic": "Middleware",
+        "prompt": "What is middleware in Express?",
+        "options": [
+          "A database layer",
+          "A function (req, res, next) that runs during request handling and can read or change req and res, end the response, or call next()",
+          "A template engine",
+          "A function that runs only when the server starts"
+        ],
+        "correctOption": 1,
+        "explanation": "Requests flow through middleware in the order it was registered. Logging, authentication and body parsing are common examples."
+      },
+      {
+        "key": "express-b-07",
+        "topic": "Requests",
+        "prompt": "What does app.use(express.json()) do?",
+        "options": [
+          "It sends every response as JSON",
+          "It parses JSON request bodies and puts the result in req.body",
+          "It validates JSON responses",
+          "It converts query strings to JSON"
+        ],
+        "correctOption": 1,
+        "explanation": "Without a body parser, req.body is undefined. express.urlencoded() does the same job for HTML form submissions."
+      },
+      {
+        "key": "express-b-08",
+        "topic": "Routing",
+        "prompt": "The app below receives GET /missing. What status code does the response have?\n\n```js\nconst express = require('express')\nconst app = express()\n\napp.get('/hello', (req, res) => res.send('Hi'))\n```",
+        "options": [
+          "404",
+          "200",
+          "500",
+          "400"
+        ],
+        "correctOption": 0,
+        "explanation": "When no route matches, Express's default handler responds with 404 and the text \"Cannot GET /missing\"."
+      },
+      {
+        "key": "express-b-09",
+        "topic": "Routing",
+        "prompt": "A client sends GET /. What is the response body?\n\n```js\nconst express = require('express')\nconst app = express()\n\napp.get('/', (req, res) => res.send('A'))\napp.get('/', (req, res) => res.send('B'))\n```",
+        "options": [
+          "An error, because the route is defined twice",
+          "B",
+          "AB",
+          "A"
+        ],
+        "correctOption": 3,
+        "explanation": "Routes are matched in registration order. The first handler sends a response and does not call next(), so the second never runs."
+      },
+      {
+        "key": "express-b-10",
+        "topic": "HTTP",
+        "prompt": "What does the status code in res.status(201).json(user) mean?",
+        "options": [
+          "The resource was moved",
+          "OK with no body",
+          "The request was accepted but not processed yet",
+          "Created: a new resource was successfully created"
+        ],
+        "correctOption": 3,
+        "explanation": "201 is the usual response to a successful POST that creates something, often with a Location header pointing to it."
+      },
+      {
+        "key": "express-b-11",
+        "topic": "Server",
+        "prompt": "What does app.listen(3000) do?",
+        "options": [
+          "It starts an HTTP server that accepts connections on port 3000",
+          "It waits 3 seconds before starting",
+          "It limits the app to 3000 requests",
+          "It opens the browser at port 3000"
+        ],
+        "correctOption": 0,
+        "explanation": "It wraps Node's http.createServer(app).listen(...) and returns the underlying server object."
+      },
+      {
+        "key": "express-b-12",
+        "topic": "HTTP",
+        "prompt": "Which HTTP method is conventional for a route that creates a new user?",
+        "options": [
+          "POST",
+          "GET",
+          "DELETE",
+          "HEAD"
+        ],
+        "correctOption": 0,
+        "explanation": "GET should only read data and have no side effects. POST creates, PUT or PATCH update, and DELETE removes."
+      },
+      {
+        "key": "express-b-13",
+        "topic": "Static Files",
+        "prompt": "What does app.use(express.static('public')) do?",
+        "options": [
+          "It caches all responses forever",
+          "It makes every route return static HTML",
+          "It serves files from the public folder, so public/logo.png is available at /logo.png",
+          "It blocks access to the public folder"
+        ],
+        "correctOption": 2,
+        "explanation": "The folder name is not part of the URL unless you mount it with a path, such as app.use('/static', express.static('public'))."
+      },
+      {
+        "key": "express-b-14",
+        "topic": "Routing",
+        "prompt": "What is express.Router() for?",
+        "options": [
+          "Starting a second server",
+          "Grouping related routes into a module that can be mounted at a path with app.use",
+          "Routing network traffic between machines",
+          "Sending requests to other APIs"
+        ],
+        "correctOption": 1,
+        "explanation": "For example, a users router can be mounted with app.use('/users', usersRouter), keeping large apps organised."
+      },
+      {
+        "key": "express-b-15",
+        "topic": "Routing",
+        "prompt": "A client sends GET /api/items. What is the response body?\n\n```js\nconst express = require('express')\nconst app = express()\n\nconst router = express.Router()\nrouter.get('/items', (req, res) => res.send('items'))\n\napp.use('/api', router)\n```",
+        "options": [
+          "Cannot GET /api/items",
+          "items",
+          "/api/items",
+          "api"
+        ],
+        "correctOption": 1,
+        "explanation": "Mounting a router at /api means its /items route answers /api/items."
+      },
+      {
+        "key": "express-b-16",
+        "topic": "Middleware",
+        "prompt": "What does calling next() inside middleware do?",
+        "options": [
+          "It passes control to the next matching middleware or route handler",
+          "It sends the response",
+          "It restarts the request",
+          "It skips to the last route in the app"
+        ],
+        "correctOption": 0,
+        "explanation": "If middleware neither calls next() nor sends a response, the request is left hanging."
+      },
+      {
+        "key": "express-b-17",
+        "topic": "Requests",
+        "prompt": "A client POSTs the JSON {\"name\":\"Asha\"} to /users with Content-Type: application/json. What is the response body?\n\n```js\nconst express = require('express')\nconst app = express()\n\napp.post('/users', (req, res) => {\n  res.send(String(req.body))\n})\n```",
+        "options": [
+          "{\"name\":\"Asha\"}",
+          "[object Object]",
+          "undefined",
+          "Asha"
+        ],
+        "correctOption": 2,
+        "explanation": "Nothing parsed the body, because express.json() was never registered, so req.body is undefined."
+      },
+      {
+        "key": "express-b-18",
+        "topic": "Responses",
+        "prompt": "A client sends GET /old. Which status code does the response have?\n\n```js\nconst express = require('express')\nconst app = express()\n\napp.get('/old', (req, res) => res.redirect('/new'))\n```",
+        "options": [
+          "301",
+          "302",
+          "200",
+          "404"
+        ],
+        "correctOption": 1,
+        "explanation": "res.redirect defaults to 302 Found and sets the Location header. Pass 301 explicitly for a permanent redirect."
+      },
+      {
+        "key": "express-b-19",
+        "topic": "Configuration",
+        "prompt": "Why do Express apps often use app.listen(process.env.PORT || 3000)?",
+        "options": [
+          "It makes the server faster",
+          "PORT is required by Express",
+          "Hosting platforms tell the app which port to use through the PORT environment variable; 3000 is a local fallback",
+          "It encrypts the connection"
+        ],
+        "correctOption": 2,
+        "explanation": "Configuration such as ports, database URLs and secrets belongs in environment variables, not in code."
+      },
+      {
+        "key": "express-b-20",
+        "topic": "Responses",
+        "prompt": "Which call sends a 404 status with the body \"Not found\"?",
+        "options": [
+          "res.404('Not found')",
+          "res.send(404, 'Not found')",
+          "res.error('Not found')",
+          "res.status(404).send('Not found')"
+        ],
+        "correctOption": 3,
+        "explanation": "res.status sets the code and returns res, so calls can be chained. The two-argument res.send form was removed in Express 5."
+      }
+    ],
+    "Intermediate": [
+      {
+        "key": "express-i-01",
+        "topic": "Middleware",
+        "prompt": "A middleware function neither sends a response nor calls next(). What does the client experience?",
+        "options": [
+          "The request hangs until it times out",
+          "Express automatically sends 200",
+          "Express moves to the next route anyway",
+          "The server crashes"
+        ],
+        "correctOption": 0,
+        "explanation": "Every request must eventually be answered. A forgotten next() is a classic cause of hanging requests."
+      },
+      {
+        "key": "express-i-02",
+        "topic": "Error Handling",
+        "prompt": "How does Express recognise error-handling middleware?",
+        "options": [
+          "Its name starts with error",
+          "It has four parameters: (err, req, res, next)",
+          "It is registered with app.error()",
+          "It returns an Error object"
+        ],
+        "correctOption": 1,
+        "explanation": "Express checks the function's parameter count. Register error handlers after your routes."
+      },
+      {
+        "key": "express-i-03",
+        "topic": "Error Handling",
+        "prompt": "A client sends GET /fail. What are the status code and body of the response?\n\n```js\nconst express = require('express')\nconst app = express()\n\napp.get('/fail', (req, res) => {\n  throw new Error('boom')\n})\n\napp.use((err, req, res, next) => {\n  res.status(500).send(err.message)\n})\n```",
+        "options": [
+          "500 and an HTML stack trace from Express",
+          "200 and \"boom\"",
+          "500 and \"boom\"",
+          "The request hangs"
+        ],
+        "correctOption": 2,
+        "explanation": "Express catches errors thrown synchronously in handlers and passes them to error-handling middleware."
+      },
+      {
+        "key": "express-i-04",
+        "topic": "Error Handling",
+        "prompt": "In Express 5, a client sends GET /data. What are the status code and body?\n\n```js\nconst express = require('express')\nconst app = express()\n\napp.get('/data', async (req, res) => {\n  throw new Error('db down')\n})\n\napp.use((err, req, res, next) => {\n  res.status(503).send(err.message)\n})\n```",
+        "options": [
+          "The request hangs because async errors are not caught",
+          "503 and \"db down\"",
+          "500 and \"Internal Server Error\"",
+          "200 and an empty body"
+        ],
+        "correctOption": 1,
+        "explanation": "Express 5 forwards rejected promises from handlers to the error handler. In Express 4 you had to catch the error and call next(err) yourself."
+      },
+      {
+        "key": "express-i-05",
+        "topic": "Responses",
+        "prompt": "A handler calls res.send() and then, later in the same request, calls res.json(). What happens?",
+        "options": [
+          "The JSON replaces the first response",
+          "An error is raised: \"Cannot set headers after they are sent to the client\"",
+          "Both bodies are sent",
+          "The second call is silently ignored"
+        ],
+        "correctOption": 1,
+        "explanation": "A response can only be sent once. This often happens when code after res.send() keeps running; return after sending."
+      },
+      {
+        "key": "express-i-06",
+        "topic": "Middleware",
+        "prompt": "Which of these requests reach the middleware: /api, /api/users and /apiary?\n\n```js\nconst express = require('express')\nconst app = express()\n\napp.use('/api', (req, res) => res.send('api'))\n```",
+        "options": [
+          "Only /api/users",
+          "Only /api",
+          "All three",
+          "/api and /api/users, but not /apiary"
+        ],
+        "correctOption": 3,
+        "explanation": "app.use matches the mount path and anything below it, but only at a path-segment boundary."
+      },
+      {
+        "key": "express-i-07",
+        "topic": "Routing",
+        "prompt": "A client sends GET /api/items. What is the response body?\n\n```js\nconst express = require('express')\nconst app = express()\n\nconst router = express.Router()\nrouter.get('/items', (req, res) => {\n  res.send(req.baseUrl + ' ' + req.path)\n})\n\napp.use('/api', router)\n```",
+        "options": [
+          "/items /api",
+          "/ /api/items",
+          "/api/items /api/items",
+          "/api /items"
+        ],
+        "correctOption": 3,
+        "explanation": "Inside a mounted router, req.baseUrl is the mount path and req.path is the rest. req.originalUrl keeps the full URL."
+      },
+      {
+        "key": "express-i-08",
+        "topic": "Routing",
+        "prompt": "What does app.all('/secret', handler) do?",
+        "options": [
+          "It runs handler for every HTTP method on /secret",
+          "It runs handler for every path",
+          "It runs handler once at startup",
+          "It blocks all requests to /secret"
+        ],
+        "correctOption": 0,
+        "explanation": "It is handy for checks that apply whatever the method, such as authentication on a path."
+      },
+      {
+        "key": "express-i-09",
+        "topic": "Routing",
+        "prompt": "A client sends GET /posts/7/comments/3. What is the response body?\n\n```js\nconst express = require('express')\nconst app = express()\n\napp.get('/posts/:postId/comments/:commentId', (req, res) => {\n  res.json(req.params)\n})\n```",
+        "options": [
+          "{\"postId\":7,\"commentId\":3}",
+          "{\"postId\":\"7\",\"commentId\":\"3\"}",
+          "[\"7\",\"3\"]",
+          "{\"id\":\"3\"}"
+        ],
+        "correctOption": 1,
+        "explanation": "Each named segment becomes a property of req.params, always as a string."
+      },
+      {
+        "key": "express-i-10",
+        "topic": "Routing",
+        "prompt": "In Express 5, a client sends GET /files/docs/a.txt. What is the response body?\n\n```js\nconst express = require('express')\nconst app = express()\n\napp.get('/files/*filepath', (req, res) => {\n  res.json(req.params.filepath)\n})\n```",
+        "options": [
+          "\"*\"",
+          "\"docs/a.txt\"",
+          "[\"docs\",\"a.txt\"]",
+          "Cannot GET /files/docs/a.txt"
+        ],
+        "correctOption": 2,
+        "explanation": "Express 5 requires wildcards to be named, and a wildcard parameter captures the matched segments as an array. A bare * as in Express 4 is no longer valid."
+      },
+      {
+        "key": "express-i-11",
+        "topic": "Security",
+        "prompt": "A front end at app.example.com calls an API at api.example.com, and the browser blocks the response. What is missing?",
+        "options": [
+          "A cookie",
+          "An HTTPS certificate on the front end",
+          "A Content-Length header",
+          "A CORS header such as Access-Control-Allow-Origin on the API's responses"
+        ],
+        "correctOption": 3,
+        "explanation": "Browsers block cross-origin reads unless the server opts in. The cors middleware sets these headers. CORS does not protect the server from non-browser clients."
+      },
+      {
+        "key": "express-i-12",
+        "topic": "Validation",
+        "prompt": "Why should an API validate req.body, even if its own front end already validates the form?",
+        "options": [
+          "Express requires validation",
+          "Anyone can send requests directly to the API, so client-side checks can be bypassed",
+          "Validation makes requests faster",
+          "Front-end validation does not work"
+        ],
+        "correctOption": 1,
+        "explanation": "Client-side validation is for user experience; server-side validation is for correctness and security. Schema libraries such as Zod help."
+      },
+      {
+        "key": "express-i-13",
+        "topic": "HTTP",
+        "prompt": "A logged-in user requests an admin-only route. Which status code fits best?",
+        "options": [
+          "404 Not Found",
+          "401 Unauthorized",
+          "403 Forbidden",
+          "400 Bad Request"
+        ],
+        "correctOption": 2,
+        "explanation": "401 means \"not authenticated\" (log in first). 403 means \"authenticated but not allowed\". Some APIs use 404 to hide that a resource exists."
+      },
+      {
+        "key": "express-i-14",
+        "topic": "HTTP",
+        "prompt": "Which HTTP methods are idempotent, meaning repeating the same request has the same effect as sending it once?",
+        "options": [
+          "All methods",
+          "Only POST",
+          "GET, PUT and DELETE, but not POST",
+          "Only GET"
+        ],
+        "correctOption": 2,
+        "explanation": "Sending the same PUT twice leaves the same state, while two POSTs may create two records. Idempotency makes retries safe."
+      },
+      {
+        "key": "express-i-15",
+        "topic": "Middleware",
+        "prompt": "What is res.locals used for?",
+        "options": [
+          "Storing data for the current request so later middleware and views can use it",
+          "Storing data shared by all users",
+          "Reading local files",
+          "Setting cookies"
+        ],
+        "correctOption": 0,
+        "explanation": "Authentication middleware often puts the current user in res.locals.user for later handlers and templates."
+      },
+      {
+        "key": "express-i-16",
+        "topic": "Requests",
+        "prompt": "Which middleware parses an HTML form submitted with the default encoding?",
+        "options": [
+          "express.form()",
+          "express.json()",
+          "express.static()",
+          "express.urlencoded()"
+        ],
+        "correctOption": 3,
+        "explanation": "HTML forms send application/x-www-form-urlencoded by default. File uploads use multipart/form-data, which needs a library such as multer."
+      },
+      {
+        "key": "express-i-17",
+        "topic": "Middleware",
+        "prompt": "A client POSTs the JSON {\"a\":1} to /echo. What is the response body?\n\n```js\nconst express = require('express')\nconst app = express()\n\napp.post('/echo', (req, res) => {\n  res.send(typeof req.body)\n})\n\napp.use(express.json())\n```",
+        "options": [
+          "string",
+          "object",
+          "undefined",
+          "{\"a\":1}"
+        ],
+        "correctOption": 2,
+        "explanation": "Middleware runs in registration order. The JSON parser is registered after the route, so it never runs for this request."
+      },
+      {
+        "key": "express-i-18",
+        "topic": "Requests",
+        "prompt": "A client sends GET /items?page=2. What is the response body?\n\n```js\nconst express = require('express')\nconst app = express()\n\napp.get('/items', (req, res) => {\n  res.send(typeof req.query.page)\n})\n```",
+        "options": [
+          "string",
+          "number",
+          "object",
+          "undefined"
+        ],
+        "correctOption": 0,
+        "explanation": "Query parameters are always strings. Convert and validate them, for example with Number(req.query.page)."
+      },
+      {
+        "key": "express-i-19",
+        "topic": "APIs",
+        "prompt": "With page-based pagination, page = 3 and limit = 10, how many records should the query skip?",
+        "options": [
+          "20",
+          "30",
+          "10",
+          "3"
+        ],
+        "correctOption": 0,
+        "explanation": "offset = (page - 1) × limit. Very large offsets get slow, which is why big APIs often use cursor-based pagination instead."
+      },
+      {
+        "key": "express-i-20",
+        "topic": "Sessions",
+        "prompt": "With express-session, where is the session data usually kept?",
+        "options": [
+          "In localStorage",
+          "Entirely inside the cookie",
+          "In the URL",
+          "On the server (in a store such as Redis), while the cookie holds only a signed session ID"
+        ],
+        "correctOption": 3,
+        "explanation": "The default memory store is only for development: it leaks memory and is not shared between server instances."
+      }
+    ],
+    "Advanced": [
+      {
+        "key": "express-a-01",
+        "topic": "Routing",
+        "prompt": "In Express 5, which requests does this route match?\n\n```js\nconst express = require('express')\nconst app = express()\n\napp.get('/user{/:id}', (req, res) => {\n  res.send(req.params.id ?? 'none')\n})\n```",
+        "options": [
+          "Only /user/7",
+          "Both /user and /user/7",
+          "Only /user",
+          "Neither, because braces are not valid in paths"
+        ],
+        "correctOption": 1,
+        "explanation": "Express 5 writes optional segments with braces. The Express 4 syntax /user/:id? is no longer supported."
+      },
+      {
+        "key": "express-a-02",
+        "topic": "Security",
+        "prompt": "What does the helmet middleware do?",
+        "options": [
+          "It limits request rates",
+          "It encrypts the database",
+          "It validates request bodies",
+          "It sets HTTP response headers that harden the app, such as Content-Security-Policy and X-Content-Type-Options"
+        ],
+        "correctOption": 3,
+        "explanation": "Headers reduce risks such as clickjacking and MIME sniffing. They complement, but do not replace, secure code."
+      },
+      {
+        "key": "express-a-03",
+        "topic": "Security",
+        "prompt": "Why add rate limiting to a login route?",
+        "options": [
+          "To cache passwords",
+          "To make logins faster",
+          "To limit how many attempts one client can make in a time window, slowing brute-force password guessing",
+          "To log users out automatically"
+        ],
+        "correctOption": 2,
+        "explanation": "Typical setups allow a few attempts per minute per IP or account, and respond with 429 Too Many Requests."
+      },
+      {
+        "key": "express-a-04",
+        "topic": "Deployment",
+        "prompt": "An Express app runs behind a reverse proxy such as Nginx. Why might req.ip always show the proxy's address?",
+        "options": [
+          "req.ip only works over HTTPS",
+          "Express cannot read IP addresses",
+          "Nginx hides all addresses",
+          "The trust proxy setting is off, so Express ignores the X-Forwarded-For header"
+        ],
+        "correctOption": 3,
+        "explanation": "Set app.set('trust proxy', ...) to match your proxies. Trusting every proxy lets clients forge their IP."
+      },
+      {
+        "key": "express-a-05",
+        "topic": "Performance",
+        "prompt": "Why stream a large file with fs.createReadStream(path).pipe(res) instead of reading it all with fs.readFile?",
+        "options": [
+          "Streaming sends data in chunks with constant memory use, instead of loading the whole file into memory first",
+          "readFile cannot read large files",
+          "Streams compress the data",
+          "pipe makes the file smaller"
+        ],
+        "correctOption": 0,
+        "explanation": "Streams also handle backpressure, pausing reads when the client is slow. stream.pipeline adds proper error handling."
+      },
+      {
+        "key": "express-a-06",
+        "topic": "Performance",
+        "prompt": "A route computes a large hash in a synchronous loop that takes 2 seconds. What happens to other requests during that time?",
+        "options": [
+          "They are rejected with 503",
+          "They run in parallel on other threads automatically",
+          "Express queues them in a separate process",
+          "They all wait, because the CPU-bound loop blocks Node's single-threaded event loop"
+        ],
+        "correctOption": 3,
+        "explanation": "Move CPU-heavy work to worker threads, a job queue or another service, and keep request handlers non-blocking."
+      },
+      {
+        "key": "express-a-07",
+        "topic": "Deployment",
+        "prompt": "What does calling server.close() do?",
+        "options": [
+          "It clears the route table",
+          "It immediately kills every open request",
+          "It restarts the server",
+          "The server stops accepting new connections, and its close callback runs once existing connections have ended"
+        ],
+        "correctOption": 3,
+        "explanation": "Graceful shutdown on SIGTERM lets in-flight requests finish before the process exits, which matters during deploys."
+      },
+      {
+        "key": "express-a-08",
+        "topic": "Security",
+        "prompt": "What is dangerous about this route?\n\n```js\napp.get('/users', async (req, res) => {\n  const rows = await db.query(\"SELECT * FROM users WHERE name = '\" + req.query.name + \"'\")\n  res.json(rows)\n})\n```",
+        "options": [
+          "Async handlers cannot query databases",
+          "Building SQL from user input allows SQL injection; use a parameterised query instead",
+          "res.json cannot send arrays",
+          "Nothing; the query is safe"
+        ],
+        "correctOption": 1,
+        "explanation": "Input such as x' OR '1'='1 changes the meaning of the query. With parameters, the driver sends the value separately from the SQL text."
+      },
+      {
+        "key": "express-a-09",
+        "topic": "Authentication",
+        "prompt": "What is a known trade-off of stateless JWT authentication?",
+        "options": [
+          "Tokens cannot hold user IDs",
+          "A token cannot easily be revoked before it expires, because the server does not look it up on each request",
+          "The server must store every token",
+          "JWTs only work with cookies"
+        ],
+        "correctOption": 1,
+        "explanation": "Short expiry times, refresh tokens and deny-lists reduce the risk. The signature proves integrity but does not encrypt the payload."
+      },
+      {
+        "key": "express-a-10",
+        "topic": "Caching",
+        "prompt": "A client requests GET /data, then repeats the request with an If-None-Match header set to the ETag it received. What status does the second response have?\n\n```js\nconst express = require('express')\nconst app = express()\n\napp.get('/data', (req, res) => res.send('hello'))\n```",
+        "options": [
+          "204",
+          "200",
+          "412",
+          "304"
+        ],
+        "correctOption": 3,
+        "explanation": "res.send adds a weak ETag by default. When the client's ETag matches, Express replies 304 Not Modified with no body, saving bandwidth."
+      },
+      {
+        "key": "express-a-11",
+        "topic": "Error Handling",
+        "prompt": "A client sends GET /fail. What happens?\n\n```js\nconst express = require('express')\nconst app = express()\n\napp.use((err, req, res, next) => {\n  res.status(500).send('custom')\n})\n\napp.get('/fail', (req, res) => {\n  throw new Error('boom')\n})\n```",
+        "options": [
+          "Express's built-in error handler responds with status 500, not \"custom\", because the error middleware was registered before the route",
+          "The response is 500 \"custom\"",
+          "The request hangs",
+          "The response is 200"
+        ],
+        "correctOption": 0,
+        "explanation": "Errors travel forward to error middleware registered after the point where they occur. Register error handlers last."
+      },
+      {
+        "key": "express-a-12",
+        "topic": "Routing",
+        "prompt": "A client sends GET /x. What is the response body?\n\n```js\nconst express = require('express')\nconst app = express()\n\napp.get('/x', (req, res, next) => next('route'), (req, res) => res.send('A'))\napp.get('/x', (req, res) => res.send('B'))\n```",
+        "options": [
+          "AB",
+          "A",
+          "B",
+          "Cannot GET /x"
+        ],
+        "correctOption": 2,
+        "explanation": "next('route') skips the remaining callbacks of the current route and moves on to the next matching route."
+      },
+      {
+        "key": "express-a-13",
+        "topic": "Error Handling",
+        "prompt": "A client sends GET /. What is the response body?\n\n```js\nconst express = require('express')\nconst app = express()\n\napp.use((req, res, next) => next(new Error('stop')))\napp.use((req, res, next) => res.send('normal'))\napp.use((err, req, res, next) => res.send('handled: ' + err.message))\n```",
+        "options": [
+          "handled: stop",
+          "normal",
+          "stop",
+          "The request hangs"
+        ],
+        "correctOption": 0,
+        "explanation": "Calling next(err) skips all regular middleware and goes straight to the next error-handling middleware."
+      },
+      {
+        "key": "express-a-14",
+        "topic": "Security",
+        "prompt": "An API uses cookie-based sessions. Which defence helps against cross-site request forgery (CSRF)?",
+        "options": [
+          "Disabling HTTPS",
+          "Using GET for all changes",
+          "SameSite cookies together with CSRF tokens on state-changing requests",
+          "Storing the session ID in the URL"
+        ],
+        "correctOption": 2,
+        "explanation": "Browsers attach cookies automatically, so another site can trigger requests. SameSite=Lax or Strict, plus tokens, block that."
+      },
+      {
+        "key": "express-a-15",
+        "topic": "Requests",
+        "prompt": "A client POSTs a 200 KB JSON body to an app that uses express.json() with default options. What happens?",
+        "options": [
+          "The request is rejected with 413 Payload Too Large, because the default limit is 100 KB",
+          "The body is parsed normally",
+          "The body is truncated to 100 KB",
+          "The server crashes"
+        ],
+        "correctOption": 0,
+        "explanation": "Limits protect memory. Raise them deliberately, for example express.json({ limit: '1mb' }), only on routes that need it."
+      },
+      {
+        "key": "express-a-16",
+        "topic": "Routing",
+        "prompt": "What does router.param('id', fn) do?",
+        "options": [
+          "It validates the query string",
+          "It renames the id parameter",
+          "It runs fn for requests whose route has an :id parameter, before the handlers, for example to load the record once",
+          "It adds id to every response"
+        ],
+        "correctOption": 2,
+        "explanation": "It centralises work such as fetching the user for every /users/:id route, putting it on req for later handlers."
+      },
+      {
+        "key": "express-a-17",
+        "topic": "Testing",
+        "prompt": "How does supertest usually test an Express app?",
+        "options": [
+          "It sends HTTP requests directly to the app object, starting a temporary server as needed, and lets you assert on the responses",
+          "It mocks the whole HTTP module",
+          "It only checks the route table without sending requests",
+          "It needs the app deployed first"
+        ],
+        "correctOption": 0,
+        "explanation": "Exporting app separately from app.listen() makes it easy to test with request(app).get('/').expect(200)."
+      },
+      {
+        "key": "express-a-18",
+        "topic": "Scaling",
+        "prompt": "An app keeps sessions in memory and is scaled to four processes behind a load balancer. What goes wrong?",
+        "options": [
+          "Nothing; processes share memory",
+          "Each process has its own memory, so a user's session may be missing when a request reaches another process",
+          "Only the first process can receive requests",
+          "Sessions become faster"
+        ],
+        "correctOption": 1,
+        "explanation": "Use a shared store such as Redis or a database, or stateless tokens. Sticky sessions are a weaker workaround."
+      },
+      {
+        "key": "express-a-19",
+        "topic": "Requests",
+        "prompt": "In Express 5, a client sends GET /?a[b]=1. What is the response body?\n\n```js\nconst express = require('express')\nconst app = express()\n\napp.get('/', (req, res) => {\n  res.json(req.query)\n})\n```",
+        "options": [
+          "{\"a\":\"1\"}",
+          "{\"a\":{\"b\":\"1\"}}",
+          "{\"a[b]\":\"1\"}",
+          "{}"
+        ],
+        "correctOption": 2,
+        "explanation": "Express 5 defaults to the \"simple\" query parser, which does not build nested objects. Express 4 used the extended parser and produced {\"a\":{\"b\":\"1\"}}."
+      },
+      {
+        "key": "express-a-20",
+        "topic": "Error Handling",
+        "prompt": "What should an error handler avoid sending to clients in production?",
+        "options": [
+          "A status code",
+          "Stack traces and internal error details, which reveal implementation details to attackers",
+          "A JSON body",
+          "A request ID"
+        ],
+        "correctOption": 1,
+        "explanation": "Log the details on the server and return a generic message, ideally with an ID that links the response to the log entry."
+      }
+    ]
+  }
+}
