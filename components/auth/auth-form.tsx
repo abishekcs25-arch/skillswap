@@ -26,8 +26,11 @@ function safeNextPath(next: string | null): string {
   if (!next || !next.startsWith('/') || /[\u0000-\u001F\u007F\\]/.test(next)) return fallback
   try {
     // Resolve exactly as the browser would and keep it only if it stays on this site.
+    // Dot segments are normalised away, so "/.//evil.example" resolves on this origin
+    // but its pathname is "//evil.example", which a navigation would treat as
+    // another host. Reject any pathname that starts with "//".
     const url = new URL(next, window.location.origin)
-    if (url.origin !== window.location.origin) return fallback
+    if (url.origin !== window.location.origin || url.pathname.startsWith('//')) return fallback
     return url.pathname + url.search + url.hash
   } catch {
     return fallback
