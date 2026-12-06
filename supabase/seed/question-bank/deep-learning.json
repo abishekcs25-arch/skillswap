@@ -239,15 +239,15 @@
       {
         "key": "deep-learning-b-19",
         "topic": "Evaluation",
-        "prompt": "What is a validation set used for?",
+        "prompt": "In PyTorch, what does wrapping evaluation code in with torch.no_grad(): do?",
         "options": [
-          "Training the weights",
-          "Tuning hyperparameters and deciding when to stop training, without touching the test set",
-          "Replacing the test set",
-          "Storing the final model"
+          "It switches dropout and batch normalisation to inference mode",
+          "It stops autograd from recording operations, which saves memory and time, but it does not change dropout or batch normalisation",
+          "It freezes the model's weights permanently",
+          "It moves the model from the GPU to the CPU"
         ],
         "correctOption": 1,
-        "explanation": "If you tune on the test set, its score becomes optimistic. The test set should be used once, at the end."
+        "explanation": "model.eval() is what switches dropout and batch normalisation to inference behaviour. Evaluation code normally uses both: model.eval() and torch.no_grad()."
       },
       {
         "key": "deep-learning-b-20",
