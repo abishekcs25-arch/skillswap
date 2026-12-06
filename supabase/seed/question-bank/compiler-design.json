@@ -1,0 +1,791 @@
+{
+  "skillId": "compiler-design",
+  "levels": {
+    "Beginner": [
+      {
+        "key": "compiler-design-b-01",
+        "topic": "Phases",
+        "prompt": "Which phase of a compiler runs first on the source code?",
+        "options": [
+          "Code generation",
+          "Syntax analysis",
+          "Semantic analysis",
+          "Lexical analysis"
+        ],
+        "correctOption": 3,
+        "explanation": "The lexer reads raw characters and groups them into tokens, which the parser then consumes. (In C, the preprocessor runs even earlier, before compilation proper.)"
+      },
+      {
+        "key": "compiler-design-b-02",
+        "topic": "Lexical Analysis",
+        "prompt": "What does the lexical analyser produce?",
+        "options": [
+          "A parse tree",
+          "A stream of tokens",
+          "Machine code",
+          "An optimised intermediate representation"
+        ],
+        "correctOption": 1,
+        "explanation": "It turns characters into tokens such as identifiers, keywords, numbers and operators, discarding whitespace and comments."
+      },
+      {
+        "key": "compiler-design-b-03",
+        "topic": "Parsing",
+        "prompt": "What does the syntax analyser (parser) produce from the token stream?",
+        "options": [
+          "A list of tokens",
+          "A parse tree or abstract syntax tree",
+          "An executable file",
+          "A symbol table only"
+        ],
+        "correctOption": 1,
+        "explanation": "The parser checks the tokens against the grammar and builds a tree that shows the program's structure."
+      },
+      {
+        "key": "compiler-design-b-04",
+        "topic": "Lexical Analysis",
+        "prompt": "How many tokens does a C lexer produce for this statement?\n\n```c\nint x = a + 10;\n```",
+        "options": [
+          "5",
+          "7",
+          "6",
+          "8"
+        ],
+        "correctOption": 1,
+        "explanation": "The tokens are int, x, =, a, +, 10 and ;. Whitespace separates tokens but is not one."
+      },
+      {
+        "key": "compiler-design-b-05",
+        "topic": "Lexical Analysis",
+        "prompt": "Which formalism is normally used to specify the patterns of tokens?",
+        "options": [
+          "Turing machines",
+          "Context-free grammars",
+          "Regular expressions",
+          "Attribute grammars"
+        ],
+        "correctOption": 2,
+        "explanation": "Token patterns such as identifiers and numbers are regular, so regular expressions describe them and finite automata recognise them efficiently."
+      },
+      {
+        "key": "compiler-design-b-06",
+        "topic": "Symbol Table",
+        "prompt": "What is the symbol table used for?",
+        "options": [
+          "Storing comments from the source",
+          "Storing the machine code",
+          "Storing the grammar rules",
+          "Storing identifiers with their attributes, such as type, scope and memory location"
+        ],
+        "correctOption": 3,
+        "explanation": "Phases from parsing to code generation look identifiers up here, for example to type-check an expression or find a variable's address."
+      },
+      {
+        "key": "compiler-design-b-07",
+        "topic": "Basics",
+        "prompt": "How does a compiler differ from an interpreter?",
+        "options": [
+          "A compiler translates the whole program into another form before it runs; an interpreter executes the program statement by statement",
+          "A compiler only works for small programs",
+          "An interpreter produces an executable file",
+          "There is no difference"
+        ],
+        "correctOption": 0,
+        "explanation": "Compiled code usually runs faster; interpreters start immediately and make debugging easier. Many systems, such as Java, combine both."
+      },
+      {
+        "key": "compiler-design-b-08",
+        "topic": "Parsing",
+        "prompt": "Which phase reports an error for the C statement int x = ;?",
+        "options": [
+          "Code generation",
+          "Lexical analysis",
+          "Semantic analysis",
+          "Syntax analysis"
+        ],
+        "correctOption": 3,
+        "explanation": "Every token here is valid, so the lexer is fine. The problem is that the token sequence does not match the grammar, which is the parser's job."
+      },
+      {
+        "key": "compiler-design-b-09",
+        "topic": "Semantic Analysis",
+        "prompt": "Which task belongs to semantic analysis?",
+        "options": [
+          "Type checking, such as rejecting the addition of a number to a struct",
+          "Removing comments",
+          "Grouping characters into tokens",
+          "Allocating registers"
+        ],
+        "correctOption": 0,
+        "explanation": "Semantic analysis checks meaning that grammar cannot express: types, declarations before use and scope rules."
+      },
+      {
+        "key": "compiler-design-b-10",
+        "topic": "Basics",
+        "prompt": "What does an assembler do?",
+        "options": [
+          "Translates assembly language into machine code",
+          "Links object files together",
+          "Runs high-level programs directly",
+          "Optimises source code"
+        ],
+        "correctOption": 0,
+        "explanation": "Each assembly mnemonic maps closely to a machine instruction. Joining object files is the linker's job."
+      },
+      {
+        "key": "compiler-design-b-11",
+        "topic": "Basics",
+        "prompt": "What does a linker do?",
+        "options": [
+          "Loads the program into memory each time it runs",
+          "Translates source code into assembly",
+          "Combines object files and libraries and resolves references between them",
+          "Checks types"
+        ],
+        "correctOption": 2,
+        "explanation": "A call to a function defined in another file is left unresolved in the object file; the linker fills in its address."
+      },
+      {
+        "key": "compiler-design-b-12",
+        "topic": "Grammars",
+        "prompt": "When is a grammar ambiguous?",
+        "options": [
+          "When it uses ε-productions",
+          "When it has more than one start symbol",
+          "When some string has more than one parse tree",
+          "When it is left-recursive"
+        ],
+        "correctOption": 2,
+        "explanation": "For example, E → E + E | E * E | id gives id + id * id two trees. Parsers need an unambiguous grammar or precedence rules."
+      },
+      {
+        "key": "compiler-design-b-13",
+        "topic": "Grammars",
+        "prompt": "Why can't a regular expression describe balanced parentheses such as (()(()))?",
+        "options": [
+          "Matching needs unbounded counting of open parentheses, which a finite automaton cannot do",
+          "Regular expressions cannot contain parentheses",
+          "Balanced parentheses are not a language",
+          "It can, using the * operator"
+        ],
+        "correctOption": 0,
+        "explanation": "A finite automaton has a fixed number of states, so it cannot remember arbitrary nesting depth. A context-free grammar (S → ( S ) S | ε) can."
+      },
+      {
+        "key": "compiler-design-b-14",
+        "topic": "Parsing",
+        "prompt": "Why is a left-recursive rule such as A → A α | β a problem for recursive-descent parsers?",
+        "options": [
+          "It makes the language non-regular",
+          "Left recursion makes the grammar ambiguous",
+          "Bottom-up parsers cannot handle it either",
+          "The function for A calls itself immediately without consuming input, so it recurses forever"
+        ],
+        "correctOption": 3,
+        "explanation": "Top-down parsers must first rewrite it as A → β A', A' → α A' | ε. LR parsers handle left recursion naturally."
+      },
+      {
+        "key": "compiler-design-b-15",
+        "topic": "Intermediate Code",
+        "prompt": "What is the minimum number of three-address instructions needed for a = b + c * d?",
+        "options": [
+          "3",
+          "1",
+          "2",
+          "4"
+        ],
+        "correctOption": 2,
+        "explanation": "Each three-address instruction has at most one operator on the right: t1 = c * d, then a = b + t1."
+      },
+      {
+        "key": "compiler-design-b-16",
+        "topic": "Optimization",
+        "prompt": "What is constant folding?",
+        "options": [
+          "Removing unused constants",
+          "Storing constants in read-only memory",
+          "Replacing variables with constants everywhere",
+          "Evaluating expressions with constant operands, such as 2 * 3, at compile time"
+        ],
+        "correctOption": 3,
+        "explanation": "The compiler replaces 2 * 3 with 6, so no multiplication happens at runtime."
+      },
+      {
+        "key": "compiler-design-b-17",
+        "topic": "Optimization",
+        "prompt": "What does dead-code elimination remove?",
+        "options": [
+          "Every function that is not called main",
+          "Comments",
+          "Code whose result is never used or that can never run",
+          "Code inside loops"
+        ],
+        "correctOption": 2,
+        "explanation": "For example, an assignment to a variable that is never read again, or statements after an unconditional return."
+      },
+      {
+        "key": "compiler-design-b-18",
+        "topic": "Lexical Analysis",
+        "prompt": "What is the difference between a lexeme and a token?",
+        "options": [
+          "They are the same",
+          "A lexeme is the actual character sequence, such as count; a token is its category, such as identifier",
+          "A token is longer than a lexeme",
+          "A lexeme is a grammar rule"
+        ],
+        "correctOption": 1,
+        "explanation": "Many lexemes map to the same token type: count, total and x are all identifiers."
+      },
+      {
+        "key": "compiler-design-b-19",
+        "topic": "Automata",
+        "prompt": "What distinguishes a DFA from an NFA?",
+        "options": [
+          "A DFA recognises more languages",
+          "A DFA has exactly one transition for each state and input symbol, and no ε-moves",
+          "A DFA has no final states",
+          "An NFA cannot be converted to a DFA"
+        ],
+        "correctOption": 1,
+        "explanation": "Both recognise exactly the regular languages. Subset construction turns an NFA into a DFA, possibly with exponentially more states."
+      },
+      {
+        "key": "compiler-design-b-20",
+        "topic": "Basics",
+        "prompt": "When does the C preprocessor handle #include and #define?",
+        "options": [
+          "Before compilation proper, by rewriting the source text",
+          "During linking",
+          "At runtime",
+          "After code generation"
+        ],
+        "correctOption": 0,
+        "explanation": "The preprocessor pastes in header files and expands macros, and the compiler sees the result."
+      }
+    ],
+    "Intermediate": [
+      {
+        "key": "compiler-design-i-01",
+        "topic": "Parsing",
+        "prompt": "For this grammar, what is FIRST(E)?\n\nE → T E'\nE' → + T E' | ε\nT → F T'\nT' → * F T' | ε\nF → ( E ) | id",
+        "options": [
+          "{ id }",
+          "{ +, * }",
+          "{ (, id, ε }",
+          "{ (, id }"
+        ],
+        "correctOption": 3,
+        "explanation": "E starts with T, T with F, and F with ( or id. Because F cannot derive ε, neither can T or E."
+      },
+      {
+        "key": "compiler-design-i-02",
+        "topic": "Parsing",
+        "prompt": "For this grammar, what is FOLLOW(E')?\n\nE → T E'\nE' → + T E' | ε\nT → F T'\nT' → * F T' | ε\nF → ( E ) | id",
+        "options": [
+          "{ ), $ }",
+          "{ +, ), $ }",
+          "{ ε, ), $ }",
+          "{ * }"
+        ],
+        "correctOption": 0,
+        "explanation": "E' appears only at the end of E's productions, so FOLLOW(E') = FOLLOW(E) = { ), $ }. ε never appears in FOLLOW sets."
+      },
+      {
+        "key": "compiler-design-i-03",
+        "topic": "Parsing",
+        "prompt": "For this grammar, what is FOLLOW(T)?\n\nE → T E'\nE' → + T E' | ε\nT → F T'\nT' → * F T' | ε\nF → ( E ) | id",
+        "options": [
+          "{ *, +, ), $ }",
+          "{ ), $ }",
+          "{ +, ), $ }",
+          "{ + }"
+        ],
+        "correctOption": 2,
+        "explanation": "T is followed by E', which contributes FIRST(E') = { + }. Since E' can derive ε, FOLLOW(E) = { ), $ } is added too."
+      },
+      {
+        "key": "compiler-design-i-04",
+        "topic": "Parsing",
+        "prompt": "Why do we left-factor A → α β₁ | α β₂ into A → α A', A' → β₁ | β₂?",
+        "options": [
+          "So a predictive parser can pick a production by looking at the next token",
+          "To remove ambiguity from any grammar",
+          "To make the grammar left-recursive",
+          "To reduce the number of terminals"
+        ],
+        "correctOption": 0,
+        "explanation": "With a common prefix, one token of lookahead cannot tell which alternative to choose. Factoring postpones the choice until after α."
+      },
+      {
+        "key": "compiler-design-i-05",
+        "topic": "Parsing",
+        "prompt": "Which grammar results from removing the left recursion in E → E + T | T?",
+        "options": [
+          "E → E' + T, E' → T",
+          "E → T + E | T",
+          "E → + T E | ε",
+          "E → T E', E' → + T E' | ε"
+        ],
+        "correctOption": 3,
+        "explanation": "A → Aα | β becomes A → β A', A' → α A' | ε. It generates the same strings (T followed by zero or more + T). E → T + E changes associativity."
+      },
+      {
+        "key": "compiler-design-i-06",
+        "topic": "Parsing",
+        "prompt": "For A → α | β, what must hold for the grammar to be LL(1)?",
+        "options": [
+          "The grammar must be left-recursive",
+          "α and β must have the same length",
+          "A must not appear in FOLLOW(A)",
+          "FIRST(α) and FIRST(β) must be disjoint, and if β can derive ε, FIRST(α) must be disjoint from FOLLOW(A)"
+        ],
+        "correctOption": 3,
+        "explanation": "One token of lookahead must determine the production. If both alternatives could start with the same token, the parse table cell would have two entries."
+      },
+      {
+        "key": "compiler-design-i-07",
+        "topic": "Parsing",
+        "prompt": "How does the dangling-else problem show up in an LR parser generator such as yacc, and how is it usually resolved?",
+        "options": [
+          "As a lexical error",
+          "As a reduce-reduce conflict, resolved by the earlier rule",
+          "As a shift-reduce conflict, resolved by shifting, so else attaches to the nearest if",
+          "It cannot be resolved"
+        ],
+        "correctOption": 2,
+        "explanation": "After if (c) if (d) s, seeing else could reduce the inner if or shift else. yacc shifts by default, which matches the usual language rule."
+      },
+      {
+        "key": "compiler-design-i-08",
+        "topic": "Parsing",
+        "prompt": "In bottom-up parsing, what is a handle?",
+        "options": [
+          "Any substring matching a right-hand side",
+          "The leftmost terminal of the input",
+          "The start symbol",
+          "A substring that matches a production's right side and whose reduction is a step of the rightmost derivation in reverse"
+        ],
+        "correctOption": 3,
+        "explanation": "Not every match of a right side is a handle; reducing the wrong one leads to a dead end. LR parsers recognise handles with their automaton."
+      },
+      {
+        "key": "compiler-design-i-09",
+        "topic": "Parsing",
+        "prompt": "Which ordering correctly compares the grammars each parser class can handle?",
+        "options": [
+          "SLR(1) ⊂ LR(0) ⊂ LR(1) ⊂ LALR(1)",
+          "LR(1) ⊂ LALR(1) ⊂ SLR(1) ⊂ LR(0)",
+          "LR(0) ⊂ SLR(1) ⊂ LALR(1) ⊂ LR(1)",
+          "They all handle the same grammars"
+        ],
+        "correctOption": 2,
+        "explanation": "Each step uses lookahead more precisely. LALR(1) merges LR(1) states with the same core, which keeps tables small but can introduce reduce-reduce conflicts."
+      },
+      {
+        "key": "compiler-design-i-10",
+        "topic": "Parsing",
+        "prompt": "What kind of parser does yacc (or bison by default) generate?",
+        "options": [
+          "Canonical LR(1)",
+          "LL(1)",
+          "Recursive descent",
+          "LALR(1)"
+        ],
+        "correctOption": 3,
+        "explanation": "LALR(1) has the same number of states as LR(0) but handles most programming-language grammars."
+      },
+      {
+        "key": "compiler-design-i-11",
+        "topic": "Syntax-Directed Translation",
+        "prompt": "What is a synthesized attribute?",
+        "options": [
+          "An attribute computed from its parent and siblings",
+          "An attribute of a node computed from the attributes of its children",
+          "An attribute stored in the symbol table only",
+          "An attribute that is always constant"
+        ],
+        "correctOption": 1,
+        "explanation": "For example, E.val = E1.val + T.val. Attributes passed down from parents or left siblings are inherited."
+      },
+      {
+        "key": "compiler-design-i-12",
+        "topic": "Syntax-Directed Translation",
+        "prompt": "Why can an S-attributed definition be evaluated during LR parsing?",
+        "options": [
+          "It uses only inherited attributes",
+          "It uses only synthesized attributes, which are available when a production is reduced",
+          "LR parsers build the tree top-down",
+          "It needs no parse tree at all"
+        ],
+        "correctOption": 1,
+        "explanation": "At a reduction all children are complete, so their attribute values can be popped from the stack and combined."
+      },
+      {
+        "key": "compiler-design-i-13",
+        "topic": "Syntax-Directed Translation",
+        "prompt": "A translation scheme prints each operator after its operands, with the usual precedence of * over +. What does it print for a + b * c?",
+        "options": [
+          "a b + c *",
+          "a b c * +",
+          "+ a * b c",
+          "a + b * c"
+        ],
+        "correctOption": 1,
+        "explanation": "This is postfix: b * c binds tighter, so it is emitted first as b c *, and the + comes last."
+      },
+      {
+        "key": "compiler-design-i-14",
+        "topic": "Intermediate Code",
+        "prompt": "How many nodes does the DAG for a + a * (b − c) + (b − c) * d contain?",
+        "options": [
+          "9",
+          "11",
+          "13",
+          "8"
+        ],
+        "correctOption": 0,
+        "explanation": "The leaves are a, b, c and d. The interior nodes are b − c (shared by both uses), a * (b − c), the first +, (b − c) * d and the final +: 4 + 5 = 9."
+      },
+      {
+        "key": "compiler-design-i-15",
+        "topic": "Optimization",
+        "prompt": "Which instruction is NOT a leader when splitting code into basic blocks?",
+        "options": [
+          "The first instruction of the program",
+          "An instruction that comes right after a non-jump instruction and is not a jump target",
+          "The target of any jump",
+          "The instruction that immediately follows a jump"
+        ],
+        "correctOption": 1,
+        "explanation": "A basic block starts at a leader and runs straight through to the next leader, with control entering only at the top."
+      },
+      {
+        "key": "compiler-design-i-16",
+        "topic": "Optimization",
+        "prompt": "A basic block contains t1 = 4 * i and later t2 = 4 * i, with no change to i in between. What can the optimiser do?",
+        "options": [
+          "Move them out of the program",
+          "Delete both instructions",
+          "Replace the second computation with t2 = t1 (common subexpression elimination)",
+          "Nothing; both must stay"
+        ],
+        "correctOption": 2,
+        "explanation": "The value 4 * i is already available in t1. Copy propagation may then replace later uses of t2 with t1."
+      },
+      {
+        "key": "compiler-design-i-17",
+        "topic": "Optimization",
+        "prompt": "What does loop-invariant code motion do?",
+        "options": [
+          "Unrolls the loop",
+          "Moves a computation whose value does not change between iterations to before the loop",
+          "Removes the loop entirely",
+          "Moves code inside the loop for speed"
+        ],
+        "correctOption": 1,
+        "explanation": "For example, n * k inside a loop that changes neither n nor k is computed once in the loop preheader instead of on every iteration."
+      },
+      {
+        "key": "compiler-design-i-18",
+        "topic": "Runtime Environment",
+        "prompt": "Which of these is NOT normally stored in a function's activation record?",
+        "options": [
+          "Local variables",
+          "The return address",
+          "The source code of the function",
+          "Actual parameters"
+        ],
+        "correctOption": 2,
+        "explanation": "An activation record (stack frame) holds what one call needs at runtime: parameters, return address, saved registers and locals."
+      },
+      {
+        "key": "compiler-design-i-19",
+        "topic": "Runtime Environment",
+        "prompt": "What does g() return under static (lexical) scoping, and under dynamic scoping?\n\n```c\nint x = 1;\nint f() { return x; }\nint g() { int x = 2; return f(); }\n```",
+        "options": [
+          "1 under static scoping, 2 under dynamic scoping",
+          "2 under both",
+          "1 under both",
+          "2 under static scoping, 1 under dynamic scoping"
+        ],
+        "correctOption": 0,
+        "explanation": "Static scoping resolves x where f is written, finding the global. Dynamic scoping uses the most recent binding on the call stack, which is g's local x."
+      },
+      {
+        "key": "compiler-design-i-20",
+        "topic": "Semantic Analysis",
+        "prompt": "In C, what does the type checker do with the expression 3 + 2.5?",
+        "options": [
+          "It converts 3 to double (implicit coercion) and gives the result type double",
+          "It reports a type error",
+          "It truncates 2.5 to 2",
+          "It treats both as strings"
+        ],
+        "correctOption": 0,
+        "explanation": "The usual arithmetic conversions widen the int operand to double, so the sum is 5.5 of type double."
+      }
+    ],
+    "Advanced": [
+      {
+        "key": "compiler-design-a-01",
+        "topic": "Parsing",
+        "prompt": "For the grammar S → C C, C → c C | d (augmented with S' → S), how many states do the canonical LR(1) and LALR(1) automata have?",
+        "options": [
+          "LR(1): 10 states; LALR(1): 10 states",
+          "LR(1): 7 states; LALR(1): 7 states",
+          "LR(1): 10 states; LALR(1): 7 states",
+          "LR(1): 7 states; LALR(1): 10 states"
+        ],
+        "correctOption": 2,
+        "explanation": "Three pairs of LR(1) states share the same core and differ only in lookaheads. LALR merges each pair, leaving the same 7 states as the LR(0) automaton."
+      },
+      {
+        "key": "compiler-design-a-02",
+        "topic": "Parsing",
+        "prompt": "Which describes this grammar?\n\nS → L = R | R\nL → * R | id\nR → L",
+        "options": [
+          "It is ambiguous",
+          "It is SLR(1)",
+          "It is LALR(1) but not SLR(1)",
+          "It is not LR(1)"
+        ],
+        "correctOption": 2,
+        "explanation": "In the state holding S → L • = R and R → L •, SLR reduces on FOLLOW(R), which contains =, causing a shift-reduce conflict. The precise LR(1) lookahead for R → L • there is only $, so LALR has no conflict."
+      },
+      {
+        "key": "compiler-design-a-03",
+        "topic": "Lexical Analysis",
+        "prompt": "How many tokens does this C statement contain?\n\n```c\nprintf(\"i = %d, &i = %x\", i, &i);\n```",
+        "options": [
+          "20",
+          "8",
+          "12",
+          "10"
+        ],
+        "correctOption": 3,
+        "explanation": "printf, (, the whole string literal, a comma, i, a comma, &, i, ) and ; make 10. Everything inside the quotes is one string-literal token."
+      },
+      {
+        "key": "compiler-design-a-04",
+        "topic": "Automata",
+        "prompt": "How many states does the minimal DFA have for strings over {a, b} that end in ab?",
+        "options": [
+          "5",
+          "2",
+          "4",
+          "3"
+        ],
+        "correctOption": 3,
+        "explanation": "The states track how much of the suffix ab has been seen: nothing useful, a, or ab. Any extra state would be equivalent to one of these."
+      },
+      {
+        "key": "compiler-design-a-05",
+        "topic": "Optimization",
+        "prompt": "What does peephole optimisation do?",
+        "options": [
+          "Examines short windows of generated instructions and replaces them with faster or shorter sequences",
+          "Optimises whole programs across functions",
+          "Builds the control-flow graph",
+          "Allocates registers by graph colouring"
+        ],
+        "correctOption": 0,
+        "explanation": "Examples include removing a load right after a store to the same location, removing jumps to the next instruction and using cheaper instructions."
+      },
+      {
+        "key": "compiler-design-a-06",
+        "topic": "Code Generation",
+        "prompt": "How many registers does this straight-line code need, at minimum, if every variable is kept in a register?\n\n```c\na = 1;\nb = 2;\nc = a + b;\nd = c + a;\ne = d + b;\nreturn e;\n```",
+        "options": [
+          "4",
+          "2",
+          "3",
+          "5"
+        ],
+        "correctOption": 2,
+        "explanation": "Right after c = a + b, all of a, b and c are live (a and b are used again later). No point needs more, and registers are reused as values die."
+      },
+      {
+        "key": "compiler-design-a-07",
+        "topic": "Optimization",
+        "prompt": "What does strength reduction do to i * 4 inside a loop where i increases by 1 each iteration?",
+        "options": [
+          "Replaces the multiplication with a variable that is increased by 4 each iteration",
+          "Moves i * 4 out of the loop",
+          "Replaces it with a division",
+          "Removes the loop variable i"
+        ],
+        "correctOption": 0,
+        "explanation": "An addition is cheaper than a multiplication, so the compiler maintains t = t + 4 instead of recomputing i * 4."
+      },
+      {
+        "key": "compiler-design-a-08",
+        "topic": "Syntax-Directed Translation",
+        "prompt": "In an L-attributed definition, an inherited attribute of a symbol on the right side of a production may depend on what?",
+        "options": [
+          "Any attribute in the tree",
+          "Attributes of symbols to its right",
+          "Attributes of its parent and of symbols to its left",
+          "Only constants"
+        ],
+        "correctOption": 2,
+        "explanation": "This restriction lets attributes be evaluated in one left-to-right depth-first pass, as a top-down parser does."
+      },
+      {
+        "key": "compiler-design-a-09",
+        "topic": "Intermediate Code",
+        "prompt": "What is backpatching used for?",
+        "options": [
+          "Filling in jump targets later, so boolean expressions and control flow can be translated in one pass",
+          "Patching security bugs in generated code",
+          "Linking libraries",
+          "Undoing optimisations"
+        ],
+        "correctOption": 0,
+        "explanation": "Jumps are emitted with empty targets and kept in lists; when the target label becomes known, the compiler fills them in."
+      },
+      {
+        "key": "compiler-design-a-10",
+        "topic": "Intermediate Code",
+        "prompt": "In static single assignment (SSA) form, where are φ-functions placed?",
+        "options": [
+          "At control-flow join points where different definitions of a variable meet",
+          "At the start of every basic block",
+          "Before every function call",
+          "Only inside loops"
+        ],
+        "correctOption": 0,
+        "explanation": "Each variable is assigned exactly once, so where two versions reach the same point, x3 = φ(x1, x2) chooses the one for the path taken."
+      },
+      {
+        "key": "compiler-design-a-11",
+        "topic": "Optimization",
+        "prompt": "What does tail-call optimisation achieve?",
+        "options": [
+          "It inlines every function",
+          "A call in tail position reuses the current stack frame, so deep tail recursion runs in constant stack space",
+          "It makes recursion faster by caching results",
+          "It removes the last statement of each function"
+        ],
+        "correctOption": 1,
+        "explanation": "When the call is the last action, the caller's frame is no longer needed, so the call can become a jump."
+      },
+      {
+        "key": "compiler-design-a-12",
+        "topic": "Runtime Environment",
+        "prompt": "Which memory-management technique cannot reclaim cyclic garbage on its own?",
+        "options": [
+          "Generational tracing collection",
+          "Mark-and-sweep",
+          "Copying collection",
+          "Reference counting"
+        ],
+        "correctOption": 3,
+        "explanation": "Objects in a cycle keep each other's counts above zero even when nothing outside can reach them. Tracing collectors start from the roots, so unreachable cycles are found."
+      },
+      {
+        "key": "compiler-design-a-13",
+        "topic": "Parsing",
+        "prompt": "Which of these grammars is NOT LL(1)?",
+        "options": [
+          "S → a B, B → b | c",
+          "S → a S b | ε",
+          "S → a S | a",
+          "S → A b, A → a | ε"
+        ],
+        "correctOption": 2,
+        "explanation": "Both alternatives of S → a S | a begin with a, so one token of lookahead cannot choose between them. Left factoring (S → a S', S' → S | ε) fixes it."
+      },
+      {
+        "key": "compiler-design-a-14",
+        "topic": "Grammars",
+        "prompt": "With the grammar E → E + E | E * E | id, how many distinct parse trees does id + id * id have?",
+        "options": [
+          "4",
+          "1",
+          "3",
+          "2"
+        ],
+        "correctOption": 3,
+        "explanation": "One tree groups (id + id) * id, the other id + (id * id). Precedence and associativity rules, or a layered grammar, remove the ambiguity."
+      },
+      {
+        "key": "compiler-design-a-15",
+        "topic": "Runtime Environment",
+        "prompt": "In a language with nested procedures and static scoping, what are access links (or a display) used for?",
+        "options": [
+          "Returning from a function",
+          "Finding variables of enclosing procedures at runtime",
+          "Passing parameters",
+          "Collecting garbage"
+        ],
+        "correctOption": 1,
+        "explanation": "The caller's frame is not necessarily the lexically enclosing one, so each frame keeps a link to the frame of its enclosing procedure."
+      },
+      {
+        "key": "compiler-design-a-16",
+        "topic": "Optimization",
+        "prompt": "What is the main trade-off of loop unrolling?",
+        "options": [
+          "Smaller code, at the cost of more branches",
+          "Fewer branch and counter updates, at the cost of larger code that may use the instruction cache less efficiently",
+          "It always makes code slower",
+          "It changes what the program computes"
+        ],
+        "correctOption": 1,
+        "explanation": "Unrolling by k cuts loop overhead roughly k times and exposes more instruction-level parallelism, but grows the code."
+      },
+      {
+        "key": "compiler-design-a-17",
+        "topic": "Data-Flow Analysis",
+        "prompt": "In what direction does live-variable analysis propagate information, and with which meet operator?",
+        "options": [
+          "Backward, with union",
+          "Forward, with union",
+          "Forward, with intersection",
+          "Backward, with intersection"
+        ],
+        "correctOption": 0,
+        "explanation": "A variable is live if some path ahead uses it, so information flows from uses back to definitions and any path is enough (union). Reaching definitions is forward with union; available expressions is forward with intersection."
+      },
+      {
+        "key": "compiler-design-a-18",
+        "topic": "Parsing",
+        "prompt": "What does the LR item A → α • β tell the parser?",
+        "options": [
+          "It has completed the production",
+          "It has seen input derivable from α on the stack and expects input derivable from β next",
+          "It must reduce immediately",
+          "α and β are terminals"
+        ],
+        "correctOption": 1,
+        "explanation": "Items are the states of the handle-recognising automaton. A dot at the end (A → αβ •) signals a possible reduction."
+      },
+      {
+        "key": "compiler-design-a-19",
+        "topic": "Runtime Environment",
+        "prompt": "What is the key advantage of a just-in-time (JIT) compiler over a plain interpreter?",
+        "options": [
+          "It avoids all compilation",
+          "It compiles frequently executed code to native machine code at runtime, optionally using profile information",
+          "It runs code before it is written",
+          "It needs no runtime system"
+        ],
+        "correctOption": 1,
+        "explanation": "Hot methods and loops run at native speed, and the JIT can specialise them using types and branches seen while running."
+      },
+      {
+        "key": "compiler-design-a-20",
+        "topic": "Lexical Analysis",
+        "prompt": "How does a C lexer split the characters x+++y into tokens?",
+        "options": [
+          "It reports a lexical error",
+          "x + ++ y",
+          "x + + + y",
+          "x ++ + y"
+        ],
+        "correctOption": 3,
+        "explanation": "Lexers use the longest-match (maximal munch) rule, taking ++ first because it is the longest operator that fits. So the parser sees (x++) + y."
+      }
+    ]
+  }
+}
