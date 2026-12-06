@@ -1,0 +1,791 @@
+{
+  "skillId": "go",
+  "levels": {
+    "Beginner": [
+      {
+        "key": "go-b-01",
+        "topic": "Syntax",
+        "prompt": "Where can the short variable declaration x := 5 be used in Go?",
+        "options": [
+          "Only at package level",
+          "Anywhere, including package level",
+          "Only inside functions",
+          "Only inside for loops"
+        ],
+        "correctOption": 2,
+        "explanation": "At package level every declaration must start with a keyword such as var, const or func. Inside functions := declares and initialises in one step."
+      },
+      {
+        "key": "go-b-02",
+        "topic": "Syntax",
+        "prompt": "What does this code print?\n\n```go\nvar s string\nvar n int\nfmt.Printf(\"%q %d\\n\", s, n)\n```",
+        "options": [
+          "\"\" 0",
+          "nil 0",
+          "\"\" nil",
+          "It does not compile because the variables are not initialised"
+        ],
+        "correctOption": 0,
+        "explanation": "Every Go variable starts at its type's zero value: \"\" for strings and 0 for numbers. Only pointers, slices, maps, channels, functions and interfaces are nil."
+      },
+      {
+        "key": "go-b-03",
+        "topic": "Syntax",
+        "prompt": "What happens when a Go function declares a local variable that it never uses?",
+        "options": [
+          "The compiler prints a warning only",
+          "The program does not compile",
+          "The variable is removed silently",
+          "It panics at runtime"
+        ],
+        "correctOption": 1,
+        "explanation": "Unused local variables (and unused imports) are compile errors in Go. Assign to _ if you need to discard a value."
+      },
+      {
+        "key": "go-b-04",
+        "topic": "Slices",
+        "prompt": "What does this code print?\n\n```go\ns := []int{1, 2, 3}\ns = append(s, 4)\nfmt.Println(len(s))\n```",
+        "options": [
+          "8",
+          "3",
+          "1",
+          "4"
+        ],
+        "correctOption": 3,
+        "explanation": "append returns a slice with the new element at the end, which is why its result is assigned back to s."
+      },
+      {
+        "key": "go-b-05",
+        "topic": "Syntax",
+        "prompt": "Which looping keyword(s) does Go have?",
+        "options": [
+          "for, while and do-while",
+          "for and while",
+          "Only for, which also covers while-style and infinite loops",
+          "loop and repeat"
+        ],
+        "correctOption": 2,
+        "explanation": "for cond { } acts like while, and for { } loops forever. Go deliberately has a single loop construct."
+      },
+      {
+        "key": "go-b-06",
+        "topic": "Functions",
+        "prompt": "What does this code print?\n\n```go\nfunc div(a, b int) (int, int) {\n\treturn a / b, a % b\n}\n\nfunc main() {\n\tq, r := div(17, 5)\n\tfmt.Println(q, r)\n}\n```",
+        "options": [
+          "3.4 0",
+          "3 2",
+          "2 3",
+          "17 5"
+        ],
+        "correctOption": 1,
+        "explanation": "Go functions can return several values. Integer division gives 3 and the remainder is 2."
+      },
+      {
+        "key": "go-b-07",
+        "topic": "Maps",
+        "prompt": "What does this code print?\n\n```go\nm := map[string]int{\"a\": 1}\nv, ok := m[\"b\"]\nfmt.Println(v, ok)\n```",
+        "options": [
+          "0 false",
+          "0 true",
+          "nil false",
+          "It panics because the key is missing"
+        ],
+        "correctOption": 0,
+        "explanation": "Reading a missing key returns the value type's zero value. The \"comma ok\" form tells you whether the key was actually present."
+      },
+      {
+        "key": "go-b-08",
+        "topic": "Packages",
+        "prompt": "How do you make a function in a Go package visible to other packages?",
+        "options": [
+          "Put it in a file named exports.go",
+          "Add the public keyword",
+          "List it in an export statement",
+          "Start its name with an uppercase letter"
+        ],
+        "correctOption": 3,
+        "explanation": "Go uses capitalisation for visibility: Parse is exported, parse is package-private. The same rule applies to types, fields and variables."
+      },
+      {
+        "key": "go-b-09",
+        "topic": "Errors",
+        "prompt": "How do Go functions usually report errors?",
+        "options": [
+          "By setting a global errno variable",
+          "By throwing exceptions caught with try/catch",
+          "By returning an error as the last return value, which the caller checks with if err != nil",
+          "By printing to the console and continuing"
+        ],
+        "correctOption": 2,
+        "explanation": "Errors are ordinary values. panic exists but is reserved for unrecoverable situations, not normal error handling."
+      },
+      {
+        "key": "go-b-10",
+        "topic": "Packages",
+        "prompt": "Where does a Go program start running?",
+        "options": [
+          "In the first function of the first file",
+          "In func main() of package main",
+          "In func init() of any package",
+          "In func start()"
+        ],
+        "correctOption": 1,
+        "explanation": "init functions run first for setup, but the program's entry point is main.main."
+      },
+      {
+        "key": "go-b-11",
+        "topic": "Functions",
+        "prompt": "What does this code print?\n\n```go\nfunc main() {\n\tdefer fmt.Print(\"world \")\n\tfmt.Print(\"hello \")\n}\n```",
+        "options": [
+          "world hello",
+          "hello world",
+          "hello",
+          "world"
+        ],
+        "correctOption": 1,
+        "explanation": "A deferred call runs when the surrounding function returns, so world prints after hello."
+      },
+      {
+        "key": "go-b-12",
+        "topic": "Structs",
+        "prompt": "What does this code print?\n\n```go\ntype P struct{ X, Y int }\n\nfunc main() {\n\tp := P{1, 2}\n\tp.X = 10\n\tfmt.Println(p)\n}\n```",
+        "options": [
+          "P{X:10, Y:2}",
+          "{1 2}",
+          "{10 2}",
+          "[10 2]"
+        ],
+        "correctOption": 2,
+        "explanation": "Println prints a struct's field values in braces. %+v would add field names ({X:10 Y:2})."
+      },
+      {
+        "key": "go-b-13",
+        "topic": "Pointers",
+        "prompt": "What does this code print?\n\n```go\nx := 1\np := &x\n*p = 5\nfmt.Println(x)\n```",
+        "options": [
+          "5",
+          "1",
+          "The address of x",
+          "It does not compile"
+        ],
+        "correctOption": 0,
+        "explanation": "&x takes x's address and *p = 5 writes through the pointer, changing x itself."
+      },
+      {
+        "key": "go-b-14",
+        "topic": "Arrays",
+        "prompt": "What is true of a Go array type such as [3]int?",
+        "options": [
+          "Its length is part of its type, so [3]int and [4]int are different types",
+          "It grows automatically when you append",
+          "It is a reference to shared data, like a slice",
+          "Its length is set when the program runs"
+        ],
+        "correctOption": 0,
+        "explanation": "Arrays are fixed-size values and are copied on assignment. Slices are the flexible, growable view used in most Go code."
+      },
+      {
+        "key": "go-b-15",
+        "topic": "Tooling",
+        "prompt": "What does gofmt do?",
+        "options": [
+          "Runs the tests",
+          "Compiles Go code",
+          "Downloads dependencies",
+          "Formats Go source code in the standard style"
+        ],
+        "correctOption": 3,
+        "explanation": "Because everyone uses the same formatter, Go code looks uniform and style debates disappear."
+      },
+      {
+        "key": "go-b-16",
+        "topic": "Concurrency",
+        "prompt": "How do you run a function f concurrently in a new goroutine?",
+        "options": [
+          "f() &",
+          "async f()",
+          "thread f()",
+          "go f()"
+        ],
+        "correctOption": 3,
+        "explanation": "The go keyword starts f in a new goroutine and returns immediately. Goroutines are cheap and scheduled by the Go runtime."
+      },
+      {
+        "key": "go-b-17",
+        "topic": "Concurrency",
+        "prompt": "Which statement sends the value 5 on the channel ch?",
+        "options": [
+          "5 -> ch",
+          "ch <- 5",
+          "<-ch 5",
+          "ch.send(5)"
+        ],
+        "correctOption": 1,
+        "explanation": "The arrow points the way the data flows: ch <- 5 sends, and v := <-ch receives."
+      },
+      {
+        "key": "go-b-18",
+        "topic": "Loops",
+        "prompt": "What does this code print?\n\n```go\nfor i, v := range []string{\"a\", \"b\"} {\n\tfmt.Print(i, v, \" \")\n}\n```",
+        "options": [
+          "0a 1b",
+          "0 a 1 b",
+          "a b",
+          "1a 2b"
+        ],
+        "correctOption": 0,
+        "explanation": "range yields each index and value. fmt.Print only adds a space between operands when neither is a string, so i and v print next to each other."
+      },
+      {
+        "key": "go-b-19",
+        "topic": "Types",
+        "prompt": "What does this code print?\n\n```go\nvar f float64 = 3.9\nfmt.Println(int(f))\n```",
+        "options": [
+          "3.9",
+          "4",
+          "3",
+          "It does not compile"
+        ],
+        "correctOption": 2,
+        "explanation": "Go requires explicit conversion between numeric types, and converting a float to an int truncates toward zero."
+      },
+      {
+        "key": "go-b-20",
+        "topic": "Errors",
+        "prompt": "What is the idiomatic way to handle the error from os.Open?",
+        "options": [
+          "Ignore it; Go handles errors automatically",
+          "try { f := os.Open(name) } catch (e) { }",
+          "f := os.Open(name) or die",
+          "f, err := os.Open(name); if err != nil { return err }"
+        ],
+        "correctOption": 3,
+        "explanation": "Check the error right after the call and return or handle it. Go has no exceptions for ordinary failures."
+      }
+    ],
+    "Intermediate": [
+      {
+        "key": "go-i-01",
+        "topic": "Slices",
+        "prompt": "What does this code print?\n\n```go\na := []int{1, 2, 3, 4}\nb := a[1:3]\nb[0] = 99\nfmt.Println(a)\n```",
+        "options": [
+          "[1 99 99 4]",
+          "[1 2 3 4]",
+          "[99 2 3 4]",
+          "[1 99 3 4]"
+        ],
+        "correctOption": 3,
+        "explanation": "Slicing does not copy: b shares a's backing array, so b[0] is a[1]. Use copy or append to a new slice for independent data."
+      },
+      {
+        "key": "go-i-02",
+        "topic": "Strings",
+        "prompt": "What does this program print?\n\n```go\nimport (\n\t\"fmt\"\n\t\"unicode/utf8\"\n)\n\nfunc main() {\n\tfmt.Println(len(\"héllo\"), utf8.RuneCountInString(\"héllo\"))\n}\n```",
+        "options": [
+          "6 6",
+          "5 5",
+          "5 6",
+          "6 5"
+        ],
+        "correctOption": 3,
+        "explanation": "len counts bytes. Go strings are UTF-8, and é takes 2 bytes, so there are 6 bytes but 5 runes (characters)."
+      },
+      {
+        "key": "go-i-03",
+        "topic": "Maps",
+        "prompt": "What order does for k, v := range m visit the entries of a map?",
+        "options": [
+          "Reverse insertion order",
+          "Insertion order",
+          "Sorted key order",
+          "An unspecified order that can change between runs"
+        ],
+        "correctOption": 3,
+        "explanation": "The Go runtime deliberately randomises map iteration. Sort the keys first when you need a stable order."
+      },
+      {
+        "key": "go-i-04",
+        "topic": "Interfaces",
+        "prompt": "How does a Go type declare that it implements an interface?",
+        "options": [
+          "By embedding the interface in the struct",
+          "With the implements keyword",
+          "It doesn't need to; having all the interface's methods is enough",
+          "By registering it in an init function"
+        ],
+        "correctOption": 2,
+        "explanation": "Interfaces are satisfied implicitly. This decouples packages: you can define an interface for types you do not own."
+      },
+      {
+        "key": "go-i-05",
+        "topic": "Methods",
+        "prompt": "What does this code print?\n\n```go\ntype Counter struct{ n int }\n\nfunc (c Counter) IncVal()  { c.n++ }\nfunc (c *Counter) IncPtr() { c.n++ }\n\nfunc main() {\n\tc := Counter{}\n\tc.IncVal()\n\tc.IncPtr()\n\tfmt.Println(c.n)\n}\n```",
+        "options": [
+          "1",
+          "2",
+          "0",
+          "It does not compile"
+        ],
+        "correctOption": 0,
+        "explanation": "A value receiver works on a copy, so IncVal changes nothing. A pointer receiver modifies the original. Go takes &c automatically for c.IncPtr()."
+      },
+      {
+        "key": "go-i-06",
+        "topic": "Concurrency",
+        "prompt": "What happens when this program runs?\n\n```go\nfunc main() {\n\tch := make(chan int)\n\tch <- 1\n\tfmt.Println(<-ch)\n}\n```",
+        "options": [
+          "It prints 1",
+          "It crashes with \"all goroutines are asleep - deadlock!\"",
+          "It prints 0",
+          "It does not compile"
+        ],
+        "correctOption": 1,
+        "explanation": "A send on an unbuffered channel waits for a receiver, but the only goroutine is the one sending. make(chan int, 1) or a separate receiving goroutine would fix it."
+      },
+      {
+        "key": "go-i-07",
+        "topic": "Concurrency",
+        "prompt": "What does a select statement with a default case do when no channel is ready?",
+        "options": [
+          "It panics",
+          "It blocks until a channel is ready",
+          "It runs the default case immediately instead of blocking",
+          "It picks a channel at random and waits on it"
+        ],
+        "correctOption": 2,
+        "explanation": "default makes select non-blocking, which is useful for try-send and try-receive."
+      },
+      {
+        "key": "go-i-08",
+        "topic": "Concurrency",
+        "prompt": "What is sync.WaitGroup used for?",
+        "options": [
+          "Locking a shared variable",
+          "Waiting until a set of goroutines has finished",
+          "Limiting how many goroutines run at once",
+          "Sending values between goroutines"
+        ],
+        "correctOption": 1,
+        "explanation": "Call Add before starting each goroutine, Done when it finishes, and Wait to block until the counter reaches zero."
+      },
+      {
+        "key": "go-i-09",
+        "topic": "Errors",
+        "prompt": "What does this code print?\n\n```go\nvar ErrNotFound = errors.New(\"not found\")\n\nfunc find() error {\n\treturn fmt.Errorf(\"user 42: %w\", ErrNotFound)\n}\n\nfunc main() {\n\terr := find()\n\tfmt.Println(errors.Is(err, ErrNotFound), err == ErrNotFound)\n}\n```",
+        "options": [
+          "false false",
+          "true false",
+          "true true",
+          "false true"
+        ],
+        "correctOption": 1,
+        "explanation": "%w wraps the error, so the returned value is a new error. errors.Is follows the wrap chain and finds ErrNotFound; == compares only the outer value."
+      },
+      {
+        "key": "go-i-10",
+        "topic": "Functions",
+        "prompt": "What does this code print?\n\n```go\nfor i := 0; i < 3; i++ {\n\tdefer fmt.Print(i)\n}\n```",
+        "options": [
+          "012",
+          "210",
+          "333",
+          "222"
+        ],
+        "correctOption": 1,
+        "explanation": "Deferred calls run in last-in, first-out order when the function returns. Each defer captured the value of i at the time it was deferred."
+      },
+      {
+        "key": "go-i-11",
+        "topic": "Functions",
+        "prompt": "What does this code print?\n\n```go\nx := 1\ndefer fmt.Println(x)\nx = 2\n```",
+        "options": [
+          "1",
+          "2",
+          "0",
+          "Nothing"
+        ],
+        "correctOption": 0,
+        "explanation": "The arguments of a deferred call are evaluated when the defer statement runs, not when the call happens. A deferred closure reading x would print 2."
+      },
+      {
+        "key": "go-i-12",
+        "topic": "Structs",
+        "prompt": "A struct type Admin embeds User, which has a method Name(). What does embedding give Admin?",
+        "options": [
+          "A compile error, because Go has no inheritance",
+          "Admin inherits from User and can override Name with virtual dispatch",
+          "Nothing until Admin implements Name itself",
+          "Admin values can call Name() directly, because embedded methods and fields are promoted"
+        ],
+        "correctOption": 3,
+        "explanation": "Embedding is composition: a.Name() is shorthand for a.User.Name(). There is no virtual dispatch: methods of User never call Admin's versions."
+      },
+      {
+        "key": "go-i-13",
+        "topic": "Interfaces",
+        "prompt": "What does this code print?\n\n```go\nfunc describe(v any) string {\n\tswitch v.(type) {\n\tcase int:\n\t\treturn \"int\"\n\tcase string:\n\t\treturn \"string\"\n\tdefault:\n\t\treturn \"other\"\n\t}\n}\n\nfunc main() {\n\tfmt.Println(describe(3.5), describe(\"x\"))\n}\n```",
+        "options": [
+          "other other",
+          "int string",
+          "float64 string",
+          "other string"
+        ],
+        "correctOption": 3,
+        "explanation": "A type switch matches the dynamic type. 3.5 is a float64, which matches neither int nor string, so it falls to default."
+      },
+      {
+        "key": "go-i-14",
+        "topic": "Maps",
+        "prompt": "What happens when this code runs?\n\n```go\nvar m map[string]int\nm[\"a\"] = 1\n```",
+        "options": [
+          "It panics: assignment to entry in nil map",
+          "m becomes map[a:1]",
+          "It does not compile",
+          "The assignment is ignored"
+        ],
+        "correctOption": 0,
+        "explanation": "A declared but uninitialised map is nil. Reading from it returns zero values, but writing panics. Create it with make(map[string]int) or a literal."
+      },
+      {
+        "key": "go-i-15",
+        "topic": "Closures",
+        "prompt": "In Go 1.22 and later, what does this print?\n\n```go\nvar fns []func() int\nfor i := 0; i < 3; i++ {\n\tfns = append(fns, func() int { return i })\n}\nfor _, f := range fns {\n\tfmt.Print(f())\n}\n```",
+        "options": [
+          "222",
+          "333",
+          "012",
+          "000"
+        ],
+        "correctOption": 2,
+        "explanation": "Since Go 1.22 each loop iteration has its own copy of i, so each closure keeps its own value. Older versions shared one variable and printed 333."
+      },
+      {
+        "key": "go-i-16",
+        "topic": "Concurrency",
+        "prompt": "How do Go programs usually tell a long-running goroutine to stop when a request is cancelled or times out?",
+        "options": [
+          "Pass a context.Context and return when ctx.Done() is closed",
+          "Call goroutine.Kill()",
+          "Panic in the parent goroutine",
+          "Set a global variable without synchronisation"
+        ],
+        "correctOption": 0,
+        "explanation": "Goroutines cannot be killed from outside; they must cooperate. A context carries cancellation and deadlines through call chains."
+      },
+      {
+        "key": "go-i-17",
+        "topic": "Standard Library",
+        "prompt": "What does this code print?\n\n```go\ntype User struct {\n\tName string\n\tage  int\n}\n\nfunc main() {\n\tb, _ := json.Marshal(User{\"Asha\", 30})\n\tfmt.Println(string(b))\n}\n```",
+        "options": [
+          "{\"Name\":\"Asha\"}",
+          "{\"Name\":\"Asha\",\"age\":30}",
+          "{\"name\":\"Asha\",\"age\":30}",
+          "{}"
+        ],
+        "correctOption": 0,
+        "explanation": "encoding/json only sees exported (capitalised) fields, so age is skipped. Use a tag such as `json:\"name\"` to change the key name."
+      },
+      {
+        "key": "go-i-18",
+        "topic": "Slices",
+        "prompt": "What does this code print?\n\n```go\ndst := make([]int, 2)\nn := copy(dst, []int{7, 8, 9})\nfmt.Println(n, dst)\n```",
+        "options": [
+          "2 [8 9]",
+          "3 [7 8 9]",
+          "2 [7 8]",
+          "0 [0 0]"
+        ],
+        "correctOption": 2,
+        "explanation": "copy copies min(len(dst), len(src)) elements and returns that count. It never grows the destination."
+      },
+      {
+        "key": "go-i-19",
+        "topic": "Strings",
+        "prompt": "Why is strings.Builder preferred over s += x for building a long string in a loop?",
+        "options": [
+          "It is the only way to concatenate strings in Go",
+          "It appends into a growing buffer instead of allocating and copying a new string every time",
+          "It is safe to use from many goroutines without locks",
+          "It avoids UTF-8 encoding"
+        ],
+        "correctOption": 1,
+        "explanation": "Strings are immutable, so each += copies everything built so far: O(n²) for n pieces. A Builder makes it amortised O(n)."
+      },
+      {
+        "key": "go-i-20",
+        "topic": "Tooling",
+        "prompt": "Which command runs a Go program's tests with the race detector enabled?",
+        "options": [
+          "go run --threads",
+          "go vet -race",
+          "go test -race ./...",
+          "go build -debug"
+        ],
+        "correctOption": 2,
+        "explanation": "The race detector instruments memory accesses and reports conflicting unsynchronised accesses that actually happen while the tests run."
+      }
+    ],
+    "Advanced": [
+      {
+        "key": "go-a-01",
+        "topic": "Slices",
+        "prompt": "What does this code print?\n\n```go\na := make([]int, 3, 10)\nb := append(a, 4)\nc := append(a, 5)\nfmt.Println(b[3], c[3])\n```",
+        "options": [
+          "4 5",
+          "5 5",
+          "4 4",
+          "It panics"
+        ],
+        "correctOption": 1,
+        "explanation": "a has spare capacity, so both appends write into the same backing array at index 3. The second append overwrites the first. Use a full slice expression a[:3:3] or copy to avoid sharing."
+      },
+      {
+        "key": "go-a-02",
+        "topic": "Interfaces",
+        "prompt": "What does this code print?\n\n```go\ntype MyErr struct{}\n\nfunc (*MyErr) Error() string { return \"boom\" }\n\nfunc run() error {\n\tvar e *MyErr = nil\n\treturn e\n}\n\nfunc main() {\n\tfmt.Println(run() == nil)\n}\n```",
+        "options": [
+          "It panics",
+          "true",
+          "false",
+          "It does not compile"
+        ],
+        "correctOption": 2,
+        "explanation": "An interface value is nil only if both its type and value are nil. Here it holds type *MyErr with a nil pointer, so it is not equal to nil. Return a literal nil instead."
+      },
+      {
+        "key": "go-a-03",
+        "topic": "Concurrency",
+        "prompt": "What is a goroutine leak?",
+        "options": [
+          "Starting goroutines in an init function",
+          "A goroutine that exits too early",
+          "A goroutine that uses too much CPU",
+          "A goroutine that blocks forever, for example on a channel nobody will ever use again, so its memory is never freed"
+        ],
+        "correctOption": 3,
+        "explanation": "Blocked goroutines are never garbage-collected. Give every goroutine a way to finish, such as a done channel or a context."
+      },
+      {
+        "key": "go-a-04",
+        "topic": "Concurrency",
+        "prompt": "Why is copying a struct that contains a sync.Mutex a bug?",
+        "options": [
+          "It causes a memory leak",
+          "Mutexes cannot be copied at all and the program does not compile",
+          "Copying locks the mutex",
+          "The copy has its own independent lock state, so the two copies no longer protect the same data; go vet reports it"
+        ],
+        "correctOption": 3,
+        "explanation": "Pass such structs by pointer. The vet check copylocks catches value receivers and assignments that copy locks."
+      },
+      {
+        "key": "go-a-05",
+        "topic": "Concurrency",
+        "prompt": "What does closing a channel do to its receivers?",
+        "options": [
+          "Receives drain the buffered values, then return the zero value with ok == false; sending on it would panic",
+          "Receivers block forever",
+          "Receivers panic",
+          "Buffered values are discarded"
+        ],
+        "correctOption": 0,
+        "explanation": "Closing signals that no more values will come. range over a channel stops once it is closed and drained. Only the sender should close."
+      },
+      {
+        "key": "go-a-06",
+        "topic": "Concurrency",
+        "prompt": "What does this code print?\n\n```go\nch := make(chan int, 2)\nch <- 1\nclose(ch)\na, ok1 := <-ch\nb, ok2 := <-ch\nfmt.Println(a, ok1, b, ok2)\n```",
+        "options": [
+          "1 false 0 false",
+          "1 true 1 false",
+          "1 true 0 false",
+          "It panics"
+        ],
+        "correctOption": 2,
+        "explanation": "The buffered 1 is still delivered after close. Once the buffer is empty, receives return the zero value and ok is false."
+      },
+      {
+        "key": "go-a-07",
+        "topic": "Concurrency",
+        "prompt": "What does this code print?\n\n```go\nch := make(chan int)\ngo func() {\n\tfor i := 1; i <= 3; i++ {\n\t\tch <- i\n\t}\n\tclose(ch)\n}()\nsum := 0\nfor v := range ch {\n\tsum += v\n}\nfmt.Println(sum)\n```",
+        "options": [
+          "3",
+          "6",
+          "0",
+          "It deadlocks"
+        ],
+        "correctOption": 1,
+        "explanation": "range receives until the channel is closed and empty. Without close(ch), the loop would wait forever and the program would deadlock."
+      },
+      {
+        "key": "go-a-08",
+        "topic": "Concurrency",
+        "prompt": "When several cases of a select are ready at the same time, which one runs?",
+        "options": [
+          "The first one in source order",
+          "One chosen uniformly at random",
+          "The last one in source order",
+          "All of them, one after another"
+        ],
+        "correctOption": 1,
+        "explanation": "Random choice prevents starvation of later cases. Do not rely on case order for priority."
+      },
+      {
+        "key": "go-a-09",
+        "topic": "Generics",
+        "prompt": "What does this code print?\n\n```go\nfunc Sum[T int | float64](xs []T) T {\n\tvar s T\n\tfor _, x := range xs {\n\t\ts += x\n\t}\n\treturn s\n}\n\nfunc main() {\n\tfmt.Println(Sum([]float64{1.5, 2.5}), Sum([]int{1, 2}))\n}\n```",
+        "options": [
+          "4 3",
+          "4.0 3",
+          "4 3.0",
+          "It does not compile"
+        ],
+        "correctOption": 0,
+        "explanation": "T is inferred from each argument. The float64 result 4 prints without a decimal point, because Println uses the shortest representation."
+      },
+      {
+        "key": "go-a-10",
+        "topic": "Memory",
+        "prompt": "A Go function returns &x, where x is a local variable. What happens?",
+        "options": [
+          "It does not compile",
+          "It returns a dangling pointer to freed stack memory",
+          "It is safe: escape analysis allocates x on the heap because it outlives the function",
+          "It panics when the caller uses the pointer"
+        ],
+        "correctOption": 2,
+        "explanation": "The compiler decides between stack and heap. go build -gcflags=-m shows which variables escape."
+      },
+      {
+        "key": "go-a-11",
+        "topic": "Memory",
+        "prompt": "A program reads a 100 MB file into a slice and keeps only header := data[:64]. Why can memory stay high?",
+        "options": [
+          "The garbage collector does not run on large objects",
+          "Go never frees slices",
+          "Slicing copies the data twice",
+          "header still references the whole 100 MB backing array, so none of it can be freed"
+        ],
+        "correctOption": 3,
+        "explanation": "A sub-slice keeps the entire backing array alive. Copy the needed bytes into a new slice (for example with bytes.Clone) and drop the original."
+      },
+      {
+        "key": "go-a-12",
+        "topic": "Errors",
+        "prompt": "What does this code print?\n\n```go\nfunc safe() (msg string) {\n\tdefer func() {\n\t\tif r := recover(); r != nil {\n\t\t\tmsg = fmt.Sprint(\"recovered: \", r)\n\t\t}\n\t}()\n\tpanic(\"oops\")\n}\n\nfunc main() {\n\tfmt.Println(safe())\n}\n```",
+        "options": [
+          "The program crashes with panic: oops",
+          "oops",
+          "An empty line",
+          "recovered: oops"
+        ],
+        "correctOption": 3,
+        "explanation": "recover only works inside a deferred function. Because the result is named, the deferred closure can set it after the panic is stopped."
+      },
+      {
+        "key": "go-a-13",
+        "topic": "Methods",
+        "prompt": "What does this code print?\n\n```go\ntype T struct{ n int }\n\nfunc (t T) Get() int { return t.n }\n\nfunc main() {\n\tt := T{1}\n\tf := t.Get\n\tt.n = 2\n\tfmt.Println(f(), t.Get())\n}\n```",
+        "options": [
+          "1 2",
+          "2 2",
+          "1 1",
+          "2 1"
+        ],
+        "correctOption": 0,
+        "explanation": "A method value binds its receiver when it is created. With a value receiver, f holds a copy of t from that moment."
+      },
+      {
+        "key": "go-a-14",
+        "topic": "Maps",
+        "prompt": "Why does this code not compile?\n\n```go\ntype P struct{ n int }\n\nfunc main() {\n\tm := map[string]P{\"a\": {1}}\n\tm[\"a\"].n = 2\n}\n```",
+        "options": [
+          "Map elements are not addressable, so a field of a struct stored in a map cannot be assigned",
+          "Maps cannot hold structs",
+          "The composite literal {1} is invalid",
+          "n is unexported"
+        ],
+        "correctOption": 0,
+        "explanation": "Map entries can move when the map grows, so Go forbids taking their address. Read the struct, change it and store it back, or use map[string]*P."
+      },
+      {
+        "key": "go-a-15",
+        "topic": "Interfaces",
+        "prompt": "Why does this code not compile?\n\n```go\ntype Shape interface{ Area() float64 }\n\ntype Square struct{ s float64 }\n\nfunc (q *Square) Area() float64 { return q.s * q.s }\n\nfunc main() {\n\tvar sh Shape = Square{2}\n\t_ = sh\n}\n```",
+        "options": [
+          "Interfaces cannot have methods returning float64",
+          "Square has no fields named Area",
+          "Area has a pointer receiver, so only *Square (not Square) implements Shape",
+          "var cannot be used with interfaces"
+        ],
+        "correctOption": 2,
+        "explanation": "The method set of Square does not include pointer-receiver methods. var sh Shape = &Square{2} compiles."
+      },
+      {
+        "key": "go-a-16",
+        "topic": "Runtime",
+        "prompt": "By default, how many OS threads may execute Go code at the same time?",
+        "options": [
+          "Exactly one",
+          "GOMAXPROCS, which defaults to the number of available CPUs",
+          "One per goroutine",
+          "Unlimited"
+        ],
+        "correctOption": 1,
+        "explanation": "The scheduler multiplexes many goroutines onto that many threads. Threads blocked in system calls do not count toward the limit."
+      },
+      {
+        "key": "go-a-17",
+        "topic": "Concurrency",
+        "prompt": "What does context.WithTimeout(parent, 2*time.Second) return?",
+        "options": [
+          "A goroutine that sleeps for 2 seconds",
+          "A timer that panics after 2 seconds",
+          "A derived context whose Done channel closes after 2 seconds or when the parent is cancelled, plus a cancel function you should call",
+          "A copy of the parent with no new behaviour"
+        ],
+        "correctOption": 2,
+        "explanation": "Always defer cancel() to release resources early. Functions should watch ctx.Done() and return ctx.Err()."
+      },
+      {
+        "key": "go-a-18",
+        "topic": "Types",
+        "prompt": "Which of these types cannot be used as a map key?",
+        "options": [
+          "[4]byte",
+          "[]byte",
+          "string",
+          "struct{ X int }"
+        ],
+        "correctOption": 1,
+        "explanation": "Map keys must be comparable with ==. Slices, maps and functions are not; arrays and structs of comparable types are."
+      },
+      {
+        "key": "go-a-19",
+        "topic": "Types",
+        "prompt": "What does this code print?\n\n```go\nvar x int8 = 127\nx++\nfmt.Println(x)\n```",
+        "options": [
+          "-128",
+          "128",
+          "127",
+          "It panics with an overflow error"
+        ],
+        "correctOption": 0,
+        "explanation": "Signed integer overflow wraps around in Go and is well defined: 127 + 1 becomes -128 for int8. It never panics."
+      },
+      {
+        "key": "go-a-20",
+        "topic": "Concurrency",
+        "prompt": "Two goroutines increment a shared int without synchronisation. What is the correct fix?",
+        "options": [
+          "Declare the variable with var instead of :=",
+          "Run them with a larger GOMAXPROCS",
+          "Add time.Sleep between increments",
+          "Protect the increment with a sync.Mutex, or use sync/atomic (for example atomic.Int64)"
+        ],
+        "correctOption": 3,
+        "explanation": "counter++ is a read-modify-write, so updates can be lost. Sleeping only hides the race; the race detector would still report it."
+      }
+    ]
+  }
+}

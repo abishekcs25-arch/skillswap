@@ -12,7 +12,7 @@
 //   option: 'text'      stdout must equal this, and it must be the marked answer
 //   expect: 'text'      stdout must equal this (supporting fact, not the key itself)
 //   throws: 'Name'      the program must fail and stderr must mention Name
-//   compileFail: true   the compiler must reject the program
+//   compileFail: true   the compiler must reject the program (or a string its message must contain)
 // Add `option` alongside throws/compileFail to also tie it to the marked answer.
 // lang: python | cpp | go | rust | js | sql (sql runs in node:sqlite; src is the script,
 // stdout is the last statement's rows as "a|b" joined by "; ").
@@ -26,18 +26,40 @@ import { DatabaseSync } from 'node:sqlite'
 const HERE = import.meta.dirname
 const BANK = path.join(HERE, '..', '..', 'supabase', 'seed', 'question-bank')
 const CHECKS = path.join(HERE, 'checks')
-const exe = process.platform === 'win32' ? '.exe' : ''
+const WASI_RUNNER = path.join(HERE, 'run-wasi.mjs')
 
 function works(cmd, args) {
   const r = spawnSync(cmd, args, { encoding: 'utf8' })
   return r.status === 0 ? (r.stdout + r.stderr).trim() : null
 }
+/** First command that runs, trying the name on PATH and then standard install locations. */
+function findTool(name, args, extraPaths = []) {
+  const home = os.homedir()
+  const local = process.env.LOCALAPPDATA ?? ''
+  const candidates = [name, ...extraPaths.map((p) => p.replace('~', home).replace('%LOCALAPPDATA%', local))]
+  return candidates.find((c) => works(c, args) !== null) ?? null
+}
+
+// Compiled languages are built to WebAssembly (WASI) and run inside Node's
+// sandbox, so no native executable is ever produced or launched.
 const pythonCmd = ['python3', 'python', 'py'].find((c) => /^Python 3/.test(works(c, ['--version']) ?? ''))
+const goCmd = findTool('go', ['version'], ['C:/Program Files/Go/bin/go.exe', '/usr/local/go/bin/go'])
+const rustcCmd = findTool('rustc', ['--version'], ['~/.cargo/bin/rustc', '~/.cargo/bin/rustc.exe'])
+const rustWasm = rustcCmd && works(rustcCmd, ['--print', 'sysroot']) !== null &&
+  fs.existsSync(path.join(works(rustcCmd, ['--print', 'sysroot']), 'lib', 'rustlib', 'wasm32-wasip1'))
+/** winget installs Zig as a portable package without always adding a PATH link. */
+function wingetZig() {
+  const root = path.join(process.env.LOCALAPPDATA ?? '', 'Microsoft', 'WinGet', 'Packages')
+  if (!fs.existsSync(root)) return []
+  return fs.readdirSync(root).filter((d) => d.startsWith('zig.zig_')).flatMap((d) =>
+    fs.readdirSync(path.join(root, d)).map((sub) => path.join(root, d, sub, 'zig.exe')))
+}
+const zigCmd = findTool('zig', ['version'], ['%LOCALAPPDATA%/Microsoft/WinGet/Links/zig.exe', ...wingetZig()])
 const have = {
   python: Boolean(pythonCmd),
-  cpp: Boolean(works('g++', ['--version'])),
-  go: Boolean(works('go', ['version'])),
-  rust: Boolean(works('rustc', ['--version'])),
+  cpp: Boolean(zigCmd),
+  go: Boolean(goCmd),
+  rust: Boolean(rustWasm),
   js: true,
   sql: true,
 }
@@ -69,10 +91,11 @@ function execute(check, dir) {
     fs.writeFileSync(file, check.src)
     return file
   }
-  const compileThenRun = (compile, binary) => {
-    const c = spawnSync(compile[0], compile.slice(1), opts)
-    if (c.status !== 0) return { compiled: false, status: c.status, stdout: '', stderr: c.stderr + c.stdout }
-    const r = spawnSync(binary, [], opts)
+  const wasm = path.join(dir, 'main.wasm')
+  const compileThenRun = (compile, env) => {
+    const c = spawnSync(compile[0], compile.slice(1), { ...opts, timeout: 180000, env: { ...process.env, ...env } })
+    if (c.status !== 0) return { compiled: false, status: c.status, stdout: '', stderr: (c.stderr ?? '') + (c.stdout ?? '') }
+    const r = spawnSync(process.execPath, ['--disable-warning=ExperimentalWarning', WASI_RUNNER, wasm], opts)
     return { compiled: true, status: r.status, stdout: r.stdout ?? '', stderr: r.stderr ?? '' }
   }
   switch (check.lang) {
@@ -86,13 +109,16 @@ function execute(check, dir) {
       return { compiled: !/SyntaxError/.test(r.stderr), status: r.status, stdout: r.stdout, stderr: r.stderr }
     }
     case 'cpp':
-      return compileThenRun(['g++', '-std=c++20', '-O0', '-w', write('main.cpp'), '-o', path.join(dir, 'main' + exe)], path.join(dir, 'main' + exe))
+      // WASI's C++ runtime has no exception unwinding, so programs that throw cannot run here.
+      return compileThenRun([zigCmd, 'c++', '-target', 'wasm32-wasi', '-std=c++20', '-O0', '-w', '-fno-exceptions', write('main.cpp'), '-o', wasm])
     case 'go': {
       write('main.go')
-      return compileThenRun(['go', 'build', '-o', path.join(dir, 'main' + exe), 'main.go'], path.join(dir, 'main' + exe))
+      // Pin the language version so semantics such as per-iteration loop variables are fixed.
+      fs.writeFileSync(path.join(dir, 'go.mod'), 'module main\n\ngo 1.23\n')
+      return compileThenRun([goCmd, 'build', '-o', wasm, 'main.go'], { GOOS: 'wasip1', GOARCH: 'wasm', GOFLAGS: '' })
     }
     case 'rust':
-      return compileThenRun(['rustc', '--edition', '2021', '-A', 'warnings', write('main.rs'), '-o', path.join(dir, 'main' + exe)], path.join(dir, 'main' + exe))
+      return compileThenRun([rustcCmd, '--edition', '2021', '--target', 'wasm32-wasip1', '-A', 'warnings', write('main.rs'), '-o', wasm])
     case 'sql':
       return { compiled: true, ...runSql(check.src) }
     default:
@@ -135,8 +161,12 @@ for (const file of files) {
     let ok
     let detail
     if (check.compileFail) {
-      ok = !r.compiled
-      detail = ok ? 'rejected by the compiler, as expected' : 'COMPILED but should not'
+      // compileFail may be a string the compiler's message must contain, proving the reason.
+      const reason = typeof check.compileFail === 'string' ? check.compileFail : null
+      ok = !r.compiled && (!reason || r.stderr.includes(reason))
+      detail = r.compiled ? 'COMPILED but should not'
+        : ok ? `rejected by the compiler${reason ? `: ${reason}` : ''}`
+        : `rejected for another reason: ${r.stderr.trim().split('\n').slice(0, 2).join(' / ')}`
     } else if (!r.compiled) {
       ok = false
       detail = 'does not compile: ' + r.stderr.trim().split('\n').slice(-3).join(' / ')
