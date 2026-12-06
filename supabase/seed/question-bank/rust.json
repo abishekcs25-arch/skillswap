@@ -1,0 +1,791 @@
+{
+  "skillId": "rust",
+  "levels": {
+    "Beginner": [
+      {
+        "key": "rust-b-01",
+        "topic": "Variables",
+        "prompt": "What happens when this code is compiled?\n\n```rust\nlet x = 5;\nx = 6;\nprintln!(\"{}\", x);\n```",
+        "options": [
+          "It prints 6",
+          "It does not compile, because variables are immutable unless declared with let mut",
+          "It prints 5",
+          "It panics at runtime"
+        ],
+        "correctOption": 1,
+        "explanation": "Rust variables are immutable by default. Writing let mut x = 5; makes the assignment legal."
+      },
+      {
+        "key": "rust-b-02",
+        "topic": "Variables",
+        "prompt": "What does this code print?\n\n```rust\nlet x = 5;\nlet x = x + 1;\n{\n    let x = x * 2;\n    print!(\"{} \", x);\n}\nprint!(\"{}\", x);\n```",
+        "options": [
+          "12 6",
+          "12 12",
+          "6 6",
+          "It does not compile because x is declared twice"
+        ],
+        "correctOption": 0,
+        "explanation": "Each let creates a new variable that shadows the previous one. The inner x only exists inside the braces, so the outer x is still 6 afterwards."
+      },
+      {
+        "key": "rust-b-03",
+        "topic": "Ownership",
+        "prompt": "What happens when this code is compiled?\n\n```rust\nlet s1 = String::from(\"hi\");\nlet s2 = s1;\nprintln!(\"{}\", s1);\n```",
+        "options": [
+          "It prints an empty line",
+          "It prints hi",
+          "It does not compile: s1 was moved into s2 and can no longer be used",
+          "It panics because s1 is null"
+        ],
+        "correctOption": 2,
+        "explanation": "A String owns heap memory, so assignment moves ownership instead of copying. Only one owner may free the memory. Use s1.clone() for a real copy."
+      },
+      {
+        "key": "rust-b-04",
+        "topic": "Ownership",
+        "prompt": "What does this code print?\n\n```rust\nlet a = 5;\nlet b = a;\nprintln!(\"{} {}\", a, b);\n```",
+        "options": [
+          "5 0",
+          "It does not compile because a was moved",
+          "0 5",
+          "5 5"
+        ],
+        "correctOption": 3,
+        "explanation": "i32 implements the Copy trait, so assignment copies the value and a stays usable. Simple scalar types are Copy; String and Vec are not."
+      },
+      {
+        "key": "rust-b-05",
+        "topic": "Borrowing",
+        "prompt": "What does &s create when s is a String?",
+        "options": [
+          "A new owner of the string",
+          "A copy of the string",
+          "A raw pointer that may be null",
+          "A reference that borrows s without taking ownership"
+        ],
+        "correctOption": 3,
+        "explanation": "Borrowing lets a function read the value while the caller keeps ownership. The compiler guarantees the reference never outlives s."
+      },
+      {
+        "key": "rust-b-06",
+        "topic": "Borrowing",
+        "prompt": "Which rule does the borrow checker enforce for a value at any given time?",
+        "options": [
+          "Either one mutable reference or any number of immutable references, but not both",
+          "Any number of mutable references",
+          "Only one reference of any kind",
+          "References are not checked at compile time"
+        ],
+        "correctOption": 0,
+        "explanation": "This rule prevents data races and iterator invalidation at compile time, without a garbage collector."
+      },
+      {
+        "key": "rust-b-07",
+        "topic": "Option",
+        "prompt": "What does the type Option<T> represent?",
+        "options": [
+          "An optional function argument",
+          "A value that may be an error",
+          "A value that is either Some(T) or None, used instead of null",
+          "A pointer that may dangle"
+        ],
+        "correctOption": 2,
+        "explanation": "Rust has no null. The compiler forces you to handle the None case, for example with match, if let or unwrap_or."
+      },
+      {
+        "key": "rust-b-08",
+        "topic": "Pattern Matching",
+        "prompt": "A match on an enum does not handle one of the enum's variants and has no _ arm. What happens?",
+        "options": [
+          "It does not compile, because match must be exhaustive",
+          "The missing variant is ignored at runtime",
+          "It panics when that variant appears",
+          "It compiles with a warning"
+        ],
+        "correctOption": 0,
+        "explanation": "Exhaustiveness checking means adding a new variant later shows you every match that needs updating."
+      },
+      {
+        "key": "rust-b-09",
+        "topic": "Iterators",
+        "prompt": "What does this code print?\n\n```rust\nlet v = vec![1, 2, 3];\nlet total: i32 = v.iter().sum();\nprintln!(\"{}\", total);\n```",
+        "options": [
+          "3",
+          "[1, 2, 3]",
+          "6",
+          "It does not compile"
+        ],
+        "correctOption": 2,
+        "explanation": "iter() yields references to each element, and sum adds them up. The type annotation tells sum which type to produce."
+      },
+      {
+        "key": "rust-b-10",
+        "topic": "Structs",
+        "prompt": "What does this program print?\n\n```rust\nstruct Point {\n    x: i32,\n    y: i32,\n}\n\nfn main() {\n    let p = Point { x: 1, y: 2 };\n    println!(\"{}\", p.x + p.y);\n}\n```",
+        "options": [
+          "It does not compile",
+          "12",
+          "Point { x: 1, y: 2 }",
+          "3"
+        ],
+        "correctOption": 3,
+        "explanation": "Struct fields are read with dot notation. p.x + p.y is 1 + 2."
+      },
+      {
+        "key": "rust-b-11",
+        "topic": "Strings",
+        "prompt": "What is the difference between String and &str?",
+        "options": [
+          "String is for ASCII only and &str is for Unicode",
+          "They are two names for the same type",
+          "&str can grow but String cannot",
+          "String is an owned, growable string on the heap; &str is a borrowed view of string data"
+        ],
+        "correctOption": 3,
+        "explanation": "String literals are &str pointing into the program binary. Functions that only read text usually take &str, which accepts both."
+      },
+      {
+        "key": "rust-b-12",
+        "topic": "Formatting",
+        "prompt": "What does this code print?\n\n```rust\nlet v = vec![1, 2];\nprintln!(\"{:?}\", v);\n```",
+        "options": [
+          "1 2",
+          "[1, 2]",
+          "{1, 2}",
+          "It does not compile because Vec has no Display"
+        ],
+        "correctOption": 1,
+        "explanation": "{:?} uses the Debug trait, which Vec implements. {} would need Display, which Vec does not implement."
+      },
+      {
+        "key": "rust-b-13",
+        "topic": "Loops",
+        "prompt": "What does this code print?\n\n```rust\nlet mut n = 0;\nlet r = loop {\n    n += 1;\n    if n == 3 {\n        break n * 10;\n    }\n};\nprintln!(\"{}\", r);\n```",
+        "options": [
+          "10",
+          "3",
+          "30",
+          "It does not compile because loop has no value"
+        ],
+        "correctOption": 2,
+        "explanation": "loop is an expression, and break can return a value from it. The loop stops when n is 3 and returns 30."
+      },
+      {
+        "key": "rust-b-14",
+        "topic": "Control Flow",
+        "prompt": "What does this code print?\n\n```rust\nlet x = if 3 > 2 { \"yes\" } else { \"no\" };\nprintln!(\"{}\", x);\n```",
+        "options": [
+          "It does not compile",
+          "no",
+          "true",
+          "yes"
+        ],
+        "correctOption": 3,
+        "explanation": "if is an expression in Rust, so its result can be assigned. Both branches must have the same type."
+      },
+      {
+        "key": "rust-b-15",
+        "topic": "Loops",
+        "prompt": "What does this code print?\n\n```rust\nfor i in 1..4 {\n    print!(\"{}\", i);\n}\n```",
+        "options": [
+          "123",
+          "1234",
+          "0123",
+          "234"
+        ],
+        "correctOption": 0,
+        "explanation": "a..b is a half-open range that excludes b. Use 1..=4 to include 4."
+      },
+      {
+        "key": "rust-b-16",
+        "topic": "Tooling",
+        "prompt": "What is Cargo used for in Rust?",
+        "options": [
+          "The Rust compiler",
+          "Rust's build tool and package manager",
+          "A Rust web framework",
+          "Rust's garbage collector"
+        ],
+        "correctOption": 1,
+        "explanation": "cargo build, cargo run and cargo test drive rustc, and Cargo.toml lists dependencies (crates) downloaded from crates.io."
+      },
+      {
+        "key": "rust-b-17",
+        "topic": "Integers",
+        "prompt": "In a debug build, what happens when this program runs?\n\n```rust\nfn add_one(x: u8) -> u8 {\n    x + 1\n}\n\nfn main() {\n    println!(\"{}\", add_one(255));\n}\n```",
+        "options": [
+          "It prints 0",
+          "It panics with \"attempt to add with overflow\"",
+          "It prints 256",
+          "It prints 255"
+        ],
+        "correctOption": 1,
+        "explanation": "Debug builds check integer overflow and panic. Release builds wrap to 0 by default. Use wrapping_add, checked_add or saturating_add to choose the behaviour explicitly."
+      },
+      {
+        "key": "rust-b-18",
+        "topic": "Functions",
+        "prompt": "What does this program print?\n\n```rust\nfn sq(x: i32) -> i32 {\n    x * x\n}\n\nfn main() {\n    println!(\"{}\", sq(4));\n}\n```",
+        "options": [
+          "8",
+          "16",
+          "()",
+          "It does not compile because there is no return statement"
+        ],
+        "correctOption": 1,
+        "explanation": "The last expression in a block, written without a semicolon, is its value. Adding a semicolon would turn it into a statement returning ()."
+      },
+      {
+        "key": "rust-b-19",
+        "topic": "Collections",
+        "prompt": "What does this code print?\n\n```rust\nlet mut v = Vec::new();\nv.push(1);\nv.push(2);\nprintln!(\"{}\", v.len());\n```",
+        "options": [
+          "1",
+          "0",
+          "2",
+          "It does not compile because the element type is unknown"
+        ],
+        "correctOption": 2,
+        "explanation": "The compiler infers Vec<i32> from the pushes. let mut is needed because push changes the vector."
+      },
+      {
+        "key": "rust-b-20",
+        "topic": "Errors",
+        "prompt": "What does the ? operator do when applied to a Result?",
+        "options": [
+          "Returns the error from the current function if it is Err, otherwise gives the Ok value",
+          "Ignores the error",
+          "Panics if it is Err",
+          "Converts the Result into an Option"
+        ],
+        "correctOption": 0,
+        "explanation": "? keeps error handling short while staying explicit. The function must itself return a compatible Result (or Option)."
+      }
+    ],
+    "Intermediate": [
+      {
+        "key": "rust-i-01",
+        "topic": "Lifetimes",
+        "prompt": "Why does this function signature not compile?\n\n```rust\nfn longest(a: &str, b: &str) -> &str {\n    if a.len() > b.len() { a } else { b }\n}\n```",
+        "options": [
+          "if cannot return references",
+          "Functions cannot return references",
+          "str has no len method",
+          "The compiler cannot tell which input the returned reference borrows from, so it needs a lifetime parameter"
+        ],
+        "correctOption": 3,
+        "explanation": "Writing fn longest<'a>(a: &'a str, b: &'a str) -> &'a str says the result lives as long as both inputs."
+      },
+      {
+        "key": "rust-i-02",
+        "topic": "Borrowing",
+        "prompt": "Why does this code not compile?\n\n```rust\nlet mut v = vec![1, 2, 3];\nlet first = &v[0];\nv.push(4);\nprintln!(\"{}\", first);\n```",
+        "options": [
+          "push is not defined for Vec",
+          "v[0] cannot be borrowed",
+          "v is borrowed immutably by first, so it cannot be borrowed mutably by push while first is still used",
+          "println! cannot print references"
+        ],
+        "correctOption": 2,
+        "explanation": "push might reallocate the vector and leave first pointing at freed memory. The borrow checker rules out this bug at compile time."
+      },
+      {
+        "key": "rust-i-03",
+        "topic": "Traits",
+        "prompt": "What is a trait in Rust?",
+        "options": [
+          "A set of methods that types can implement, similar to an interface",
+          "A kind of struct",
+          "A macro",
+          "A runtime type check"
+        ],
+        "correctOption": 0,
+        "explanation": "Traits define shared behaviour. They are used as generic bounds (static dispatch) or as dyn Trait objects (dynamic dispatch)."
+      },
+      {
+        "key": "rust-i-04",
+        "topic": "Traits",
+        "prompt": "What does this program print?\n\n```rust\ntrait Greet {\n    fn name(&self) -> String;\n    fn hello(&self) -> String {\n        format!(\"Hello, {}\", self.name())\n    }\n}\n\nstruct P;\n\nimpl Greet for P {\n    fn name(&self) -> String {\n        \"Asha\".to_string()\n    }\n}\n\nfn main() {\n    println!(\"{}\", P.hello());\n}\n```",
+        "options": [
+          "Asha",
+          "Hello, ",
+          "Hello, Asha",
+          "It does not compile because hello is not implemented for P"
+        ],
+        "correctOption": 2,
+        "explanation": "Traits can provide default method bodies. P only implements name, and the default hello calls it."
+      },
+      {
+        "key": "rust-i-05",
+        "topic": "Iterators",
+        "prompt": "What does this code print?\n\n```rust\nlet v: Vec<i32> = (1..=5).filter(|x| x % 2 == 1).map(|x| x * x).collect();\nprintln!(\"{:?}\", v);\n```",
+        "options": [
+          "[1, 4, 9, 16, 25]",
+          "[1, 9, 25]",
+          "[4, 16]",
+          "[1, 3, 5]"
+        ],
+        "correctOption": 1,
+        "explanation": "filter keeps 1, 3 and 5, map squares them, and collect builds the Vec."
+      },
+      {
+        "key": "rust-i-06",
+        "topic": "Iterators",
+        "prompt": "What does this code print?\n\n```rust\nlet v = vec![1, 2, 3];\nv.iter().map(|x| println!(\"{}\", x));\n```",
+        "options": [
+          "It does not compile",
+          "1 2 3 on separate lines",
+          "[(), (), ()]",
+          "Nothing, because iterator adapters are lazy and nothing consumes this one"
+        ],
+        "correctOption": 3,
+        "explanation": "map only builds a new iterator. Work happens when something consumes it, such as for, collect or for_each. The compiler warns that the iterator is unused."
+      },
+      {
+        "key": "rust-i-07",
+        "topic": "Enums",
+        "prompt": "What does this program print?\n\n```rust\nenum Shape {\n    Circle(f64),\n    Rect(f64, f64),\n}\n\nfn area(s: &Shape) -> f64 {\n    match s {\n        Shape::Circle(r) => 3.0 * r * r,\n        Shape::Rect(w, h) => w * h,\n    }\n}\n\nfn main() {\n    println!(\"{}\", area(&Shape::Rect(2.0, 3.5)));\n}\n```",
+        "options": [
+          "7.0",
+          "7",
+          "5.5",
+          "It does not compile"
+        ],
+        "correctOption": 1,
+        "explanation": "match destructures the variant's data. Display prints a whole f64 without a decimal part, so 7.0 prints as 7; {:?} would print 7.0."
+      },
+      {
+        "key": "rust-i-08",
+        "topic": "Ownership",
+        "prompt": "What does this code print?\n\n```rust\nlet a = String::from(\"x\");\nlet b = a.clone();\nprintln!(\"{}{}\", a, b);\n```",
+        "options": [
+          "x",
+          "xx",
+          "It does not compile because a was moved",
+          "It panics"
+        ],
+        "correctOption": 1,
+        "explanation": "clone makes a deep copy, so a and b each own their own String."
+      },
+      {
+        "key": "rust-i-09",
+        "topic": "Collections",
+        "prompt": "What does this code print?\n\n```rust\nuse std::collections::HashMap;\n\nlet mut m = HashMap::new();\nfor w in \"a b a c a\".split(' ') {\n    *m.entry(w).or_insert(0) += 1;\n}\nprintln!(\"{}\", m[\"a\"]);\n```",
+        "options": [
+          "It panics because \"a\" is missing",
+          "1",
+          "5",
+          "3"
+        ],
+        "correctOption": 3,
+        "explanation": "entry(w).or_insert(0) returns a mutable reference to the count, inserting 0 the first time a word appears."
+      },
+      {
+        "key": "rust-i-10",
+        "topic": "Errors",
+        "prompt": "What does this program print?\n\n```rust\nfn parse(s: &str) -> Result<i32, std::num::ParseIntError> {\n    let n: i32 = s.parse()?;\n    Ok(n * 2)\n}\n\nfn main() {\n    println!(\"{:?} {}\", parse(\"21\"), parse(\"x\").is_err());\n}\n```",
+        "options": [
+          "It panics on \"x\"",
+          "42 true",
+          "Ok(42) false",
+          "Ok(42) true"
+        ],
+        "correctOption": 3,
+        "explanation": "For \"x\", parse fails and ? returns the Err straight away. For \"21\" the function returns Ok(42), which Debug prints as Ok(42)."
+      },
+      {
+        "key": "rust-i-11",
+        "topic": "Smart Pointers",
+        "prompt": "What is Rc<T> for?",
+        "options": [
+          "Making a value mutable",
+          "Sharing a value across threads",
+          "Letting several owners share one value in single-threaded code, using reference counting",
+          "Allocating on the stack"
+        ],
+        "correctOption": 2,
+        "explanation": "Rc::clone increments a count, and the value is dropped when the count reaches zero. Arc is the thread-safe version."
+      },
+      {
+        "key": "rust-i-12",
+        "topic": "Smart Pointers",
+        "prompt": "What does RefCell<T> provide?",
+        "options": [
+          "A way to skip the borrow rules entirely",
+          "Thread-safe locking",
+          "Compile-time reference counting",
+          "Interior mutability: changing data behind a shared reference, with the borrow rules checked at runtime"
+        ],
+        "correctOption": 3,
+        "explanation": "Breaking the borrow rules through a RefCell causes a panic instead of a compile error. It is often combined with Rc as Rc<RefCell<T>>."
+      },
+      {
+        "key": "rust-i-13",
+        "topic": "Smart Pointers",
+        "prompt": "Why does this type definition not compile?\n\n```rust\nenum List {\n    Cons(i32, List),\n    Nil,\n}\n```",
+        "options": [
+          "The type would have infinite size; storing the inner List in a Box gives it a fixed size",
+          "Enums cannot contain i32",
+          "Enums cannot refer to themselves at all",
+          "Nil is a reserved word"
+        ],
+        "correctOption": 0,
+        "explanation": "The compiler must know every type's size. Box<List> is just a pointer, so Cons(i32, Box<List>) has a known size."
+      },
+      {
+        "key": "rust-i-14",
+        "topic": "Slices",
+        "prompt": "What does this code print?\n\n```rust\nlet s = String::from(\"hello world\");\nlet w = &s[0..5];\nprintln!(\"{}\", w);\n```",
+        "options": [
+          "world",
+          "hello w",
+          "hello",
+          "h"
+        ],
+        "correctOption": 2,
+        "explanation": "A string slice borrows part of the string by byte range; 0..5 covers bytes 0 to 4."
+      },
+      {
+        "key": "rust-i-15",
+        "topic": "Option",
+        "prompt": "What does this code print?\n\n```rust\nlet x: Option<i32> = None;\nprintln!(\"{}\", x.map(|v| v * 2).unwrap_or(-1));\n```",
+        "options": [
+          "0",
+          "-1",
+          "None",
+          "It panics"
+        ],
+        "correctOption": 1,
+        "explanation": "map does nothing to None, and unwrap_or supplies the fallback value."
+      },
+      {
+        "key": "rust-i-16",
+        "topic": "Traits",
+        "prompt": "What happens when you write println!(\"{}\", p) for a struct that only has #[derive(Debug)]?",
+        "options": [
+          "It does not compile, because {} needs the Display trait",
+          "It prints the struct's fields",
+          "It prints the type name",
+          "It panics at runtime"
+        ],
+        "correctOption": 0,
+        "explanation": "Display is meant for user-facing output and is never derived; implement fmt::Display yourself. Use {:?} for Debug output."
+      },
+      {
+        "key": "rust-i-17",
+        "topic": "Closures",
+        "prompt": "What does this code print?\n\n```rust\nlet mut count = 0;\nlet mut inc = || count += 1;\ninc();\ninc();\nprintln!(\"{}\", count);\n```",
+        "options": [
+          "2",
+          "0",
+          "1",
+          "It does not compile"
+        ],
+        "correctOption": 0,
+        "explanation": "The closure mutably borrows count, which makes it FnMut. The borrow ends after the last call, so count can be read again."
+      },
+      {
+        "key": "rust-i-18",
+        "topic": "Pattern Matching",
+        "prompt": "What does this code print?\n\n```rust\nlet n = 7;\nlet s = match n {\n    x if x < 0 => \"negative\",\n    0 => \"zero\",\n    x if x % 2 == 0 => \"even\",\n    _ => \"odd\",\n};\nprintln!(\"{}\", s);\n```",
+        "options": [
+          "even",
+          "odd",
+          "negative",
+          "It does not compile"
+        ],
+        "correctOption": 1,
+        "explanation": "Arms are tried from top to bottom, and match guards (if ...) add extra conditions. 7 fails the first three arms."
+      },
+      {
+        "key": "rust-i-19",
+        "topic": "Generics",
+        "prompt": "What does this program print?\n\n```rust\nfn largest<T: PartialOrd + Copy>(xs: &[T]) -> T {\n    let mut best = xs[0];\n    for &x in xs {\n        if x > best {\n            best = x;\n        }\n    }\n    best\n}\n\nfn main() {\n    println!(\"{} {}\", largest(&[3, 9, 2]), largest(&['a', 'z', 'q']));\n}\n```",
+        "options": [
+          "9 z",
+          "3 a",
+          "9 q",
+          "It does not compile"
+        ],
+        "correctOption": 0,
+        "explanation": "The trait bounds allow comparison (PartialOrd) and copying values out of the slice (Copy). The function is compiled separately for i32 and char."
+      },
+      {
+        "key": "rust-i-20",
+        "topic": "Modules",
+        "prompt": "By default, what is the visibility of a function declared inside a Rust module?",
+        "options": [
+          "Public inside the crate only",
+          "Public everywhere",
+          "Private to that module (and its children), unless marked pub",
+          "Visible only in the same file"
+        ],
+        "correctOption": 2,
+        "explanation": "Rust is private by default. pub makes an item public, and pub(crate) limits it to the current crate."
+      }
+    ],
+    "Advanced": [
+      {
+        "key": "rust-a-01",
+        "topic": "Concurrency",
+        "prompt": "Why does this code not compile?\n\n```rust\nuse std::rc::Rc;\nuse std::thread;\n\nfn main() {\n    let data = Rc::new(5);\n    let d = Rc::clone(&data);\n    thread::spawn(move || println!(\"{}\", d)).join().unwrap();\n}\n```",
+        "options": [
+          "move closures cannot print",
+          "Closures cannot capture Rc",
+          "Rc is not Send, because its reference count is not updated atomically; use Arc instead",
+          "thread::spawn needs an unsafe block"
+        ],
+        "correctOption": 2,
+        "explanation": "Send and Sync are marker traits the compiler checks. Arc uses atomic counts, so it can be shared across threads."
+      },
+      {
+        "key": "rust-a-02",
+        "topic": "Concurrency",
+        "prompt": "Ten threads each lock an Arc<Mutex<i32>> starting at 0 and add 1. After all threads are joined, what is the value?",
+        "options": [
+          "0",
+          "Anything from 1 to 10, because of races",
+          "10",
+          "It does not compile, because i32 cannot be in a Mutex"
+        ],
+        "correctOption": 2,
+        "explanation": "Mutex makes each increment exclusive, and joining waits for all threads. Rust's type system makes it impossible to touch the data without holding the lock."
+      },
+      {
+        "key": "rust-a-03",
+        "topic": "Lifetimes",
+        "prompt": "Why does fn first_word(s: &str) -> &str compile without any lifetime annotations?",
+        "options": [
+          "References returned from functions are always 'static",
+          "Lifetime elision: with exactly one input reference, the output reference is given the same lifetime",
+          "The compiler skips lifetime checks for &str",
+          "It copies the string"
+        ],
+        "correctOption": 1,
+        "explanation": "The elision rules cover the common cases. Annotations are needed only when the compiler cannot work out which input the output borrows from."
+      },
+      {
+        "key": "rust-a-04",
+        "topic": "Drop",
+        "prompt": "What does this program print?\n\n```rust\nstruct D(&'static str);\n\nimpl Drop for D {\n    fn drop(&mut self) {\n        print!(\"{}\", self.0);\n    }\n}\n\nfn main() {\n    let _a = D(\"a\");\n    let _b = D(\"b\");\n}\n```",
+        "options": [
+          "ab",
+          "ba",
+          "a",
+          "Nothing"
+        ],
+        "correctOption": 1,
+        "explanation": "Local variables are dropped in reverse order of declaration, like a stack."
+      },
+      {
+        "key": "rust-a-05",
+        "topic": "Drop",
+        "prompt": "What does this program print?\n\n```rust\nstruct D(&'static str);\n\nimpl Drop for D {\n    fn drop(&mut self) {\n        print!(\"{}\", self.0);\n    }\n}\n\nfn main() {\n    let _ = D(\"1\");\n    let _x = D(\"2\");\n    print!(\"3\");\n}\n```",
+        "options": [
+          "321",
+          "312",
+          "132",
+          "123"
+        ],
+        "correctOption": 2,
+        "explanation": "let _ = binds nothing, so the value is dropped immediately. _x is a real variable that lives until the end of main."
+      },
+      {
+        "key": "rust-a-06",
+        "topic": "Smart Pointers",
+        "prompt": "What happens when this code runs?\n\n```rust\nuse std::cell::RefCell;\n\nfn main() {\n    let c = RefCell::new(1);\n    let _a = c.borrow_mut();\n    let _b = c.borrow_mut();\n}\n```",
+        "options": [
+          "It deadlocks",
+          "It does not compile",
+          "It runs and prints nothing",
+          "It compiles, but panics at runtime because the value is already mutably borrowed"
+        ],
+        "correctOption": 3,
+        "explanation": "RefCell moves the borrow check to runtime. Two live mutable borrows break the rule, so the second borrow_mut panics. try_borrow_mut returns an error instead."
+      },
+      {
+        "key": "rust-a-07",
+        "topic": "Traits",
+        "prompt": "How does calling a method on Box<dyn Shape> differ from calling it on a generic T: Shape?",
+        "options": [
+          "dyn Shape uses dynamic dispatch through a vtable; the generic version is monomorphised and dispatched statically",
+          "They compile to identical code",
+          "Generics use a vtable and dyn uses static dispatch",
+          "dyn Shape is checked at runtime for type errors"
+        ],
+        "correctOption": 0,
+        "explanation": "Generics generate a copy per type (fast, larger binaries). Trait objects allow different concrete types in one collection at the cost of an indirect call."
+      },
+      {
+        "key": "rust-a-08",
+        "topic": "Traits",
+        "prompt": "Why can Clone not be used as a trait object, as in Box<dyn Clone>?",
+        "options": [
+          "clone returns Self, whose size is unknown behind dyn, so the trait is not dyn compatible (object safe)",
+          "Clone has no methods",
+          "Box cannot hold traits",
+          "Clone is only for Copy types"
+        ],
+        "correctOption": 0,
+        "explanation": "A trait object erases the concrete type, so methods that return Self or are generic cannot be called through it."
+      },
+      {
+        "key": "rust-a-09",
+        "topic": "Iterators",
+        "prompt": "What does this program print?\n\n```rust\nstruct Countdown(u32);\n\nimpl Iterator for Countdown {\n    type Item = u32;\n    fn next(&mut self) -> Option<u32> {\n        if self.0 == 0 {\n            None\n        } else {\n            self.0 -= 1;\n            Some(self.0 + 1)\n        }\n    }\n}\n\nfn main() {\n    let v: Vec<u32> = Countdown(3).collect();\n    println!(\"{:?}\", v);\n}\n```",
+        "options": [
+          "[3, 2, 1, 0]",
+          "[2, 1, 0]",
+          "[3, 2, 1]",
+          "[1, 2, 3]"
+        ],
+        "correctOption": 2,
+        "explanation": "Implementing next is enough to get every iterator method, including collect. Returning None ends the iteration."
+      },
+      {
+        "key": "rust-a-10",
+        "topic": "Generics",
+        "prompt": "What does monomorphisation mean in Rust?",
+        "options": [
+          "Only one type can be used with each generic function",
+          "Generic types are checked at runtime",
+          "Generics are converted to trait objects",
+          "The compiler generates a separate copy of a generic function for each concrete type it is used with"
+        ],
+        "correctOption": 3,
+        "explanation": "This makes generics a zero-cost abstraction: no runtime dispatch, at the cost of longer compile times and larger binaries."
+      },
+      {
+        "key": "rust-a-11",
+        "topic": "Unsafe",
+        "prompt": "What does an unsafe block allow?",
+        "options": [
+          "A few extra operations, such as dereferencing raw pointers and calling unsafe functions; the borrow checker still applies to references",
+          "Turning off the borrow checker for the whole block",
+          "Skipping type checking",
+          "Ignoring panics"
+        ],
+        "correctOption": 0,
+        "explanation": "unsafe means the programmer guarantees invariants the compiler cannot check. Safe abstractions like Vec are built on small, carefully reviewed unsafe blocks."
+      },
+      {
+        "key": "rust-a-12",
+        "topic": "Concurrency",
+        "prompt": "Why does this code not compile?\n\n```rust\nuse std::thread;\n\nfn main() {\n    let v = vec![1, 2, 3];\n    let h = thread::spawn(|| println!(\"{:?}\", v));\n    h.join().unwrap();\n}\n```",
+        "options": [
+          "join must be called before spawn",
+          "Vec cannot be printed from threads",
+          "The closure borrows v, but the thread may outlive main's stack frame; adding move transfers ownership into the thread",
+          "thread::spawn takes no arguments"
+        ],
+        "correctOption": 2,
+        "explanation": "thread::spawn requires a 'static closure. move makes the closure own v. std::thread::scope allows borrowing when threads are guaranteed to end first."
+      },
+      {
+        "key": "rust-a-13",
+        "topic": "Traits",
+        "prompt": "What does fn evens() -> impl Iterator<Item = u32> mean?",
+        "options": [
+          "The return type is checked at runtime",
+          "It returns a Box<dyn Iterator>",
+          "It can return a different iterator type on each call",
+          "The function returns one concrete type that implements Iterator, without naming that type to the caller"
+        ],
+        "correctOption": 3,
+        "explanation": "impl Trait in return position hides complex types such as closures and iterator chains, while keeping static dispatch."
+      },
+      {
+        "key": "rust-a-14",
+        "topic": "Integers",
+        "prompt": "What does this code print?\n\n```rust\nprintln!(\"{:?} {} {}\",\n    250u8.checked_add(10),\n    250u8.wrapping_add(10),\n    250u8.saturating_add(10));\n```",
+        "options": [
+          "None 4 4",
+          "None 260 255",
+          "Some(4) 4 255",
+          "None 4 255"
+        ],
+        "correctOption": 3,
+        "explanation": "checked_add returns None on overflow, wrapping_add wraps modulo 256 (260 - 256 = 4), and saturating_add clamps to the maximum, 255."
+      },
+      {
+        "key": "rust-a-15",
+        "topic": "Types",
+        "prompt": "Why can you not write let s: str = ...; for a local variable?",
+        "options": [
+          "str is a reserved keyword",
+          "str is a dynamically sized type, so it must sit behind a pointer such as &str or Box<str>",
+          "str can only hold ASCII",
+          "Local variables cannot be strings"
+        ],
+        "correctOption": 1,
+        "explanation": "The compiler needs every local's size at compile time. References to unsized types are \"fat pointers\" that carry the length."
+      },
+      {
+        "key": "rust-a-16",
+        "topic": "Strings",
+        "prompt": "What happens when this code runs?\n\n```rust\nlet s = String::from(\"héllo\");\nprintln!(\"{}\", &s[0..2]);\n```",
+        "options": [
+          "It prints hé",
+          "It panics, because byte index 2 is inside the two-byte é and is not a char boundary",
+          "It prints h",
+          "It does not compile"
+        ],
+        "correctOption": 1,
+        "explanation": "String slices use byte offsets and must fall on UTF-8 character boundaries. Use s.chars() or char_indices to work with characters."
+      },
+      {
+        "key": "rust-a-17",
+        "topic": "Lifetimes",
+        "prompt": "What does struct Excerpt<'a> { part: &'a str } guarantee?",
+        "options": [
+          "An Excerpt cannot outlive the string data that part borrows from",
+          "part lives for the whole program",
+          "Excerpt owns a copy of the string",
+          "part can be changed through the struct"
+        ],
+        "correctOption": 0,
+        "explanation": "A struct that holds a reference carries a lifetime parameter, so the borrow checker can prevent a dangling reference."
+      },
+      {
+        "key": "rust-a-18",
+        "topic": "Deref",
+        "prompt": "What does this code print?\n\n```rust\nfn len(s: &str) -> usize {\n    s.len()\n}\n\nfn main() {\n    let owned = String::from(\"abc\");\n    let boxed = Box::new(String::from(\"de\"));\n    println!(\"{}\", len(&owned) + len(&boxed));\n}\n```",
+        "options": [
+          "5",
+          "It does not compile because the types are not &str",
+          "3",
+          "2"
+        ],
+        "correctOption": 0,
+        "explanation": "Deref coercion turns &String into &str, and &Box<String> into &String and then &str, automatically at the call site."
+      },
+      {
+        "key": "rust-a-19",
+        "topic": "Traits",
+        "prompt": "Why can this struct not derive Copy?\n\n```rust\n#[derive(Clone, Copy)]\nstruct User {\n    id: u32,\n    name: String,\n}\n```",
+        "options": [
+          "Structs can never be Copy",
+          "String owns heap memory and is not Copy, so a struct containing it cannot be Copy",
+          "Copy requires a manual impl",
+          "u32 is not Copy"
+        ],
+        "correctOption": 1,
+        "explanation": "Copy means a bitwise copy is a complete, safe copy. That would create two owners of the same heap buffer. The struct can still derive Clone."
+      },
+      {
+        "key": "rust-a-20",
+        "topic": "Borrowing",
+        "prompt": "What does this code print?\n\n```rust\nlet mut s = String::from(\"a\");\nlet r = &s;\nprint!(\"{} \", r);\ns.push('b');\nprintln!(\"{}\", s);\n```",
+        "options": [
+          "a a",
+          "It does not compile, because s is borrowed by r",
+          "ab ab",
+          "a ab"
+        ],
+        "correctOption": 3,
+        "explanation": "With non-lexical lifetimes, a borrow ends after its last use. r is not used after the print, so the mutable borrow for push is allowed."
+      }
+    ]
+  }
+}
