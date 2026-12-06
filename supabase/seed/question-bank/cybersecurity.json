@@ -1,0 +1,791 @@
+{
+  "skillId": "cybersecurity",
+  "levels": {
+    "Beginner": [
+      {
+        "key": "cybersecurity-b-01",
+        "topic": "Fundamentals",
+        "prompt": "What does the CIA triad in information security stand for?",
+        "options": [
+          "Control, inspection and auditing",
+          "Confidentiality, integrity and availability",
+          "Cryptography, identity and access",
+          "Compliance, insurance and assurance"
+        ],
+        "correctOption": 1,
+        "explanation": "Confidentiality keeps data secret, integrity keeps it accurate and unaltered, and availability keeps it accessible to the people who need it."
+      },
+      {
+        "key": "cybersecurity-b-02",
+        "topic": "Social Engineering",
+        "prompt": "What is phishing?",
+        "options": [
+          "Scanning a network for open ports",
+          "Deceptive messages that trick people into revealing credentials, paying money or running malware",
+          "Encrypting files for ransom",
+          "Overloading a server with traffic"
+        ],
+        "correctOption": 1,
+        "explanation": "Check the real sender and link destination, be wary of urgency, and report suspicious messages. MFA limits the damage of stolen passwords."
+      },
+      {
+        "key": "cybersecurity-b-03",
+        "topic": "Authentication",
+        "prompt": "What makes authentication \"multi-factor\"?",
+        "options": [
+          "It combines factors of different types: something you know, something you have and something you are",
+          "It asks for two passwords",
+          "It uses a very long password",
+          "It logs in from two devices"
+        ],
+        "correctOption": 0,
+        "explanation": "A password plus a code from an authenticator app is two factors. Two passwords are still only one factor type."
+      },
+      {
+        "key": "cybersecurity-b-04",
+        "topic": "Passwords",
+        "prompt": "Which is the best everyday password practice?",
+        "options": [
+          "Short passwords changed every week",
+          "One strong password reused everywhere",
+          "A long, unique password or passphrase for every site, stored in a password manager",
+          "Writing passwords in a shared document"
+        ],
+        "correctOption": 2,
+        "explanation": "Reuse is the big danger: one breached site exposes every account. Length matters more than complex substitutions."
+      },
+      {
+        "key": "cybersecurity-b-05",
+        "topic": "Network Security",
+        "prompt": "What does HTTPS provide?",
+        "options": [
+          "Protection against all malware",
+          "Encryption of traffic between browser and server, plus proof of the server's identity, using TLS",
+          "A faster connection",
+          "Anonymity from the website"
+        ],
+        "correctOption": 1,
+        "explanation": "It stops eavesdropping and tampering on the network. It says nothing about whether the site itself is trustworthy."
+      },
+      {
+        "key": "cybersecurity-b-06",
+        "topic": "Network Security",
+        "prompt": "What does a firewall do?",
+        "options": [
+          "It encrypts the hard drive",
+          "It removes viruses from files",
+          "It allows or blocks network traffic according to rules",
+          "It backs up data"
+        ],
+        "correctOption": 2,
+        "explanation": "A common baseline is \"deny by default\": block everything inbound except the services that must be reachable."
+      },
+      {
+        "key": "cybersecurity-b-07",
+        "topic": "Malware",
+        "prompt": "What does ransomware do?",
+        "options": [
+          "It records keystrokes only",
+          "It shows unwanted adverts",
+          "It slows the internet connection",
+          "It encrypts or steals a victim's data and demands payment to restore it or keep it private"
+        ],
+        "correctOption": 3,
+        "explanation": "Offline, tested backups are the main defence, because they make recovery possible without paying."
+      },
+      {
+        "key": "cybersecurity-b-08",
+        "topic": "Cryptography",
+        "prompt": "How does hashing differ from encryption?",
+        "options": [
+          "Hashing is one-way and cannot be reversed with a key; encryption is designed to be reversed with the right key",
+          "They are the same",
+          "Hashing needs a key and encryption does not",
+          "Encryption is one-way"
+        ],
+        "correctOption": 0,
+        "explanation": "Hashes check integrity and store passwords. Encryption protects data that must be read again later."
+      },
+      {
+        "key": "cybersecurity-b-09",
+        "topic": "Cryptography",
+        "prompt": "A configuration file stores a password as c2VjcmV0 (Base64). How well is the password protected?",
+        "options": [
+          "Not at all: Base64 is an encoding that anyone can decode",
+          "Strongly, because Base64 is encryption",
+          "Moderately, because it needs a key",
+          "It is hashed and cannot be recovered"
+        ],
+        "correctOption": 0,
+        "explanation": "c2VjcmV0 decodes to \"secret\". Encoding changes the format for transport; it provides no secrecy."
+      },
+      {
+        "key": "cybersecurity-b-10",
+        "topic": "Patching",
+        "prompt": "Why is installing security updates promptly important?",
+        "options": [
+          "Updates make passwords stronger",
+          "Updates only add new features",
+          "Updates fix known vulnerabilities, and attackers quickly exploit systems that have not been patched",
+          "Old software cannot connect to the internet"
+        ],
+        "correctOption": 2,
+        "explanation": "Many real breaches exploit vulnerabilities for which a patch was available for months."
+      },
+      {
+        "key": "cybersecurity-b-11",
+        "topic": "Access Control",
+        "prompt": "What is the principle of least privilege?",
+        "options": [
+          "Access is granted by seniority",
+          "Everyone gets administrator rights to avoid delays",
+          "Only managers can use computers",
+          "Each user and program gets only the access it needs to do its job"
+        ],
+        "correctOption": 3,
+        "explanation": "If an account is compromised, narrow permissions limit what an attacker can do with it."
+      },
+      {
+        "key": "cybersecurity-b-12",
+        "topic": "Social Engineering",
+        "prompt": "Someone calls claiming to be from IT and asks for your password to \"fix your account\". What is this?",
+        "options": [
+          "A normal support procedure",
+          "A social engineering attempt; legitimate IT staff never need your password",
+          "A firewall test",
+          "A software update"
+        ],
+        "correctOption": 1,
+        "explanation": "Verify the caller through a known channel and report it. Social engineering targets people rather than technology."
+      },
+      {
+        "key": "cybersecurity-b-13",
+        "topic": "Backups",
+        "prompt": "What does the 3-2-1 backup rule recommend?",
+        "options": [
+          "Three passwords, two users and one administrator",
+          "Three backups a day for two weeks, kept for one year",
+          "Three copies of the data, on two different types of media, with one copy off-site",
+          "Backing up three times before an update"
+        ],
+        "correctOption": 2,
+        "explanation": "An off-site or offline copy survives fire, theft and ransomware that encrypts everything it can reach."
+      },
+      {
+        "key": "cybersecurity-b-14",
+        "topic": "Network Security",
+        "prompt": "What does a VPN do?",
+        "options": [
+          "It creates an encrypted tunnel between your device and the VPN server over an untrusted network",
+          "It makes you completely anonymous online",
+          "It removes malware",
+          "It speeds up your internet connection"
+        ],
+        "correctOption": 0,
+        "explanation": "It protects traffic on public Wi-Fi, for example. The VPN provider can still see your traffic, so it moves trust rather than removing it."
+      },
+      {
+        "key": "cybersecurity-b-15",
+        "topic": "Cryptography",
+        "prompt": "What is symmetric encryption?",
+        "options": [
+          "Encryption with a public and a private key",
+          "Encryption where the same secret key is used to encrypt and decrypt",
+          "Hashing data twice",
+          "Encryption that anyone can reverse"
+        ],
+        "correctOption": 1,
+        "explanation": "Symmetric ciphers such as AES are fast. The hard part is sharing the key securely, which asymmetric cryptography helps solve."
+      },
+      {
+        "key": "cybersecurity-b-16",
+        "topic": "Endpoint Security",
+        "prompt": "What does endpoint protection, such as antivirus or EDR, do?",
+        "options": [
+          "It replaces the need for backups",
+          "It encrypts network traffic",
+          "It detects and blocks malicious software and suspicious behaviour on devices",
+          "It manages passwords"
+        ],
+        "correctOption": 2,
+        "explanation": "Modern endpoint detection and response (EDR) watches behaviour, not just known signatures, and helps investigate incidents."
+      },
+      {
+        "key": "cybersecurity-b-17",
+        "topic": "Network Security",
+        "prompt": "What is a main risk of using open public Wi-Fi?",
+        "options": [
+          "It is illegal",
+          "It always installs malware",
+          "It deletes saved passwords",
+          "Others on the network may intercept unencrypted traffic or set up fake hotspots"
+        ],
+        "correctOption": 3,
+        "explanation": "Stick to HTTPS sites, avoid sensitive tasks or use a trusted VPN, and turn off automatic joining of open networks."
+      },
+      {
+        "key": "cybersecurity-b-18",
+        "topic": "Cryptography",
+        "prompt": "How many hexadecimal characters long is a SHA-256 hash?",
+        "options": [
+          "128",
+          "256",
+          "32",
+          "64"
+        ],
+        "correctOption": 3,
+        "explanation": "SHA-256 produces 256 bits. Each hex character holds 4 bits, so 256 / 4 = 64 characters."
+      },
+      {
+        "key": "cybersecurity-b-19",
+        "topic": "Incident Response",
+        "prompt": "You clicked a link in a suspicious email and entered your password. What should you do first?",
+        "options": [
+          "Report it to the security team straight away and change the password",
+          "Wait to see if anything happens",
+          "Delete the email and tell nobody",
+          "Forward the email to colleagues to warn them"
+        ],
+        "correctOption": 0,
+        "explanation": "Fast reporting limits damage. The team can reset sessions, check for misuse and block the attacker's site for others."
+      },
+      {
+        "key": "cybersecurity-b-20",
+        "topic": "Authentication",
+        "prompt": "Why are authenticator apps generally safer than SMS codes for MFA?",
+        "options": [
+          "Apps work without any secret",
+          "Apps never need a phone",
+          "SMS codes are longer",
+          "SMS codes can be intercepted, for example through SIM-swap attacks, while app codes are generated on the device"
+        ],
+        "correctOption": 3,
+        "explanation": "Any MFA is much better than none. Phishing-resistant options such as passkeys and security keys are stronger still."
+      }
+    ],
+    "Intermediate": [
+      {
+        "key": "cybersecurity-i-01",
+        "topic": "Cryptography",
+        "prompt": "With asymmetric encryption, which key encrypts a message so that only Asha can read it?",
+        "options": [
+          "The sender's private key",
+          "Asha's private key",
+          "Asha's public key",
+          "A shared password"
+        ],
+        "correctOption": 2,
+        "explanation": "Anyone can encrypt with the public key, but only the matching private key can decrypt. In practice it is used to exchange a symmetric key."
+      },
+      {
+        "key": "cybersecurity-i-02",
+        "topic": "Cryptography",
+        "prompt": "How is a digital signature created and checked?",
+        "options": [
+          "It is created with the public key and checked with the private key",
+          "It is created with the signer's private key and checked with their public key",
+          "It uses a shared password",
+          "It is a scanned handwritten signature"
+        ],
+        "correctOption": 1,
+        "explanation": "A valid signature proves the message came from the private key's holder and was not changed. This is how software updates and TLS certificates are verified."
+      },
+      {
+        "key": "cybersecurity-i-03",
+        "topic": "Password Storage",
+        "prompt": "Why is a random salt added to each password before hashing?",
+        "options": [
+          "To make the password longer for the user",
+          "So identical passwords produce different hashes, which defeats precomputed rainbow tables",
+          "To encrypt the password",
+          "To make hashing faster"
+        ],
+        "correctOption": 1,
+        "explanation": "The salt is stored next to the hash and does not need to be secret. Its job is to make every hash unique."
+      },
+      {
+        "key": "cybersecurity-i-04",
+        "topic": "Password Storage",
+        "prompt": "Why should passwords be hashed with bcrypt, scrypt or Argon2 rather than plain SHA-256?",
+        "options": [
+          "They are deliberately slow and tunable, which makes large-scale guessing far more expensive",
+          "SHA-256 can be reversed",
+          "They produce shorter hashes",
+          "They do not need salts"
+        ],
+        "correctOption": 0,
+        "explanation": "SHA-256 is designed to be fast, so a GPU can try billions of guesses per second. Argon2 is also memory-hard."
+      },
+      {
+        "key": "cybersecurity-i-05",
+        "topic": "Cryptography",
+        "prompt": "What does an HMAC provide?",
+        "options": [
+          "Anonymous communication",
+          "Encryption of the message",
+          "A way to compress data",
+          "Proof that a message came from someone holding the shared secret key and was not altered"
+        ],
+        "correctOption": 3,
+        "explanation": "Webhooks often include an HMAC signature that the receiver recomputes and compares, using a constant-time comparison."
+      },
+      {
+        "key": "cybersecurity-i-06",
+        "topic": "Web Security",
+        "prompt": "What is cross-site scripting (XSS)?",
+        "options": [
+          "Guessing passwords",
+          "Copying a website's design",
+          "Overloading a site with requests",
+          "An attacker gets their script to run in other users' browsers on a trusted site, usually through unescaped user input"
+        ],
+        "correctOption": 3,
+        "explanation": "Escape output for its context, let frameworks handle rendering, and add a Content Security Policy as a second layer."
+      },
+      {
+        "key": "cybersecurity-i-07",
+        "topic": "Web Security",
+        "prompt": "A login query is built by string concatenation. What does the attacker's input ' OR '1'='1 do?",
+        "options": [
+          "It is treated as a normal password",
+          "It changes the query's logic so the condition is always true, matching every row",
+          "It causes a syntax error only",
+          "It encrypts the query"
+        ],
+        "correctOption": 1,
+        "explanation": "Parameterised queries send values separately from the SQL text, so input can never change the query's structure."
+      },
+      {
+        "key": "cybersecurity-i-08",
+        "topic": "Web Security",
+        "prompt": "What is cross-site request forgery (CSRF)?",
+        "options": [
+          "Forging TLS certificates",
+          "Stealing a website's source code",
+          "Injecting SQL into forms",
+          "A malicious site makes the victim's browser send an authenticated request to another site where they are logged in"
+        ],
+        "correctOption": 3,
+        "explanation": "It works because browsers attach cookies automatically. SameSite cookies and anti-CSRF tokens prevent it."
+      },
+      {
+        "key": "cybersecurity-i-09",
+        "topic": "Network Security",
+        "prompt": "What does a browser check when validating a server's TLS certificate?",
+        "options": [
+          "That it is signed through a chain to a trusted certificate authority, matches the domain name, and has not expired",
+          "Only that the site loads quickly",
+          "That the server has a firewall",
+          "That the certificate is self-signed"
+        ],
+        "correctOption": 0,
+        "explanation": "This stops an attacker in the middle from impersonating the site. Clicking through certificate warnings removes that protection."
+      },
+      {
+        "key": "cybersecurity-i-10",
+        "topic": "Passwords",
+        "prompt": "A passphrase is four words chosen at random from a 7,776-word list. About how much entropy does it have?",
+        "options": [
+          "About 52 bits",
+          "About 13 bits",
+          "About 31 bits",
+          "About 128 bits"
+        ],
+        "correctOption": 0,
+        "explanation": "Each word adds log₂(7776) ≈ 12.9 bits, so four words give about 51.7 bits. Six words give about 77 bits."
+      },
+      {
+        "key": "cybersecurity-i-11",
+        "topic": "Strategy",
+        "prompt": "What is defence in depth?",
+        "options": [
+          "Buying the most expensive firewall",
+          "Using several independent layers of security, so that one failure does not lead to a breach",
+          "Keeping servers underground",
+          "Hiding the system's design"
+        ],
+        "correctOption": 1,
+        "explanation": "For example: MFA, least privilege, network segmentation, patching, monitoring and backups together."
+      },
+      {
+        "key": "cybersecurity-i-12",
+        "topic": "Threat Modeling",
+        "prompt": "In the STRIDE threat model, which threat category relates to integrity?",
+        "options": [
+          "Tampering",
+          "Spoofing",
+          "Repudiation",
+          "Information disclosure"
+        ],
+        "correctOption": 0,
+        "explanation": "STRIDE stands for Spoofing (authentication), Tampering (integrity), Repudiation (non-repudiation), Information disclosure (confidentiality), Denial of service (availability) and Elevation of privilege (authorisation)."
+      },
+      {
+        "key": "cybersecurity-i-13",
+        "topic": "Network Security",
+        "prompt": "How does an intrusion prevention system (IPS) differ from an intrusion detection system (IDS)?",
+        "options": [
+          "An IDS blocks and an IPS only alerts",
+          "They are identical",
+          "An IDS detects and alerts; an IPS sits inline and can also block the traffic",
+          "An IPS is a type of antivirus"
+        ],
+        "correctOption": 2,
+        "explanation": "Blocking inline needs careful tuning, because false positives can disrupt legitimate traffic."
+      },
+      {
+        "key": "cybersecurity-i-14",
+        "topic": "Network Security",
+        "prompt": "Why segment a network into separate zones?",
+        "options": [
+          "To reduce the number of IP addresses",
+          "To speed up the internet connection",
+          "To limit an attacker's lateral movement, so one compromised machine does not expose everything",
+          "Because routers require it"
+        ],
+        "correctOption": 2,
+        "explanation": "For example, keep payment systems, office laptops and guest Wi-Fi in different segments with strict rules between them."
+      },
+      {
+        "key": "cybersecurity-i-15",
+        "topic": "Monitoring",
+        "prompt": "What is a SIEM used for?",
+        "options": [
+          "Managing passwords",
+          "Encrypting emails",
+          "Scanning code for bugs",
+          "Collecting and correlating security logs from many systems to detect and investigate incidents"
+        ],
+        "correctOption": 3,
+        "explanation": "Correlation finds patterns that no single log shows, such as many failed logins followed by one success from a new country."
+      },
+      {
+        "key": "cybersecurity-i-16",
+        "topic": "Risk",
+        "prompt": "How do a vulnerability, a threat and a risk differ?",
+        "options": [
+          "A vulnerability is an attacker",
+          "They are the same",
+          "A risk is a weakness and a threat is the impact",
+          "A vulnerability is a weakness, a threat is something that could exploit it, and risk combines the likelihood and impact of that happening"
+        ],
+        "correctOption": 3,
+        "explanation": "Risk-based thinking helps prioritise: a severe vulnerability on an isolated test machine may be lower risk than a moderate one on a public server."
+      },
+      {
+        "key": "cybersecurity-i-17",
+        "topic": "Vulnerability Management",
+        "prompt": "What does a CVSS score describe?",
+        "options": [
+          "The severity of a vulnerability on a scale from 0 to 10",
+          "How many users a system has",
+          "The strength of a password",
+          "The price of a security product"
+        ],
+        "correctOption": 0,
+        "explanation": "Severity is not the same as risk. Combine it with whether the flaw is actually exploited and how exposed your system is."
+      },
+      {
+        "key": "cybersecurity-i-18",
+        "topic": "Web Security",
+        "prompt": "Anyone who sees a JWT can read its payload. Why?",
+        "options": [
+          "JWTs have no signature",
+          "JWTs are always sent in plain text",
+          "The header and payload are only Base64url-encoded, not encrypted; the signature only protects against changes",
+          "Browsers decrypt JWTs automatically"
+        ],
+        "correctOption": 2,
+        "explanation": "Never put secrets in a JWT payload. Always verify the signature and the algorithm on the server."
+      },
+      {
+        "key": "cybersecurity-i-19",
+        "topic": "Web Security",
+        "prompt": "What does the HttpOnly flag on a session cookie do?",
+        "options": [
+          "It makes the cookie work only over HTTP",
+          "It stops JavaScript from reading the cookie, so an XSS bug cannot simply steal it",
+          "It encrypts the cookie",
+          "It deletes the cookie when the tab closes"
+        ],
+        "correctOption": 1,
+        "explanation": "Add Secure (HTTPS only) and SameSite as well. These flags reduce damage; they do not replace fixing XSS."
+      },
+      {
+        "key": "cybersecurity-i-20",
+        "topic": "Vulnerabilities",
+        "prompt": "What is a zero-day vulnerability?",
+        "options": [
+          "A vulnerability with a CVSS score of zero",
+          "A bug found on the day software is released",
+          "A flaw that is exploited before the vendor has released a fix",
+          "A flaw that is fixed in zero days"
+        ],
+        "correctOption": 2,
+        "explanation": "Patching cannot help until a fix exists, so defence in depth, least privilege and monitoring matter."
+      }
+    ],
+    "Advanced": [
+      {
+        "key": "cybersecurity-a-01",
+        "topic": "Cryptography",
+        "prompt": "An attacker flips one bit of an AES-GCM ciphertext in transit. What happens when the recipient decrypts it?",
+        "options": [
+          "One bit of the plaintext flips silently",
+          "Decryption fails, because the authentication tag no longer matches",
+          "The whole message decrypts normally",
+          "The key is revealed"
+        ],
+        "correctOption": 1,
+        "explanation": "GCM is authenticated encryption: it protects integrity as well as confidentiality. Unauthenticated modes such as CTR would silently decrypt the altered data."
+      },
+      {
+        "key": "cybersecurity-a-02",
+        "topic": "Cryptography",
+        "prompt": "Why must a nonce never be reused with the same key in AES-GCM?",
+        "options": [
+          "It only makes encryption slower",
+          "Reuse exposes the XOR of the two plaintexts and lets an attacker forge authentication tags",
+          "It doubles the key length",
+          "It is harmless if the messages are short"
+        ],
+        "correctOption": 1,
+        "explanation": "Use random 96-bit nonces with a limit on messages per key, a counter, or a misuse-resistant mode such as AES-GCM-SIV."
+      },
+      {
+        "key": "cybersecurity-a-03",
+        "topic": "Network Security",
+        "prompt": "What does forward secrecy in TLS protect against?",
+        "options": [
+          "Phishing",
+          "All future attacks",
+          "If the server's long-term private key is stolen later, recorded past sessions still cannot be decrypted",
+          "Certificate expiry"
+        ],
+        "correctOption": 2,
+        "explanation": "Each session uses fresh ephemeral (EC)DHE keys that are thrown away afterwards. TLS 1.3 requires it."
+      },
+      {
+        "key": "cybersecurity-a-04",
+        "topic": "Secure Coding",
+        "prompt": "Why should secrets such as HMAC signatures be compared with a constant-time function, such as crypto.timingSafeEqual?",
+        "options": [
+          "Constant-time comparison is faster",
+          "A normal comparison stops at the first wrong byte, and that timing difference can reveal the secret byte by byte",
+          "Normal comparison does not work on bytes",
+          "It encrypts the values"
+        ],
+        "correctOption": 1,
+        "explanation": "Timing side channels have been exploited over networks. Comparing equal-length digests in constant time removes the leak."
+      },
+      {
+        "key": "cybersecurity-a-05",
+        "topic": "Incident Response",
+        "prompt": "What is the order of the phases in the NIST incident response life cycle?",
+        "options": [
+          "Detection; recovery; containment; preparation",
+          "Recovery; detection; preparation; lessons learned",
+          "Containment; preparation; detection; recovery",
+          "Preparation; detection and analysis; containment, eradication and recovery; post-incident activity"
+        ],
+        "correctOption": 3,
+        "explanation": "It is a cycle: lessons from post-incident review feed back into preparation."
+      },
+      {
+        "key": "cybersecurity-a-06",
+        "topic": "Incident Response",
+        "prompt": "A server shows signs of compromise. What is usually the best immediate containment step?",
+        "options": [
+          "Ignore it until the weekend",
+          "Wipe and reinstall it at once",
+          "Power it off immediately",
+          "Isolate it from the network while keeping it running, so evidence in memory is preserved"
+        ],
+        "correctOption": 3,
+        "explanation": "Powering off destroys volatile evidence such as running processes and network connections. Isolation stops the spread while you investigate."
+      },
+      {
+        "key": "cybersecurity-a-07",
+        "topic": "Forensics",
+        "prompt": "What is chain of custody in digital forensics?",
+        "options": [
+          "A list of attackers",
+          "A documented record of who handled evidence, when and how, showing it was not altered",
+          "A backup schedule",
+          "An encryption algorithm"
+        ],
+        "correctOption": 1,
+        "explanation": "Investigators also record hashes of disk images, so anyone can verify later that the evidence is unchanged."
+      },
+      {
+        "key": "cybersecurity-a-08",
+        "topic": "Threat Detection",
+        "prompt": "Which of these is an indicator of compromise (IoC)?",
+        "options": [
+          "A connection from an internal host to a known malicious command-and-control IP address",
+          "A software update from the vendor",
+          "An employee logging in during work hours",
+          "A scheduled backup job"
+        ],
+        "correctOption": 0,
+        "explanation": "IoCs such as malicious hashes, domains and IPs are shared between organisations to help detect the same attacks."
+      },
+      {
+        "key": "cybersecurity-a-09",
+        "topic": "Architecture",
+        "prompt": "What is the core idea of zero trust?",
+        "options": [
+          "Trust everything inside the corporate network",
+          "Trust nobody, so block all access",
+          "Never grant trust based on network location; verify identity, device and context for every request",
+          "Use no passwords"
+        ],
+        "correctOption": 2,
+        "explanation": "Being on the office network or VPN no longer implies trust, which limits lateral movement after a breach."
+      },
+      {
+        "key": "cybersecurity-a-10",
+        "topic": "Cryptography",
+        "prompt": "Because of the birthday paradox, roughly how much work does finding a collision in an ideal 128-bit hash take?",
+        "options": [
+          "About 2^64 hash computations",
+          "About 2^128",
+          "About 2^32",
+          "About 128"
+        ],
+        "correctOption": 0,
+        "explanation": "Collisions appear after about the square root of the number of possible outputs, 2^(n/2). This is why 256-bit hashes are used for collision resistance."
+      },
+      {
+        "key": "cybersecurity-a-11",
+        "topic": "Password Storage",
+        "prompt": "A database of unsalted MD5 password hashes leaks. Why are most of the passwords recovered almost immediately?",
+        "options": [
+          "MD5 is extremely fast and unsalted, so attackers use precomputed tables and fast GPU guessing",
+          "MD5 hashes can be decrypted with a key",
+          "MD5 stores passwords in plain text",
+          "MD5 hashes are too long"
+        ],
+        "correctOption": 0,
+        "explanation": "Every user with the same password has the same hash, and each guess costs almost nothing. Use a salted, slow algorithm such as Argon2id."
+      },
+      {
+        "key": "cybersecurity-a-12",
+        "topic": "Web Security",
+        "prompt": "What does the HTTP Strict-Transport-Security (HSTS) header do?",
+        "options": [
+          "It tells the browser to use only HTTPS for the site for a set period, blocking downgrade attacks that strip HTTPS",
+          "It encrypts cookies",
+          "It blocks all JavaScript",
+          "It hides the server version"
+        ],
+        "correctOption": 0,
+        "explanation": "Without it, a first plain-HTTP request can be intercepted. Sites can be preloaded into browsers' HSTS lists."
+      },
+      {
+        "key": "cybersecurity-a-13",
+        "topic": "Web Security",
+        "prompt": "An app fetches any URL a user supplies, such as for link previews. What is the main risk, and the defence?",
+        "options": [
+          "XSS; escape the output",
+          "Server-side request forgery (SSRF): the server can be made to reach internal services; allow-list destinations and block internal addresses",
+          "CSRF; add tokens",
+          "Phishing; add a banner"
+        ],
+        "correctOption": 1,
+        "explanation": "Cloud metadata endpoints and internal admin panels are typical SSRF targets. Recheck the destination after redirects and DNS resolution."
+      },
+      {
+        "key": "cybersecurity-a-14",
+        "topic": "Web Security",
+        "prompt": "A user changes the URL /invoices/1001 to /invoices/1002 and sees another customer's invoice. What is the flaw?",
+        "options": [
+          "Cross-site scripting",
+          "SQL injection",
+          "Broken access control (an insecure direct object reference): the server does not check that the invoice belongs to the user",
+          "A weak TLS cipher"
+        ],
+        "correctOption": 2,
+        "explanation": "Broken access control is the top category in the OWASP Top 10. Check authorisation on the server for every object, not just at login."
+      },
+      {
+        "key": "cybersecurity-a-15",
+        "topic": "Authentication",
+        "prompt": "What is a downside of locking an account after a few failed login attempts?",
+        "options": [
+          "There is no downside",
+          "It makes passwords weaker",
+          "It speeds up brute-force attacks",
+          "An attacker can deliberately lock out legitimate users, which is a denial of service"
+        ],
+        "correctOption": 3,
+        "explanation": "Rate limiting, increasing delays, CAPTCHAs after failures and MFA balance protection against guessing with availability."
+      },
+      {
+        "key": "cybersecurity-a-16",
+        "topic": "Configuration",
+        "prompt": "A newly installed device still uses its manufacturer's default admin password. What category of weakness is this?",
+        "options": [
+          "A zero-day",
+          "Cross-site scripting",
+          "Security misconfiguration",
+          "A cryptographic failure"
+        ],
+        "correctOption": 2,
+        "explanation": "Default credentials are publicly documented and are among the first things automated attacks try. Change them during setup."
+      },
+      {
+        "key": "cybersecurity-a-17",
+        "topic": "Key Management",
+        "prompt": "Why rotate cryptographic keys and credentials regularly?",
+        "options": [
+          "It limits how much data and time a single leaked key exposes",
+          "Old keys stop working automatically",
+          "It makes encryption faster",
+          "Rotation is only needed after a breach"
+        ],
+        "correctOption": 0,
+        "explanation": "Automated rotation, with short-lived credentials where possible, also makes emergency rotation after a leak routine rather than risky."
+      },
+      {
+        "key": "cybersecurity-a-18",
+        "topic": "Resilience",
+        "prompt": "Why are offline or immutable backups important against ransomware?",
+        "options": [
+          "They prevent phishing",
+          "They are faster to restore",
+          "They are free",
+          "Ransomware tries to encrypt or delete every backup it can reach, and immutable or offline copies cannot be changed"
+        ],
+        "correctOption": 3,
+        "explanation": "Test restores regularly. A backup that has never been restored is only a hope."
+      },
+      {
+        "key": "cybersecurity-a-19",
+        "topic": "Hardening",
+        "prompt": "What does reducing a system's attack surface mean?",
+        "options": [
+          "Adding more firewall rules for every port",
+          "Making the server physically smaller",
+          "Hiding the server's IP address",
+          "Removing or disabling services, ports, features and accounts that are not needed"
+        ],
+        "correctOption": 3,
+        "explanation": "Every running service is a potential entry point. What is not there cannot be attacked."
+      },
+      {
+        "key": "cybersecurity-a-20",
+        "topic": "Cryptography",
+        "prompt": "In a Diffie-Hellman exchange with p = 23 and g = 5, Asha picks the secret a = 6 and Ravi picks b = 15. What shared secret do they compute?",
+        "options": [
+          "19",
+          "8",
+          "2",
+          "5"
+        ],
+        "correctOption": 2,
+        "explanation": "Asha sends 5^6 mod 23 = 8 and Ravi sends 5^15 mod 23 = 19. Both compute the same value: 19^6 mod 23 = 8^15 mod 23 = 2. An eavesdropper sees only 8 and 19."
+      }
+    ]
+  }
+}
