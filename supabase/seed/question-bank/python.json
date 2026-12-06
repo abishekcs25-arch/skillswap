@@ -1,0 +1,791 @@
+{
+  "skillId": "python",
+  "levels": {
+    "Beginner": [
+      {
+        "key": "python-b-01",
+        "topic": "Syntax",
+        "prompt": "What does this code print?\n\n```python\nprint(type(3.0))\n```",
+        "options": [
+          "<class 'decimal'>",
+          "<class 'int'>",
+          "<class 'double'>",
+          "<class 'float'>"
+        ],
+        "correctOption": 3,
+        "explanation": "A number literal with a decimal point is a float. Python has no separate double type, and decimal.Decimal must be imported and created explicitly."
+      },
+      {
+        "key": "python-b-02",
+        "topic": "Operators",
+        "prompt": "What does this code print?\n\n```python\nprint(7 // 2, 7 / 2)\n```",
+        "options": [
+          "3.5 3",
+          "3 3.5",
+          "3 3",
+          "3.5 3.5"
+        ],
+        "correctOption": 1,
+        "explanation": "// is floor division and gives 3; / is true division and always returns a float, 3.5. In Python 3, / never truncates."
+      },
+      {
+        "key": "python-b-03",
+        "topic": "Operators",
+        "prompt": "Which expression computes 2 to the power 10 in Python?",
+        "options": [
+          "pow(10, 2)",
+          "2 ^ 10",
+          "2 ** 10",
+          "2 ^^ 10"
+        ],
+        "correctOption": 2,
+        "explanation": "** is exponentiation. ^ is bitwise XOR (2 ^ 10 is 8), pow(10, 2) is 10 squared, and ^^ is not an operator."
+      },
+      {
+        "key": "python-b-04",
+        "topic": "Data Types",
+        "prompt": "Which of these built-in types is immutable?",
+        "options": [
+          "set",
+          "list",
+          "dict",
+          "tuple"
+        ],
+        "correctOption": 3,
+        "explanation": "A tuple cannot be changed after it is created. Lists, dicts and sets can be modified in place."
+      },
+      {
+        "key": "python-b-05",
+        "topic": "Strings",
+        "prompt": "What does this code print?\n\n```python\ns = \"python\"\nprint(s[1:4])\n```",
+        "options": [
+          "pyt",
+          "pyth",
+          "ytho",
+          "yth"
+        ],
+        "correctOption": 3,
+        "explanation": "Slices include the start index and exclude the end: indexes 1, 2 and 3 are y, t and h. Indexing starts at 0."
+      },
+      {
+        "key": "python-b-06",
+        "topic": "Strings",
+        "prompt": "What does this code print?\n\n```python\nprint(\"ab\" * 3)\n```",
+        "options": [
+          "ab ab ab",
+          "ab3",
+          "ababab",
+          "TypeError: can't multiply sequence"
+        ],
+        "correctOption": 2,
+        "explanation": "Multiplying a string by an int repeats it with no separator. The TypeError only happens when the multiplier is not an int."
+      },
+      {
+        "key": "python-b-07",
+        "topic": "Lists",
+        "prompt": "What does this code print?\n\n```python\nnums = [3, 1, 2]\nnums.append(5)\nprint(len(nums))\n```",
+        "options": [
+          "3",
+          "4",
+          "5",
+          "11"
+        ],
+        "correctOption": 1,
+        "explanation": "append adds one element to the end, so the list has four items. len counts elements; it does not add them up."
+      },
+      {
+        "key": "python-b-08",
+        "topic": "Lists",
+        "prompt": "What does this code print?\n\n```python\nprint([10, 20, 30][-1])\n```",
+        "options": [
+          "-30",
+          "10",
+          "30",
+          "IndexError: list index out of range"
+        ],
+        "correctOption": 2,
+        "explanation": "Negative indexes count from the end, so -1 is the last element. Only indexes below -len(list) raise IndexError."
+      },
+      {
+        "key": "python-b-09",
+        "topic": "Loops",
+        "prompt": "What does this code print?\n\n```python\nfor i in range(2, 10, 3):\n    print(i, end=\" \")\n```",
+        "options": [
+          "2 3 4",
+          "2 5 8 11",
+          "3 6 9",
+          "2 5 8"
+        ],
+        "correctOption": 3,
+        "explanation": "range(start, stop, step) starts at 2 and adds 3 while the value is below 10: 2, 5, 8. The stop value 10 is never reached, so 11 is not produced."
+      },
+      {
+        "key": "python-b-10",
+        "topic": "Functions",
+        "prompt": "Which keyword defines a function in Python?",
+        "options": [
+          "def",
+          "function",
+          "func",
+          "define"
+        ],
+        "correctOption": 0,
+        "explanation": "Functions are defined with def name(parameters):. function and func are keywords in other languages, not in Python."
+      },
+      {
+        "key": "python-b-11",
+        "topic": "Functions",
+        "prompt": "What does this code print?\n\n```python\ndef greet():\n    message = \"hi\"\n\nprint(greet())\n```",
+        "options": [
+          "None",
+          "hi",
+          "message",
+          "An empty line"
+        ],
+        "correctOption": 0,
+        "explanation": "A function without a return statement returns None. The local variable message is discarded when the function ends."
+      },
+      {
+        "key": "python-b-12",
+        "topic": "Dictionaries",
+        "prompt": "What does this code print?\n\n```python\nd = {\"a\": 1}\nprint(d.get(\"b\", 0))\n```",
+        "options": [
+          "0",
+          "None",
+          "b",
+          "KeyError: 'b'"
+        ],
+        "correctOption": 0,
+        "explanation": "get returns the default (0 here) when the key is missing, instead of raising KeyError like d[\"b\"] would. Without a default it returns None."
+      },
+      {
+        "key": "python-b-13",
+        "topic": "Syntax",
+        "prompt": "What does this code print?\n\n```python\nx = 5\nprint(\"big\" if x > 3 else \"small\")\n```",
+        "options": [
+          "True",
+          "small",
+          "big",
+          "SyntaxError"
+        ],
+        "correctOption": 2,
+        "explanation": "A conditional expression evaluates to the first value when the condition is true. 5 > 3 is true, so it prints big."
+      },
+      {
+        "key": "python-b-14",
+        "topic": "Data Types",
+        "prompt": "What does this code print?\n\n```python\nprint(bool(\"\"), bool(\"0\"))\n```",
+        "options": [
+          "False False",
+          "False True",
+          "True True",
+          "True False"
+        ],
+        "correctOption": 1,
+        "explanation": "Only an empty string is falsy. \"0\" is a non-empty string, so it is truthy even though it looks like zero."
+      },
+      {
+        "key": "python-b-15",
+        "topic": "Syntax",
+        "prompt": "What type of value does input() return?",
+        "options": [
+          "int, when the user types digits",
+          "str, always",
+          "Whatever type matches what was typed",
+          "bytes"
+        ],
+        "correctOption": 1,
+        "explanation": "input() always returns a string. Convert it yourself, for example with int(input()), and handle the ValueError if the text is not a number."
+      },
+      {
+        "key": "python-b-16",
+        "topic": "Syntax",
+        "prompt": "Which character starts a single-line comment in Python?",
+        "options": [
+          "--",
+          "//",
+          "#",
+          "/*"
+        ],
+        "correctOption": 2,
+        "explanation": "Everything after # on a line is a comment. // is floor division in Python, and the others are comment markers in other languages."
+      },
+      {
+        "key": "python-b-17",
+        "topic": "Syntax",
+        "prompt": "How does Python mark the body of an if statement or a loop?",
+        "options": [
+          "With curly braces",
+          "By indentation after a line ending in a colon",
+          "With begin and end keywords",
+          "With a semicolon after each statement"
+        ],
+        "correctOption": 1,
+        "explanation": "Indentation is part of Python's syntax: the block is the consistently indented lines after the colon. Inconsistent indentation raises IndentationError."
+      },
+      {
+        "key": "python-b-18",
+        "topic": "File I/O",
+        "prompt": "Which mode passed to open() adds new text to the end of an existing file without erasing it?",
+        "options": [
+          "\"a\"",
+          "\"w\"",
+          "\"r\"",
+          "\"x\""
+        ],
+        "correctOption": 0,
+        "explanation": "\"a\" opens for appending. \"w\" truncates the file first, \"r\" is read-only, and \"x\" fails if the file already exists."
+      },
+      {
+        "key": "python-b-19",
+        "topic": "Data Types",
+        "prompt": "What happens when this code runs?\n\n```python\nt = (1, 2, 3)\nt[0] = 9\n```",
+        "options": [
+          "An IndexError is raised",
+          "t becomes (9, 2, 3)",
+          "A new tuple is created and assigned to t",
+          "A TypeError is raised because tuples do not support item assignment"
+        ],
+        "correctOption": 3,
+        "explanation": "Tuples are immutable, so assigning to an element raises TypeError. To change a value, build a new tuple, for example t = (9,) + t[1:]."
+      },
+      {
+        "key": "python-b-20",
+        "topic": "Strings",
+        "prompt": "What does this code print?\n\n```python\nprint(\"py\" in \"python\")\n```",
+        "options": [
+          "True",
+          "False",
+          "0",
+          "TypeError"
+        ],
+        "correctOption": 0,
+        "explanation": "For strings, in checks for a substring. \"py\" occurs at the start of \"python\"."
+      }
+    ],
+    "Intermediate": [
+      {
+        "key": "python-i-01",
+        "topic": "Functions",
+        "prompt": "What does this code print?\n\n```python\ndef add(item, bucket=[]):\n    bucket.append(item)\n    return bucket\n\nadd(1)\nprint(add(2))\n```",
+        "options": [
+          "TypeError",
+          "[2]",
+          "[1]",
+          "[1, 2]"
+        ],
+        "correctOption": 3,
+        "explanation": "Default values are evaluated once, when the function is defined, so every call without bucket shares the same list. Use bucket=None and create a new list inside the function."
+      },
+      {
+        "key": "python-i-02",
+        "topic": "Lists",
+        "prompt": "What does this code print?\n\n```python\na = [1, 2, 3]\nb = a\nb.append(4)\nprint(a)\n```",
+        "options": [
+          "[4]",
+          "[1, 2, 3]",
+          "[1, 2, 3, 4]",
+          "[1, 2, 3, [4]]"
+        ],
+        "correctOption": 2,
+        "explanation": "Assignment copies the reference, not the list: a and b name the same object, so a change through b is visible through a. Use a.copy() or a[:] for a separate list."
+      },
+      {
+        "key": "python-i-03",
+        "topic": "Comprehensions",
+        "prompt": "What does this code print?\n\n```python\nprint([x * x for x in range(5) if x % 2 == 1])\n```",
+        "options": [
+          "[1, 3]",
+          "[0, 4, 16]",
+          "[1, 9, 25]",
+          "[1, 9]"
+        ],
+        "correctOption": 3,
+        "explanation": "range(5) gives 0 to 4; the filter keeps the odd values 1 and 3, which are squared to 1 and 9. 5 is not in range(5)."
+      },
+      {
+        "key": "python-i-04",
+        "topic": "Dictionaries",
+        "prompt": "What does this code print?\n\n```python\nprint({k: len(k) for k in [\"a\", \"bb\", \"a\"]})\n```",
+        "options": [
+          "{'a': 2, 'bb': 2}",
+          "{'a': 1, 'bb': 2, 'a': 1}",
+          "{'a': 1, 'bb': 2}",
+          "[('a', 1), ('bb', 2), ('a', 1)]"
+        ],
+        "correctOption": 2,
+        "explanation": "Dictionary keys are unique: the second \"a\" just sets the same key again. A dict comprehension builds a dict, not a list of pairs."
+      },
+      {
+        "key": "python-i-05",
+        "topic": "Lists",
+        "prompt": "What does this code print?\n\n```python\na = [1, 2, 3]\nb = a[:]\nb.append(4)\nprint(len(a), len(b))\n```",
+        "options": [
+          "3 3",
+          "4 4",
+          "3 4",
+          "4 3"
+        ],
+        "correctOption": 2,
+        "explanation": "The full slice a[:] creates a new (shallow) copy, so appending to b leaves a unchanged."
+      },
+      {
+        "key": "python-i-06",
+        "topic": "Functions",
+        "prompt": "What does this code print?\n\n```python\ndef f(*args, **kwargs):\n    return len(args), sorted(kwargs)\n\nprint(f(1, 2, x=3, y=4))\n```",
+        "options": [
+          "(4, ['x', 'y'])",
+          "(2, ['x', 'y'])",
+          "(2, [3, 4])",
+          "(2, {'x': 3, 'y': 4})"
+        ],
+        "correctOption": 1,
+        "explanation": "*args collects positional arguments into a tuple (1, 2) and **kwargs collects keyword arguments into a dict. sorted on a dict returns its sorted keys."
+      },
+      {
+        "key": "python-i-07",
+        "topic": "Functions",
+        "prompt": "What happens when this code runs?\n\n```python\ncount = 0\n\ndef bump():\n    count += 1\n\nbump()\n```",
+        "options": [
+          "An UnboundLocalError is raised",
+          "count becomes 1",
+          "count stays 0 and nothing is raised",
+          "A SyntaxError is raised"
+        ],
+        "correctOption": 0,
+        "explanation": "Assigning to count inside bump makes count local to the whole function, so count += 1 reads a local that has no value yet. Declare global count (or pass the value in) to fix it."
+      },
+      {
+        "key": "python-i-08",
+        "topic": "Exceptions",
+        "prompt": "What does this code print?\n\n```python\ntry:\n    x = 1 / 1\nexcept ZeroDivisionError:\n    print(\"A\", end=\"\")\nelse:\n    print(\"B\", end=\"\")\nfinally:\n    print(\"C\", end=\"\")\n```",
+        "options": [
+          "AC",
+          "C",
+          "ABC",
+          "BC"
+        ],
+        "correctOption": 3,
+        "explanation": "No exception is raised, so except is skipped, else runs because the try block succeeded, and finally always runs."
+      },
+      {
+        "key": "python-i-09",
+        "topic": "Generators",
+        "prompt": "What does this code print?\n\n```python\ndef gen():\n    yield 1\n    yield 2\n\ng = gen()\nprint(next(g), next(g), next(g, \"done\"))\n```",
+        "options": [
+          "1 2 None",
+          "1 2 done",
+          "1 1 1",
+          "StopIteration"
+        ],
+        "correctOption": 1,
+        "explanation": "Each next resumes the generator until the next yield. When it is exhausted, next returns the default if one is given instead of raising StopIteration."
+      },
+      {
+        "key": "python-i-10",
+        "topic": "Built-ins",
+        "prompt": "What does this code print?\n\n```python\nwords = [\"kiwi\", \"fig\", \"banana\"]\nprint(sorted(words, key=len))\n```",
+        "options": [
+          "['banana', 'fig', 'kiwi']",
+          "['fig', 'kiwi', 'banana']",
+          "['banana', 'kiwi', 'fig']",
+          "[3, 4, 6]"
+        ],
+        "correctOption": 1,
+        "explanation": "key=len sorts by each word's length (3, 4, 6) but returns the words themselves. Alphabetical order would put banana first."
+      },
+      {
+        "key": "python-i-11",
+        "topic": "Built-ins",
+        "prompt": "What does this code print?\n\n```python\nprint(list(zip([1, 2, 3], \"ab\")))\n```",
+        "options": [
+          "[(1, 'a'), (2, 'b')]",
+          "[(1, 'a'), (2, 'b'), (3, None)]",
+          "[(1, 2, 3), ('a', 'b')]",
+          "ValueError"
+        ],
+        "correctOption": 0,
+        "explanation": "zip stops at the shortest input, so 3 has no partner and is dropped. itertools.zip_longest pads with None instead."
+      },
+      {
+        "key": "python-i-12",
+        "topic": "OOP",
+        "prompt": "What does this code print?\n\n```python\nclass Dog:\n    tricks = []\n\n    def add(self, trick):\n        self.tricks.append(trick)\n\na, b = Dog(), Dog()\na.add(\"sit\")\nprint(b.tricks)\n```",
+        "options": [
+          "[]",
+          "['sit']",
+          "AttributeError",
+          "[['sit']]"
+        ],
+        "correctOption": 1,
+        "explanation": "tricks is a class attribute, so every instance shares one list. Create per-instance state in __init__ with self.tricks = []."
+      },
+      {
+        "key": "python-i-13",
+        "topic": "OOP",
+        "prompt": "Which method must a class define so that len(obj) works on its instances?",
+        "options": [
+          "__count__",
+          "__size__",
+          "__length__",
+          "__len__"
+        ],
+        "correctOption": 3,
+        "explanation": "len(obj) calls type(obj).__len__(obj), which must return a non-negative int. The other names have no special meaning."
+      },
+      {
+        "key": "python-i-14",
+        "topic": "Data Types",
+        "prompt": "What does this code print?\n\n```python\na = [1]\nb = [1]\nprint(a == b, a is b)\n```",
+        "options": [
+          "True False",
+          "True True",
+          "False False",
+          "False True"
+        ],
+        "correctOption": 0,
+        "explanation": "== compares values and is compares identity. a and b are equal but are two different list objects."
+      },
+      {
+        "key": "python-i-15",
+        "topic": "Sets",
+        "prompt": "What does this code print?\n\n```python\nprint({1, 2, 3} & {2, 3, 4})\n```",
+        "options": [
+          "TypeError",
+          "{1, 2, 3, 4}",
+          "{1, 4}",
+          "{2, 3}"
+        ],
+        "correctOption": 3,
+        "explanation": "& is set intersection: the elements in both sets. | is union, and ^ (symmetric difference) would give {1, 4}."
+      },
+      {
+        "key": "python-i-16",
+        "topic": "Built-ins",
+        "prompt": "What does this code print?\n\n```python\nprint(list(enumerate(\"ab\", start=1)))\n```",
+        "options": [
+          "[(1, 'a'), (2, 'b')]",
+          "[(0, 'a'), (1, 'b')]",
+          "[('a', 1), ('b', 2)]",
+          "[1, 2]"
+        ],
+        "correctOption": 0,
+        "explanation": "enumerate yields (index, item) pairs, and start=1 makes counting begin at 1 instead of 0."
+      },
+      {
+        "key": "python-i-17",
+        "topic": "File I/O",
+        "prompt": "What does a with open(\"data.txt\") as f: block guarantee?",
+        "options": [
+          "The file is closed when the block ends, even if an exception is raised inside it",
+          "The file is opened read-only and locked against other programs",
+          "The whole file is read into memory first",
+          "Writes are undone if an exception is raised"
+        ],
+        "correctOption": 0,
+        "explanation": "with calls the file's __exit__ method on the way out of the block, which closes it. It does not lock the file or roll anything back."
+      },
+      {
+        "key": "python-i-18",
+        "topic": "Functions",
+        "prompt": "What does this code print?\n\n```python\nprint(list(map(lambda x: x * 2, filter(lambda x: x > 1, [1, 2, 3]))))\n```",
+        "options": [
+          "[2, 4, 6]",
+          "[4, 6]",
+          "[False, True, True]",
+          "[2, 3]"
+        ],
+        "correctOption": 1,
+        "explanation": "filter keeps 2 and 3, then map doubles them to 4 and 6. Both return lazy iterators; list() consumes them."
+      },
+      {
+        "key": "python-i-19",
+        "topic": "Strings",
+        "prompt": "What does this code print?\n\n```python\nprint(\" a,b ,c \".strip().split(\",\"))\n```",
+        "options": [
+          "[' a', 'b ', 'c ']",
+          "['a', 'b', 'c']",
+          "['a', 'b ', 'c']",
+          "['a,b ,c']"
+        ],
+        "correctOption": 2,
+        "explanation": "strip removes only the outer spaces. split(\",\") then cuts at commas and keeps the space inside \"b \", because split does not strip each piece."
+      },
+      {
+        "key": "python-i-20",
+        "topic": "Modules",
+        "prompt": "What is the purpose of if __name__ == \"__main__\": in a module?",
+        "options": [
+          "Make the module importable",
+          "Mark the function that Python always calls first",
+          "Run the code below it only when the file is executed directly, not when it is imported",
+          "Prevent other modules from importing the file"
+        ],
+        "correctOption": 2,
+        "explanation": "When a file is run as a script, __name__ is \"__main__\"; when it is imported, __name__ is the module name. Imports therefore skip the guarded code."
+      }
+    ],
+    "Advanced": [
+      {
+        "key": "python-a-01",
+        "topic": "Functions",
+        "prompt": "What does this code print?\n\n```python\nfuncs = [lambda: i for i in range(3)]\nprint([f() for f in funcs])\n```",
+        "options": [
+          "[0, 0, 0]",
+          "[0, 1, 2]",
+          "[2, 2, 2]",
+          "NameError"
+        ],
+        "correctOption": 2,
+        "explanation": "Closures capture the variable, not its value at creation time (late binding). By the time the lambdas run, i is 2. Bind the value with lambda i=i: i."
+      },
+      {
+        "key": "python-a-02",
+        "topic": "Decorators",
+        "prompt": "What does this code print?\n\n```python\ndef deco(name):\n    def wrap(f):\n        def inner():\n            return name + f()\n        return inner\n    return wrap\n\n@deco(\"A\")\n@deco(\"B\")\ndef hello():\n    return \"!\"\n\nprint(hello())\n```",
+        "options": [
+          "A!",
+          "BA!",
+          "!AB",
+          "AB!"
+        ],
+        "correctOption": 3,
+        "explanation": "Decorators apply bottom-up: hello = deco(\"A\")(deco(\"B\")(hello)). Calling it runs the outer A wrapper, which calls the B wrapper, which calls the original."
+      },
+      {
+        "key": "python-a-03",
+        "topic": "OOP",
+        "prompt": "What does this code print?\n\n```python\nclass A:\n    def who(self): return \"A\"\n\nclass B(A):\n    def who(self): return \"B\" + super().who()\n\nclass C(A):\n    def who(self): return \"C\" + super().who()\n\nclass D(B, C):\n    def who(self): return \"D\" + super().who()\n\nprint(D().who())\n```",
+        "options": [
+          "DCBA",
+          "DBA",
+          "DBACA",
+          "DBCA"
+        ],
+        "correctOption": 3,
+        "explanation": "super() follows the method resolution order, not just the parent class. D's MRO is D, B, C, A (C3 linearisation), so B's super() continues to C and A runs once."
+      },
+      {
+        "key": "python-a-04",
+        "topic": "Data Types",
+        "prompt": "What does this code print?\n\n```python\nimport copy\n\na = [[1, 2], [3]]\nb = copy.copy(a)\nb[0].append(9)\nb.append([4])\nprint(a)\n```",
+        "options": [
+          "[[1, 2], [3]]",
+          "[[1, 2, 9], [3]]",
+          "[[1, 2, 9], [3], [4]]",
+          "[[1, 2], [3], [4]]"
+        ],
+        "correctOption": 1,
+        "explanation": "A shallow copy makes a new outer list that holds the same inner lists. Mutating b[0] is visible through a, but appending to b only changes b. copy.deepcopy copies the inner lists too."
+      },
+      {
+        "key": "python-a-05",
+        "topic": "Concurrency",
+        "prompt": "In the standard (GIL-enabled) CPython build, why does splitting a CPU-bound pure-Python loop across threads usually not make it faster?",
+        "options": [
+          "Threads only start running when they are awaited",
+          "Python threads cannot share memory, so data must be copied between them",
+          "The operating system always runs all Python threads on a single core",
+          "The Global Interpreter Lock lets only one thread execute Python bytecode at a time; use multiprocessing for CPU-bound work"
+        ],
+        "correctOption": 3,
+        "explanation": "The GIL serialises bytecode execution, so threads help with waiting on I/O but not with pure computation. Separate processes each have their own interpreter and GIL."
+      },
+      {
+        "key": "python-a-06",
+        "topic": "Generators",
+        "prompt": "Why is sum(x * x for x in range(10**8)) preferable to sum([x * x for x in range(10**8)])?",
+        "options": [
+          "The generator expression runs in parallel on all CPU cores",
+          "The generator expression produces values one at a time, so memory stays constant instead of holding 100 million results",
+          "The list version gives a wrong total because of integer overflow",
+          "sum() only accepts generators"
+        ],
+        "correctOption": 1,
+        "explanation": "A list comprehension builds the whole list before sum starts. A generator yields lazily. Python ints never overflow, so both totals are correct."
+      },
+      {
+        "key": "python-a-07",
+        "topic": "Dictionaries",
+        "prompt": "What does this code print?\n\n```python\nd = {}\nd[\"b\"] = 1\nd[\"a\"] = 2\nd[\"b\"] = 3\nprint(list(d))\n```",
+        "options": [
+          "['a', 'b', 'b']",
+          "['a', 'b']",
+          "['b', 'a']",
+          "['b', 'a', 'b']"
+        ],
+        "correctOption": 2,
+        "explanation": "Since Python 3.7, dicts keep insertion order. Updating the value of an existing key does not move it, so \"b\" stays first."
+      },
+      {
+        "key": "python-a-08",
+        "topic": "OOP",
+        "prompt": "What happens when this code runs?\n\n```python\nclass Temp:\n    def __init__(self):\n        self._c = 0\n\n    @property\n    def c(self):\n        return self._c\n\nt = Temp()\nt.c = 5\n```",
+        "options": [
+          "An AttributeError is raised because the property has no setter",
+          "t.c becomes 5",
+          "A new instance attribute c shadows the property",
+          "_c becomes 5"
+        ],
+        "correctOption": 0,
+        "explanation": "A property is a data descriptor on the class. Without an @c.setter, assignment through it fails with AttributeError instead of creating an instance attribute."
+      },
+      {
+        "key": "python-a-09",
+        "topic": "OOP",
+        "prompt": "What happens when this code runs?\n\n```python\nclass P:\n    def __init__(self, x):\n        self.x = x\n\n    def __eq__(self, other):\n        return self.x == other.x\n\ns = {P(1)}\n```",
+        "options": [
+          "A TypeError is raised because P instances are unhashable",
+          "A set with one P is created",
+          "An AttributeError is raised",
+          "The set uses object identity as the hash"
+        ],
+        "correctOption": 0,
+        "explanation": "Defining __eq__ without __hash__ sets __hash__ to None, because equal objects must hash equally. Define __hash__ (for example hash(self.x)) to use them in sets or as dict keys."
+      },
+      {
+        "key": "python-a-10",
+        "topic": "Generators",
+        "prompt": "What does this code print?\n\n```python\nnums = (n * 2 for n in range(3))\nprint(sum(nums), sum(nums))\n```",
+        "options": [
+          "6 0",
+          "6 6",
+          "0 6",
+          "6 None"
+        ],
+        "correctOption": 0,
+        "explanation": "A generator can be iterated only once. The first sum consumes 0, 2 and 4; the second sees an exhausted generator and returns 0."
+      },
+      {
+        "key": "python-a-11",
+        "topic": "Concurrency",
+        "prompt": "What does this code print?\n\n```python\nimport asyncio\n\nasync def job(name, delay):\n    await asyncio.sleep(delay)\n    print(name, end=\"\")\n\nasync def main():\n    await asyncio.gather(job(\"A\", 0.2), job(\"B\", 0.1), job(\"C\", 0))\n\nasyncio.run(main())\n```",
+        "options": [
+          "A",
+          "ABC",
+          "CBA",
+          "BCA"
+        ],
+        "correctOption": 2,
+        "explanation": "gather runs the coroutines concurrently on one event loop. Each prints when its sleep finishes, so the shortest delay prints first. gather returns results in argument order, but these prints happen in completion order."
+      },
+      {
+        "key": "python-a-12",
+        "topic": "Context Managers",
+        "prompt": "What does this code print?\n\n```python\nclass Quiet:\n    def __enter__(self):\n        return self\n\n    def __exit__(self, exc_type, exc, tb):\n        print(\"exit\", end=\" \")\n        return True\n\nwith Quiet():\n    raise ValueError(\"x\")\nprint(\"after\")\n```",
+        "options": [
+          "exit after",
+          "exit",
+          "after",
+          "ValueError: x"
+        ],
+        "correctOption": 0,
+        "explanation": "__exit__ always runs. Returning a true value tells Python the exception was handled, so it is suppressed and execution continues after the with block."
+      },
+      {
+        "key": "python-a-13",
+        "topic": "Performance",
+        "prompt": "A loop runs if x not in seen: seen.append(x) for 100,000 items, where seen is a list. What is the overall time complexity, and what is the fix?",
+        "options": [
+          "O(n log n), because lists are kept sorted",
+          "O(n), because in on a list is constant time",
+          "O(n²), because each membership test scans the list; make seen a set for average O(n) overall",
+          "O(n²), and there is no faster way in Python"
+        ],
+        "correctOption": 2,
+        "explanation": "in on a list is a linear scan, so n checks cost O(n²). A set is a hash table with average O(1) membership, bringing the loop to O(n)."
+      },
+      {
+        "key": "python-a-14",
+        "topic": "OOP",
+        "prompt": "What does this code print?\n\n```python\nclass A:\n    def __init__(self):\n        self.__secret = 1\n\na = A()\nprint(hasattr(a, \"__secret\"), hasattr(a, \"_A__secret\"))\n```",
+        "options": [
+          "False True",
+          "True False",
+          "True True",
+          "False False"
+        ],
+        "correctOption": 0,
+        "explanation": "Names with two leading underscores inside a class are mangled to _ClassName__name. This avoids clashes in subclasses; it is not real privacy."
+      },
+      {
+        "key": "python-a-15",
+        "topic": "Functions",
+        "prompt": "What does this code print?\n\n```python\ndef counter():\n    n = 0\n    def inc():\n        nonlocal n\n        n += 1\n        return n\n    return inc\n\nc = counter()\nc()\nc()\nprint(c())\n```",
+        "options": [
+          "UnboundLocalError",
+          "1",
+          "0",
+          "3"
+        ],
+        "correctOption": 3,
+        "explanation": "nonlocal makes n refer to the enclosing function's variable, which the closure keeps alive between calls. Without nonlocal, n += 1 would raise UnboundLocalError."
+      },
+      {
+        "key": "python-a-16",
+        "topic": "OOP",
+        "prompt": "What does defining __slots__ = (\"x\", \"y\") in a class do?",
+        "options": [
+          "It makes x and y class attributes shared by all instances",
+          "It makes x and y read-only",
+          "Instances store only x and y, without a per-instance __dict__, which saves memory and blocks other attributes",
+          "It lets the class be used with the multiprocessing module"
+        ],
+        "correctOption": 2,
+        "explanation": "__slots__ replaces the per-instance dict with fixed storage. Assigning an attribute not listed raises AttributeError."
+      },
+      {
+        "key": "python-a-17",
+        "topic": "Exceptions",
+        "prompt": "What does this code print?\n\n```python\ntry:\n    int(\"x\")\nexcept Exception:\n    print(\"general\")\nexcept ValueError:\n    print(\"value\")\n```",
+        "options": [
+          "value",
+          "general",
+          "general and then value on a new line",
+          "ValueError: invalid literal"
+        ],
+        "correctOption": 1,
+        "explanation": "except clauses are checked in order and the first match wins. ValueError is a subclass of Exception, so the general handler catches it and the specific one is unreachable. Put specific handlers first."
+      },
+      {
+        "key": "python-a-18",
+        "topic": "Comprehensions",
+        "prompt": "What does this code print?\n\n```python\nx = \"outer\"\nsquares = [x * x for x in range(3)]\nprint(x)\n```",
+        "options": [
+          "NameError",
+          "4",
+          "2",
+          "outer"
+        ],
+        "correctOption": 3,
+        "explanation": "In Python 3 a comprehension has its own scope, so its loop variable does not leak into or overwrite the surrounding x."
+      },
+      {
+        "key": "python-a-19",
+        "topic": "Data Types",
+        "prompt": "What does this code print?\n\n```python\nprint(0.1 + 0.2 == 0.3, round(2.5), round(3.5))\n```",
+        "options": [
+          "True 3 4",
+          "False 2 4",
+          "False 3 4",
+          "True 2 4"
+        ],
+        "correctOption": 1,
+        "explanation": "0.1 and 0.2 are not exact in binary floating point, so their sum is 0.30000000000000004. round uses round-half-to-even (banker's rounding), so 2.5 rounds to 2 and 3.5 to 4."
+      },
+      {
+        "key": "python-a-20",
+        "topic": "Built-ins",
+        "prompt": "What does this code print?\n\n```python\npeople = [(\"ann\", 30), (\"bob\", 25), (\"cy\", 30), (\"di\", 25)]\npeople.sort(key=lambda p: p[1])\nprint([name for name, _ in people])\n```",
+        "options": [
+          "['di', 'bob', 'cy', 'ann']",
+          "['bob', 'di', 'ann', 'cy']",
+          "['bob', 'di', 'cy', 'ann']",
+          "['ann', 'bob', 'cy', 'di']"
+        ],
+        "correctOption": 1,
+        "explanation": "Python's sort (Timsort) is stable: items with equal keys keep their original relative order. So bob stays before di, and ann before cy."
+      }
+    ]
+  }
+}
