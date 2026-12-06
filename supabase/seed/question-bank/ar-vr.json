@@ -1,0 +1,791 @@
+{
+  "skillId": "ar-vr",
+  "levels": {
+    "Beginner": [
+      {
+        "key": "ar-vr-b-01",
+        "topic": "Fundamentals",
+        "prompt": "What is the key difference between augmented reality (AR) and virtual reality (VR)?",
+        "options": [
+          "AR adds digital content to a view of the real world; VR replaces the real world with a fully virtual one",
+          "AR needs a headset and VR does not",
+          "VR is only for games and AR only for work",
+          "They are the same"
+        ],
+        "correctOption": 0,
+        "explanation": "Phone-based AR overlays objects on the camera view. VR headsets block out the surroundings."
+      },
+      {
+        "key": "ar-vr-b-02",
+        "topic": "Fundamentals",
+        "prompt": "What makes mixed reality (MR) different from simple AR overlays?",
+        "options": [
+          "MR has no real-world view",
+          "MR uses only audio",
+          "Virtual objects understand and interact with the real environment, for example hiding behind a real table",
+          "MR is a type of 360° video"
+        ],
+        "correctOption": 2,
+        "explanation": "The terms overlap in practice. The key idea is spatial understanding: surfaces, depth and occlusion."
+      },
+      {
+        "key": "ar-vr-b-03",
+        "topic": "Tracking",
+        "prompt": "How does 6DoF tracking differ from 3DoF?",
+        "options": [
+          "6DoF tracks six controllers",
+          "6DoF tracks position (moving in x, y and z) as well as rotation; 3DoF tracks rotation only",
+          "3DoF is more accurate",
+          "6DoF tracks only the eyes"
+        ],
+        "correctOption": 1,
+        "explanation": "With 3DoF, leaning or walking does nothing in the scene, which can feel wrong and cause discomfort."
+      },
+      {
+        "key": "ar-vr-b-04",
+        "topic": "Comfort",
+        "prompt": "Why is a steady, high frame rate especially important in VR?",
+        "options": [
+          "It is only needed for multiplayer",
+          "It makes textures sharper",
+          "It reduces the download size",
+          "Dropped or uneven frames make the view lag behind head movement, causing discomfort and motion sickness"
+        ],
+        "correctOption": 3,
+        "explanation": "Headsets usually target 72 to 120 Hz. Keeping the frame rate steady matters more than peak detail."
+      },
+      {
+        "key": "ar-vr-b-05",
+        "topic": "Performance",
+        "prompt": "A headset runs at 90 Hz. About how much time does each frame have to render?",
+        "options": [
+          "About 90 ms",
+          "About 11.1 ms",
+          "About 16.7 ms",
+          "About 1.1 ms"
+        ],
+        "correctOption": 1,
+        "explanation": "1000 ms / 90 ≈ 11.1 ms, including both eyes, game logic and physics. At 60 Hz it would be 16.7 ms."
+      },
+      {
+        "key": "ar-vr-b-06",
+        "topic": "Unity",
+        "prompt": "In Unity, what is the relationship between GameObjects and components?",
+        "options": [
+          "GameObjects are only for UI",
+          "Components contain GameObjects",
+          "They are the same thing",
+          "A GameObject is a container, and components such as Transform, Renderer and scripts give it appearance and behaviour"
+        ],
+        "correctOption": 3,
+        "explanation": "Every GameObject has a Transform. You build behaviour by combining components rather than through deep inheritance."
+      },
+      {
+        "key": "ar-vr-b-07",
+        "topic": "Unity",
+        "prompt": "How often is a MonoBehaviour's Update method called?",
+        "options": [
+          "Once per rendered frame",
+          "Once per second",
+          "Only when the object is clicked",
+          "Only once, at start-up"
+        ],
+        "correctOption": 0,
+        "explanation": "Frame times vary, so movement inside Update should be scaled by Time.deltaTime."
+      },
+      {
+        "key": "ar-vr-b-08",
+        "topic": "Unity",
+        "prompt": "In Unity XR projects, what real-world size does 1 unit usually represent?",
+        "options": [
+          "1 centimetre",
+          "1 metre",
+          "1 foot",
+          "1 pixel"
+        ],
+        "correctOption": 1,
+        "explanation": "Physics and XR tracking assume metres. Using the wrong scale makes objects feel huge or tiny and physics behave strangely."
+      },
+      {
+        "key": "ar-vr-b-09",
+        "topic": "Unity",
+        "prompt": "What is a prefab in Unity?",
+        "options": [
+          "A paid asset store package",
+          "A pre-built Unity scene",
+          "A reusable GameObject template, saved as an asset, that can be placed many times and updated in one place",
+          "A compressed texture"
+        ],
+        "correctOption": 2,
+        "explanation": "Changing the prefab updates every instance, apart from the properties an instance has overridden."
+      },
+      {
+        "key": "ar-vr-b-10",
+        "topic": "Unity",
+        "prompt": "Which axis points up in Unity's coordinate system?",
+        "options": [
+          "X",
+          "Z",
+          "Y",
+          "W"
+        ],
+        "correctOption": 2,
+        "explanation": "Unity is Y-up and left-handed, with +Z forward. Some modelling tools are Z-up, so imported models may need rotating."
+      },
+      {
+        "key": "ar-vr-b-11",
+        "topic": "Locomotion",
+        "prompt": "Why do many VR apps offer teleportation for moving around?",
+        "options": [
+          "It improves graphics quality",
+          "It is easier to program than walking",
+          "It avoids the smooth artificial motion that causes motion sickness for many people",
+          "It saves battery"
+        ],
+        "correctOption": 2,
+        "explanation": "The eyes see movement that the inner ear does not feel. Teleporting removes that mismatch."
+      },
+      {
+        "key": "ar-vr-b-12",
+        "topic": "Interaction",
+        "prompt": "How do VR users usually select objects that are out of arm's reach?",
+        "options": [
+          "With voice only",
+          "By walking up to every object",
+          "With a ray cast from the controller or hand, like a laser pointer",
+          "By typing the object's name"
+        ],
+        "correctOption": 2,
+        "explanation": "Ray-based selection is precise at a distance. Direct grabbing feels more natural for nearby objects."
+      },
+      {
+        "key": "ar-vr-b-13",
+        "topic": "Displays",
+        "prompt": "In a headset, what does field of view (FOV) describe?",
+        "options": [
+          "The screen's resolution",
+          "How wide an angle of the scene the user can see at once",
+          "How far away objects can be rendered",
+          "The frame rate"
+        ],
+        "correctOption": 1,
+        "explanation": "Typical consumer headsets show about 90 to 110 degrees horizontally, less than human vision."
+      },
+      {
+        "key": "ar-vr-b-14",
+        "topic": "Audio",
+        "prompt": "What does spatial audio do in XR?",
+        "options": [
+          "It plays sound from both speakers equally",
+          "It makes audio louder",
+          "It removes background noise",
+          "It makes sounds seem to come from specific 3D positions, changing as the user moves their head"
+        ],
+        "correctOption": 3,
+        "explanation": "It relies on head tracking and head-related transfer functions (HRTFs), and helps users find things they cannot see."
+      },
+      {
+        "key": "ar-vr-b-15",
+        "topic": "Hardware",
+        "prompt": "What is passthrough on a VR headset?",
+        "options": [
+          "Streaming games from a PC",
+          "Sending video to a TV",
+          "Transparent lenses",
+          "Showing the real surroundings through the headset's cameras"
+        ],
+        "correctOption": 3,
+        "explanation": "Colour passthrough enables mixed reality on VR headsets and lets users check their surroundings safely."
+      },
+      {
+        "key": "ar-vr-b-16",
+        "topic": "AR Tracking",
+        "prompt": "What does plane detection do in AR frameworks such as ARKit and ARCore?",
+        "options": [
+          "It detects aircraft",
+          "It finds flat surfaces such as floors, tables and walls, so content can be placed on them",
+          "It flattens 3D models",
+          "It measures Wi-Fi signals"
+        ],
+        "correctOption": 1,
+        "explanation": "Planes are estimated from camera feature points and grow as the user moves the device around."
+      },
+      {
+        "key": "ar-vr-b-17",
+        "topic": "AR Tracking",
+        "prompt": "What is an anchor in AR?",
+        "options": [
+          "A tracked real-world position and orientation that keeps virtual content fixed in place as tracking improves",
+          "A heavy virtual object",
+          "A type of shader",
+          "The camera's starting position"
+        ],
+        "correctOption": 0,
+        "explanation": "Content attached to anchors stays put when the system refines its understanding of the world."
+      },
+      {
+        "key": "ar-vr-b-18",
+        "topic": "Prototyping",
+        "prompt": "Why start an XR project with low-fidelity prototypes, such as grey boxes or paper sketches?",
+        "options": [
+          "They run faster on headsets",
+          "They look better to users",
+          "They are required by app stores",
+          "They test scale, layout and interaction quickly and cheaply before time is spent on detailed art"
+        ],
+        "correctOption": 3,
+        "explanation": "Many XR problems, such as wrong scale or awkward reach, only show up inside the headset, so test early."
+      },
+      {
+        "key": "ar-vr-b-19",
+        "topic": "Spatial Design",
+        "prompt": "Where should text panels in VR usually be placed for comfort?",
+        "options": [
+          "Around 1 to 2 metres or more away, roughly at eye level and within a comfortable viewing angle",
+          "Very close to the eyes",
+          "Directly above the user's head",
+          "Behind the user"
+        ],
+        "correctOption": 0,
+        "explanation": "Content that is too close strains the eyes, and content that is far off-centre forces neck movement."
+      },
+      {
+        "key": "ar-vr-b-20",
+        "topic": "Standards",
+        "prompt": "What is OpenXR?",
+        "options": [
+          "An open, royalty-free standard API that lets XR apps run on headsets from different vendors",
+          "A 3D modelling program",
+          "A headset made by one company",
+          "A video file format"
+        ],
+        "correctOption": 0,
+        "explanation": "Engines such as Unity and Unreal support OpenXR, which reduces the need for vendor-specific code."
+      }
+    ],
+    "Intermediate": [
+      {
+        "key": "ar-vr-i-01",
+        "topic": "Unity",
+        "prompt": "An object moves at 2 m/s using transform.position += direction * speed * Time.deltaTime. At 90 fps, about how far does it move each frame?",
+        "options": [
+          "2 m",
+          "About 0.022 m",
+          "0.2 m",
+          "180 m"
+        ],
+        "correctOption": 1,
+        "explanation": "deltaTime ≈ 1/90 s, so 2 × 1/90 ≈ 0.022 m. Multiplying by deltaTime keeps speed the same at any frame rate."
+      },
+      {
+        "key": "ar-vr-i-02",
+        "topic": "Unity",
+        "prompt": "Why should physics code, such as applying forces to a Rigidbody, go in FixedUpdate?",
+        "options": [
+          "FixedUpdate runs at the fixed physics timestep (0.02 s by default), so physics stays stable whatever the frame rate",
+          "FixedUpdate runs faster than Update",
+          "Update cannot access Rigidbody",
+          "FixedUpdate runs only once"
+        ],
+        "correctOption": 0,
+        "explanation": "Read input in Update and apply it in FixedUpdate. VR projects often lower the timestep to match the display rate."
+      },
+      {
+        "key": "ar-vr-i-03",
+        "topic": "Unity",
+        "prompt": "In what order does Unity call these methods on a newly enabled script?",
+        "options": [
+          "Awake, then Start, then Update every frame",
+          "Start, then Awake, then Update",
+          "Update, then Start, then Awake",
+          "All at the same time"
+        ],
+        "correctOption": 0,
+        "explanation": "Awake sets up the object's own references. Start runs before the first Update, after every object has had Awake called."
+      },
+      {
+        "key": "ar-vr-i-04",
+        "topic": "Unity",
+        "prompt": "Two objects should bounce off each other with Unity physics. What do they need?",
+        "options": [
+          "Only a Renderer",
+          "Colliders on both, and a Rigidbody on at least one that moves",
+          "Only scripts",
+          "The same material"
+        ],
+        "correctOption": 1,
+        "explanation": "Colliders define shape and Rigidbodies make objects move under physics. Moving colliders without a Rigidbody works poorly."
+      },
+      {
+        "key": "ar-vr-i-05",
+        "topic": "Tracking",
+        "prompt": "How does inside-out tracking differ from outside-in tracking?",
+        "options": [
+          "Inside-out needs base stations",
+          "They are the same",
+          "Inside-out uses cameras on the headset itself; outside-in uses external sensors or base stations placed in the room",
+          "Outside-in uses no sensors"
+        ],
+        "correctOption": 2,
+        "explanation": "Inside-out needs no setup and suits standalone headsets. Outside-in can be very precise but limits where you can play."
+      },
+      {
+        "key": "ar-vr-i-06",
+        "topic": "Tracking",
+        "prompt": "What does SLAM stand for, and what does it do?",
+        "options": [
+          "Scene lighting and material: matching virtual lighting",
+          "Simultaneous localisation and mapping: building a map of the surroundings while tracking the device within it",
+          "Sound location and mixing: placing audio",
+          "Single-lens AR mode: phone AR"
+        ],
+        "correctOption": 1,
+        "explanation": "SLAM is the core of AR tracking and inside-out headset tracking."
+      },
+      {
+        "key": "ar-vr-i-07",
+        "topic": "Perception",
+        "prompt": "What is the vergence-accommodation conflict in headsets?",
+        "options": [
+          "A rendering bug",
+          "A conflict between two controllers",
+          "The eyes converge on a virtual object's distance, but they focus on the display at a fixed distance, which can cause eye strain",
+          "Lag between audio and video"
+        ],
+        "correctOption": 2,
+        "explanation": "Varifocal and light-field displays aim to solve it. Meanwhile, avoid long periods of very close content."
+      },
+      {
+        "key": "ar-vr-i-08",
+        "topic": "Performance",
+        "prompt": "What is motion-to-photon latency?",
+        "options": [
+          "The battery charging time",
+          "The time to load a scene",
+          "Network ping in multiplayer",
+          "The time between a head movement and the matching image reaching the display"
+        ],
+        "correctOption": 3,
+        "explanation": "Keeping it under about 20 ms helps the virtual world feel stable. Prediction and reprojection help achieve this."
+      },
+      {
+        "key": "ar-vr-i-09",
+        "topic": "Displays",
+        "prompt": "A headset shows 2,000 pixels per eye across a 100° horizontal field of view. About how many pixels per degree is that?",
+        "options": [
+          "20",
+          "200",
+          "2",
+          "50"
+        ],
+        "correctOption": 0,
+        "explanation": "2000 / 100 = 20 pixels per degree, ignoring lens distortion. Human visual acuity is often quoted as about 60."
+      },
+      {
+        "key": "ar-vr-i-10",
+        "topic": "3D Math",
+        "prompt": "The user faces direction (0, 0, 1). An object lies in the normalised direction (0.6, 0, 0.8). About what angle is it from where the user faces?",
+        "options": [
+          "About 37°",
+          "About 53°",
+          "About 90°",
+          "0°"
+        ],
+        "correctOption": 0,
+        "explanation": "The dot product of unit vectors is the cosine of the angle: acos(0.8) ≈ 36.9°. A dot product of 1 means directly ahead and 0 means 90° to the side."
+      },
+      {
+        "key": "ar-vr-i-11",
+        "topic": "3D Math",
+        "prompt": "What is the distance between the points (1, 2, 3) and (4, 6, 3)?",
+        "options": [
+          "25",
+          "7",
+          "5",
+          "√7"
+        ],
+        "correctOption": 2,
+        "explanation": "√(3² + 4² + 0²) = √25 = 5. Comparing squared distances avoids the square root when you only need to know which is closer."
+      },
+      {
+        "key": "ar-vr-i-12",
+        "topic": "3D Math",
+        "prompt": "What is Lerp(0, 10, 0.25)?",
+        "options": [
+          "10.25",
+          "0.25",
+          "7.5",
+          "2.5"
+        ],
+        "correctOption": 3,
+        "explanation": "Linear interpolation: a + (b - a) × t = 0 + 10 × 0.25 = 2.5. It is used for smooth movement and fades."
+      },
+      {
+        "key": "ar-vr-i-13",
+        "topic": "Rendering",
+        "prompt": "What is foveated rendering?",
+        "options": [
+          "Rendering full detail only where the user is looking (or at the centre of the view) and lower detail at the edges",
+          "Rendering only the foreground",
+          "Rendering at a higher frame rate",
+          "Rendering in black and white"
+        ],
+        "correctOption": 0,
+        "explanation": "The eye sees fine detail only in a small central region. Eye-tracked foveation saves the most GPU work."
+      },
+      {
+        "key": "ar-vr-i-14",
+        "topic": "Performance",
+        "prompt": "Why reduce the number of draw calls in an XR scene?",
+        "options": [
+          "Fewer draw calls make textures sharper",
+          "Draw calls use battery only on Android",
+          "Each draw call has CPU overhead, and the scene is drawn for two eyes within a tight frame budget",
+          "They are limited to 10 per frame"
+        ],
+        "correctOption": 2,
+        "explanation": "Batching, combining meshes, texture atlases and GPU instancing all reduce draw calls."
+      },
+      {
+        "key": "ar-vr-i-15",
+        "topic": "Performance",
+        "prompt": "What does level of detail (LOD) do?",
+        "options": [
+          "It compresses audio",
+          "It increases detail everywhere",
+          "It changes the frame rate",
+          "It switches to simpler versions of a model as it gets further from the camera"
+        ],
+        "correctOption": 3,
+        "explanation": "Distant objects cover few pixels, so fewer triangles there look the same and cost much less."
+      },
+      {
+        "key": "ar-vr-i-16",
+        "topic": "Rendering",
+        "prompt": "What does single-pass instanced stereo rendering achieve?",
+        "options": [
+          "It renders only one eye",
+          "It renders both eye views in one pass, roughly halving the CPU work of issuing draw calls",
+          "It disables shadows",
+          "It doubles the resolution"
+        ],
+        "correctOption": 1,
+        "explanation": "Rendering each eye separately would repeat every draw call."
+      },
+      {
+        "key": "ar-vr-i-17",
+        "topic": "3D Math",
+        "prompt": "Why do 3D engines store rotations as quaternions rather than Euler angles?",
+        "options": [
+          "They use less memory than one number",
+          "Quaternions avoid gimbal lock and interpolate smoothly between orientations",
+          "They are easier for people to read",
+          "Euler angles cannot represent rotations"
+        ],
+        "correctOption": 1,
+        "explanation": "Gimbal lock loses a degree of freedom when two rotation axes line up. Inspectors still show Euler angles because people find them easier to read."
+      },
+      {
+        "key": "ar-vr-i-18",
+        "topic": "AR Interaction",
+        "prompt": "How does an AR app usually place an object where the user taps the screen?",
+        "options": [
+          "It uses GPS",
+          "It places the object at the camera's position",
+          "It asks the user to type coordinates",
+          "It casts a ray from the tap point into the scene and places the object where the ray hits a detected surface"
+        ],
+        "correctOption": 3,
+        "explanation": "This is called a hit test or raycast against trackables, such as detected planes or depth."
+      },
+      {
+        "key": "ar-vr-i-19",
+        "topic": "AR Rendering",
+        "prompt": "What is needed for a real person to correctly hide a virtual object standing behind them in AR?",
+        "options": [
+          "A higher frame rate",
+          "A brighter virtual object",
+          "Depth information about the real scene, so the renderer knows which is closer",
+          "Spatial audio"
+        ],
+        "correctOption": 2,
+        "explanation": "Without occlusion, virtual objects always draw on top of the real world, which breaks the illusion."
+      },
+      {
+        "key": "ar-vr-i-20",
+        "topic": "Interaction",
+        "prompt": "Which gesture is commonly used to select with hand tracking?",
+        "options": [
+          "Waving both arms",
+          "Clapping",
+          "A thumbs up",
+          "A pinch between thumb and index finger"
+        ],
+        "correctOption": 3,
+        "explanation": "A pinch is easy to detect reliably and gives a clear moment of selection, like a mouse click."
+      }
+    ],
+    "Advanced": [
+      {
+        "key": "ar-vr-a-01",
+        "topic": "Rendering",
+        "prompt": "What does asynchronous reprojection (such as timewarp or spacewarp) do when an app misses a frame?",
+        "options": [
+          "It pauses the app",
+          "It shifts or re-renders the last frame using the newest head pose, so the view still follows head movement",
+          "It lowers the resolution permanently",
+          "It shows a black frame"
+        ],
+        "correctOption": 1,
+        "explanation": "It hides occasional dropped frames, but it cannot fully hide moving objects or constant overload. Optimisation is still needed."
+      },
+      {
+        "key": "ar-vr-a-02",
+        "topic": "3D Math",
+        "prompt": "Unity uses a left-handed coordinate system. Why does that matter when importing data from right-handed tools?",
+        "options": [
+          "It only affects colours",
+          "It does not matter",
+          "Left-handed systems cannot rotate",
+          "Positions and rotations must be converted, usually by flipping one axis, or models and motion appear mirrored"
+        ],
+        "correctOption": 3,
+        "explanation": "OpenGL and many modelling tools are right-handed. Exporters and importers often handle the conversion, but custom data needs care."
+      },
+      {
+        "key": "ar-vr-a-03",
+        "topic": "3D Math",
+        "prompt": "Is quaternion multiplication commutative, so that q1 × q2 always equals q2 × q1?",
+        "options": [
+          "No; the order of rotations matters, so q1 × q2 is generally different from q2 × q1",
+          "Yes, always",
+          "Only for unit quaternions",
+          "Only in Unity"
+        ],
+        "correctOption": 0,
+        "explanation": "Rotating 90° about Y and then 90° about X gives a different orientation from doing it the other way round."
+      },
+      {
+        "key": "ar-vr-a-04",
+        "topic": "3D Math",
+        "prompt": "In Unity (Y-up), the vector (1, 0, 0) is rotated by Quaternion.Euler(0, 90, 0). What is the result?",
+        "options": [
+          "(0, 0, 1)",
+          "(0, 0, -1)",
+          "(0, 1, 0)",
+          "(-1, 0, 0)"
+        ],
+        "correctOption": 1,
+        "explanation": "A 90° yaw turns forward (+Z) into right (+X), and right (+X) into back (-Z). Rotation about Y maps (x, z) to (x cos θ + z sin θ, -x sin θ + z cos θ)."
+      },
+      {
+        "key": "ar-vr-a-05",
+        "topic": "Precision",
+        "prompt": "Objects jitter when the player is several kilometres from the world origin. Why, and what is a common fix?",
+        "options": [
+          "The GPU overheats; lower the graphics settings",
+          "32-bit floats lose precision far from the origin; a \"floating origin\" periodically shifts the world back towards zero",
+          "Physics is disabled far away; enable it",
+          "Textures fail to load; use smaller textures"
+        ],
+        "correctOption": 1,
+        "explanation": "A float has about 7 significant digits, so at 10 km positions can only change in steps of about a millimetre, which is visible in XR."
+      },
+      {
+        "key": "ar-vr-a-06",
+        "topic": "Performance",
+        "prompt": "A headset runs at 120 Hz. What is the total frame budget for rendering both eyes?",
+        "options": [
+          "About 4.2 ms",
+          "About 16.7 ms",
+          "About 8.3 ms",
+          "About 11.1 ms"
+        ],
+        "correctOption": 2,
+        "explanation": "1000 / 120 ≈ 8.33 ms for the whole frame. Both eyes share it; it is not doubled."
+      },
+      {
+        "key": "ar-vr-a-07",
+        "topic": "Physics",
+        "prompt": "A fast-moving thrown object sometimes passes straight through a thin wall. What causes it, and what helps?",
+        "options": [
+          "The wall has no Renderer; add one",
+          "Wrong materials; use rubber",
+          "Tunnelling: at discrete timesteps the object jumps past the wall; continuous collision detection helps",
+          "Gravity is too strong; reduce it"
+        ],
+        "correctOption": 2,
+        "explanation": "Discrete collision checks only test positions at each timestep, so fast, small objects can skip over thin colliders."
+      },
+      {
+        "key": "ar-vr-a-08",
+        "topic": "Comfort",
+        "prompt": "What is vection, and why does it matter for VR comfort?",
+        "options": [
+          "Controller vibration",
+          "Visual noise in the display",
+          "The feeling of self-motion from visual movement alone; without matching inner-ear signals it causes motion sickness",
+          "The time a headset takes to warm up"
+        ],
+        "correctOption": 2,
+        "explanation": "Constant speed, no artificial acceleration, a reduced field of view while moving, and snap turning all reduce it."
+      },
+      {
+        "key": "ar-vr-a-09",
+        "topic": "Spatial Design",
+        "prompt": "Why is head-locked UI (fixed to the user's view) usually uncomfortable in VR?",
+        "options": [
+          "It is not supported by engines",
+          "It uses more GPU",
+          "It cannot show text",
+          "It moves with every head movement, so users cannot look at it naturally; world-locked or \"lazy-follow\" UI feels better"
+        ],
+        "correctOption": 3,
+        "explanation": "Small head-locked elements such as a reticle are fine. Large panels should sit in the world or follow gently."
+      },
+      {
+        "key": "ar-vr-a-10",
+        "topic": "Tracking",
+        "prompt": "Why does position estimated only from an accelerometer drift away so quickly?",
+        "options": [
+          "Accelerometers measure rotation, not movement",
+          "Position comes from integrating acceleration twice, so small errors grow roughly with the square of time",
+          "They only work outdoors",
+          "They are too slow to sample"
+        ],
+        "correctOption": 1,
+        "explanation": "Headsets fuse the IMU with cameras (visual-inertial odometry): the IMU gives fast updates and the cameras correct drift."
+      },
+      {
+        "key": "ar-vr-a-11",
+        "topic": "Tracking",
+        "prompt": "What is visual-inertial odometry (VIO)?",
+        "options": [
+          "Combining camera images with IMU readings to estimate motion: fast and smooth from the IMU, drift-corrected by the camera",
+          "Using two cameras to measure depth only",
+          "Tracking eye movement",
+          "Measuring battery use"
+        ],
+        "correctOption": 0,
+        "explanation": "This sensor fusion is behind phone AR and standalone headsets."
+      },
+      {
+        "key": "ar-vr-a-12",
+        "topic": "AR Tracking",
+        "prompt": "What do persistent or cloud anchors allow?",
+        "options": [
+          "Storing 3D models in the cloud",
+          "Saving a real-world location so content reappears in the same place in later sessions or on other users' devices",
+          "Faster rendering",
+          "Offline maps"
+        ],
+        "correctOption": 1,
+        "explanation": "The device relocalises by matching what it sees against stored visual features of the place."
+      },
+      {
+        "key": "ar-vr-a-13",
+        "topic": "Performance",
+        "prompt": "Why should Unity scripts avoid creating new objects or strings every frame?",
+        "options": [
+          "It uses more battery only",
+          "Allocation is not allowed in Update",
+          "The allocations build up garbage, and garbage collection pauses can cause dropped frames that users feel in XR",
+          "It breaks physics"
+        ],
+        "correctOption": 2,
+        "explanation": "Cache references, reuse buffers and use object pools. The profiler shows per-frame allocations."
+      },
+      {
+        "key": "ar-vr-a-14",
+        "topic": "Performance",
+        "prompt": "Why are many overlapping transparent particles costly on mobile XR headsets?",
+        "options": [
+          "They increase the download size",
+          "Transparency is not supported",
+          "Particles use the CPU only",
+          "Each layer must be blended pixel by pixel (overdraw), which uses up the GPU's limited fill rate"
+        ],
+        "correctOption": 3,
+        "explanation": "Use fewer, smaller particles, simpler shaders and opaque geometry where possible."
+      },
+      {
+        "key": "ar-vr-a-15",
+        "topic": "User Research",
+        "prompt": "What is especially important when user-testing a VR prototype?",
+        "options": [
+          "Testing only in screenshots",
+          "Testing only with the development team",
+          "Watching for discomfort and testing with a varied group of people, since sensitivity to motion and reach differ widely",
+          "Asking users to stay in for hours"
+        ],
+        "correctOption": 2,
+        "explanation": "Developers get used to their own app. New users reveal motion sickness, confusion and accessibility problems."
+      },
+      {
+        "key": "ar-vr-a-16",
+        "topic": "Displays",
+        "prompt": "What happens if a headset's lens spacing does not match the user's interpupillary distance (IPD)?",
+        "options": [
+          "Eye strain and blur, and a wrong sense of scale and depth",
+          "The frame rate drops",
+          "Audio becomes mono",
+          "Nothing noticeable"
+        ],
+        "correctOption": 0,
+        "explanation": "Headsets offer physical or software IPD adjustment. Rendering also uses IPD to set the distance between the two virtual cameras."
+      },
+      {
+        "key": "ar-vr-a-17",
+        "topic": "3D Math",
+        "prompt": "Why use Slerp rather than Lerp to interpolate between two rotations?",
+        "options": [
+          "Slerp moves along the shortest arc at a constant angular speed; lerping quaternion components does neither without normalising",
+          "Lerp cannot be used in Unity",
+          "Slerp is always cheaper",
+          "They are identical for rotations"
+        ],
+        "correctOption": 0,
+        "explanation": "For small angles, normalised lerp (nlerp) is close and cheaper. For large angles, the difference is visible."
+      },
+      {
+        "key": "ar-vr-a-18",
+        "topic": "Interaction Design",
+        "prompt": "According to Fitts's law, which change makes a target fastest to select?",
+        "options": [
+          "Adding a sound effect only",
+          "Making it smaller and further away",
+          "Changing its colour only",
+          "Making it larger and closer to where the user's hand or ray already is"
+        ],
+        "correctOption": 3,
+        "explanation": "Time to select grows with distance and shrinks with target size. In 3D, depth and arm fatigue matter as well."
+      },
+      {
+        "key": "ar-vr-a-19",
+        "topic": "AR Rendering",
+        "prompt": "What does light estimation in an AR framework provide?",
+        "options": [
+          "Information about sunrise times",
+          "A count of light bulbs",
+          "Brighter screen settings",
+          "An estimate of the real scene's light (brightness, colour and sometimes direction), so virtual objects can be lit to match"
+        ],
+        "correctOption": 3,
+        "explanation": "Virtual objects lit differently from their surroundings look pasted on. Environment probes can add reflections as well."
+      },
+      {
+        "key": "ar-vr-a-20",
+        "topic": "Performance",
+        "prompt": "What does dynamic resolution do in an XR app?",
+        "options": [
+          "It lowers the render resolution when the GPU is close to missing the frame budget and raises it again when there is headroom",
+          "It changes the display's physical resolution",
+          "It increases the frame rate setting",
+          "It only affects the UI"
+        ],
+        "correctOption": 0,
+        "explanation": "A slightly blurrier frame is much more comfortable than a dropped frame, so many engines trade resolution for steady timing."
+      }
+    ]
+  }
+}
