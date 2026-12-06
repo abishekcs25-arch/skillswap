@@ -1,0 +1,791 @@
+{
+  "skillId": "dbms",
+  "levels": {
+    "Beginner": [
+      {
+        "key": "dbms-b-01",
+        "topic": "Keys",
+        "prompt": "What does a primary key guarantee for a table?",
+        "options": [
+          "Every row has a unique, non-null value for it",
+          "The column is indexed alphabetically",
+          "The column references another table",
+          "Rows are stored in insertion order"
+        ],
+        "correctOption": 0,
+        "explanation": "A primary key uniquely identifies each row and cannot be NULL. Referencing another table is what a foreign key does."
+      },
+      {
+        "key": "dbms-b-02",
+        "topic": "Keys",
+        "prompt": "What is a foreign key?",
+        "options": [
+          "A key stored outside the database",
+          "A key generated automatically by the database",
+          "A second primary key for the same table",
+          "A column whose values must match a key in another (or the same) table"
+        ],
+        "correctOption": 3,
+        "explanation": "A foreign key enforces referential integrity: each value must exist in the referenced key column (or be NULL, if allowed)."
+      },
+      {
+        "key": "dbms-b-03",
+        "topic": "SQL",
+        "prompt": "Which clause filters individual rows before they are grouped?",
+        "options": [
+          "WHERE",
+          "HAVING",
+          "ORDER BY",
+          "GROUP BY"
+        ],
+        "correctOption": 0,
+        "explanation": "WHERE filters rows first; GROUP BY then forms groups, and HAVING filters those groups using aggregates."
+      },
+      {
+        "key": "dbms-b-04",
+        "topic": "SQL",
+        "prompt": "Table t has a column x with the values 1, NULL and 3. What does this query return?\n\n```sql\nSELECT COUNT(*), COUNT(x) FROM t;\n```",
+        "options": [
+          "3|2",
+          "3|3",
+          "2|2",
+          "2|3"
+        ],
+        "correctOption": 0,
+        "explanation": "COUNT(*) counts rows, including rows where x is NULL. COUNT(x) counts only non-null values of x."
+      },
+      {
+        "key": "dbms-b-05",
+        "topic": "SQL",
+        "prompt": "Which statement belongs to the Data Definition Language (DDL)?",
+        "options": [
+          "INSERT",
+          "CREATE TABLE",
+          "UPDATE",
+          "SELECT"
+        ],
+        "correctOption": 1,
+        "explanation": "DDL defines structure: CREATE, ALTER, DROP. INSERT and UPDATE change data (DML), and SELECT queries it."
+      },
+      {
+        "key": "dbms-b-06",
+        "topic": "SQL",
+        "prompt": "In what order does ORDER BY price sort rows when no direction is given?",
+        "options": [
+          "Descending",
+          "Ascending",
+          "Insertion order",
+          "Random order"
+        ],
+        "correctOption": 1,
+        "explanation": "ASC is the default. Write ORDER BY price DESC for highest first."
+      },
+      {
+        "key": "dbms-b-07",
+        "topic": "SQL",
+        "prompt": "Table t has a column x with the values 1, NULL and 3. How many rows does this query return?\n\n```sql\nSELECT COUNT(*) FROM t WHERE x = NULL;\n```",
+        "options": [
+          "1",
+          "0",
+          "2",
+          "3"
+        ],
+        "correctOption": 1,
+        "explanation": "Any comparison with NULL using = yields UNKNOWN, never TRUE, so no row passes. Use WHERE x IS NULL, which would return 1."
+      },
+      {
+        "key": "dbms-b-08",
+        "topic": "SQL",
+        "prompt": "Table people has a city column with the values Pune, Delhi, Pune, Goa and Delhi. How many rows does this query return?\n\n```sql\nSELECT DISTINCT city FROM people;\n```",
+        "options": [
+          "3",
+          "5",
+          "2",
+          "1"
+        ],
+        "correctOption": 0,
+        "explanation": "DISTINCT removes duplicate rows from the result, leaving Pune, Delhi and Goa."
+      },
+      {
+        "key": "dbms-b-09",
+        "topic": "ER Model",
+        "prompt": "In an ER diagram, what does a relationship set represent?",
+        "options": [
+          "A primary key",
+          "A property of a single entity, such as a name",
+          "A table index",
+          "An association among entities, such as a student enrolling in a course"
+        ],
+        "correctOption": 3,
+        "explanation": "Entities are things (Student, Course); relationships connect them (Enrolls); attributes describe them (name, credits)."
+      },
+      {
+        "key": "dbms-b-10",
+        "topic": "ER Model",
+        "prompt": "Which is an example of a one-to-many relationship?",
+        "options": [
+          "Each employee manages every department",
+          "Each person has exactly one passport, and each passport belongs to one person",
+          "Students take many courses, and each course has many students",
+          "One department has many employees, and each employee belongs to one department"
+        ],
+        "correctOption": 3,
+        "explanation": "One-to-many means one entity on one side links to many on the other, but not the reverse. Students and courses are many-to-many; person and passport are one-to-one."
+      },
+      {
+        "key": "dbms-b-11",
+        "topic": "Normalization",
+        "prompt": "What does first normal form (1NF) require?",
+        "options": [
+          "There are no partial dependencies on a composite key",
+          "Every attribute holds a single atomic value, with no repeating groups",
+          "There are no transitive dependencies",
+          "Every determinant is a candidate key"
+        ],
+        "correctOption": 1,
+        "explanation": "1NF is about atomic values, for example one phone number per cell. The other options describe 2NF, 3NF and BCNF."
+      },
+      {
+        "key": "dbms-b-12",
+        "topic": "SQL",
+        "prompt": "Table scores has a column marks with the values 10, 20, 30 and NULL. What does this query return?\n\n```sql\nSELECT AVG(marks) FROM scores;\n```",
+        "options": [
+          "60",
+          "15",
+          "NULL",
+          "20"
+        ],
+        "correctOption": 3,
+        "explanation": "Aggregate functions ignore NULLs, so AVG divides 60 by 3 non-null values, not by 4 rows."
+      },
+      {
+        "key": "dbms-b-13",
+        "topic": "SQL",
+        "prompt": "What does DELETE FROM orders; (with no WHERE clause) do?",
+        "options": [
+          "Deletes only the first row",
+          "Drops the table and its definition",
+          "Removes every row but keeps the table and its structure",
+          "Fails because WHERE is required"
+        ],
+        "correctOption": 2,
+        "explanation": "Without WHERE, DELETE removes all rows. DROP TABLE removes the table itself, and TRUNCATE is a faster way to empty it."
+      },
+      {
+        "key": "dbms-b-14",
+        "topic": "Joins",
+        "prompt": "Which rows does an INNER JOIN return?",
+        "options": [
+          "All rows from both tables, matched or not",
+          "All rows from the left table, matched or not",
+          "Only pairs of rows that satisfy the join condition",
+          "Every combination of rows from both tables"
+        ],
+        "correctOption": 2,
+        "explanation": "An inner join keeps only matches. LEFT JOIN keeps unmatched left rows, FULL OUTER JOIN keeps unmatched rows from both, and a cross join gives every combination."
+      },
+      {
+        "key": "dbms-b-15",
+        "topic": "SQL",
+        "prompt": "Table people has a name column with Asha, Ravi, Anil and Meera. What does this query return?\n\n```sql\nSELECT COUNT(*) FROM people WHERE name LIKE 'A%';\n```",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "correctOption": 1,
+        "explanation": "In LIKE, % matches any sequence of characters, so A% matches names starting with A: Asha and Anil. _ matches exactly one character."
+      },
+      {
+        "key": "dbms-b-16",
+        "topic": "Transactions",
+        "prompt": "What does COMMIT do in a transaction?",
+        "options": [
+          "Makes all of the transaction's changes permanent",
+          "Undoes all of the transaction's changes",
+          "Starts a new transaction",
+          "Locks the tables for other users"
+        ],
+        "correctOption": 0,
+        "explanation": "COMMIT ends the transaction and makes its changes durable and visible. ROLLBACK undoes them."
+      },
+      {
+        "key": "dbms-b-17",
+        "topic": "Indexing",
+        "prompt": "What is the main trade-off of adding an index to a column?",
+        "options": [
+          "Less storage, at the cost of slower queries",
+          "Faster inserts, at the cost of slower lookups",
+          "Faster lookups on that column, at the cost of extra storage and slower inserts and updates",
+          "No cost at all"
+        ],
+        "correctOption": 2,
+        "explanation": "The index must be kept up to date on every write and takes space, but it lets the database find rows without scanning the whole table."
+      },
+      {
+        "key": "dbms-b-18",
+        "topic": "Keys",
+        "prompt": "What is a candidate key?",
+        "options": [
+          "An attribute that allows duplicates",
+          "Any set of attributes that contains the primary key",
+          "A key that references another table",
+          "A minimal set of attributes that uniquely identifies every row"
+        ],
+        "correctOption": 3,
+        "explanation": "A superkey identifies rows uniquely; a candidate key is a superkey with no unnecessary attributes. One candidate key is chosen as the primary key."
+      },
+      {
+        "key": "dbms-b-19",
+        "topic": "Relational Algebra",
+        "prompt": "Which relational algebra operation selects particular columns from a relation?",
+        "options": [
+          "Union (∪)",
+          "Selection (σ)",
+          "Projection (π)",
+          "Cartesian product (×)"
+        ],
+        "correctOption": 2,
+        "explanation": "Projection picks columns; selection picks rows that satisfy a condition. In SQL, projection is the SELECT list and selection is the WHERE clause."
+      },
+      {
+        "key": "dbms-b-20",
+        "topic": "SQL",
+        "prompt": "Table emp has a dept column with the values A, B, A, C, B, A. How many rows does this query return?\n\n```sql\nSELECT dept, COUNT(*) FROM emp GROUP BY dept;\n```",
+        "options": [
+          "1",
+          "6",
+          "3",
+          "2"
+        ],
+        "correctOption": 2,
+        "explanation": "GROUP BY produces one row per distinct dept value: A (3), B (2) and C (1)."
+      }
+    ],
+    "Intermediate": [
+      {
+        "key": "dbms-i-01",
+        "topic": "Joins",
+        "prompt": "emp(id, dept_id) has three rows with dept_id 1, 2 and 9. dept(id, name) has rows with id 1 and 2. How many rows does this query return?\n\n```sql\nSELECT e.id, d.name\nFROM emp e LEFT JOIN dept d ON e.dept_id = d.id;\n```",
+        "options": [
+          "3",
+          "2",
+          "6",
+          "1"
+        ],
+        "correctOption": 0,
+        "explanation": "A left join keeps every row of emp. The employee in department 9 has no match, so its d.name is NULL instead of the row being dropped."
+      },
+      {
+        "key": "dbms-i-02",
+        "topic": "SQL",
+        "prompt": "emp(name, dept) holds (Asha, A), (Ravi, B), (Anil, A), (Meera, C) and (Dev, A). What does this query return?\n\n```sql\nSELECT dept FROM emp GROUP BY dept HAVING COUNT(*) > 1;\n```",
+        "options": [
+          "A|B|C",
+          "A",
+          "B",
+          "C"
+        ],
+        "correctOption": 1,
+        "explanation": "HAVING filters groups after aggregation. Only department A has more than one employee (3)."
+      },
+      {
+        "key": "dbms-i-03",
+        "topic": "Functional Dependencies",
+        "prompt": "R(A, B, C, D) has the functional dependencies A → B, B → C and C → D. Which is the only candidate key?",
+        "options": [
+          "B",
+          "A",
+          "AB",
+          "ABCD"
+        ],
+        "correctOption": 1,
+        "explanation": "The closure A⁺ is ABCD, so A alone determines everything. AB and ABCD are superkeys but not minimal, and B⁺ = BCD misses A."
+      },
+      {
+        "key": "dbms-i-04",
+        "topic": "Normalization",
+        "prompt": "R(student, course, student_name, grade) has key (student, course), and student → student_name. Which normal form does this violate?",
+        "options": [
+          "1NF, because the values are not atomic",
+          "2NF, because student_name depends on only part of the key",
+          "BCNF only; it is in 3NF",
+          "None; it is in BCNF"
+        ],
+        "correctOption": 1,
+        "explanation": "A partial dependency of a non-prime attribute on part of a composite key violates 2NF. Moving student_name to Student(student, student_name) fixes it."
+      },
+      {
+        "key": "dbms-i-05",
+        "topic": "Normalization",
+        "prompt": "What does BCNF require that 3NF does not?",
+        "options": [
+          "Every table must have a surrogate key",
+          "Every attribute must be atomic",
+          "There must be no partial dependencies",
+          "For every non-trivial dependency X → Y, X must be a superkey, even when Y is a prime attribute"
+        ],
+        "correctOption": 3,
+        "explanation": "3NF allows X → Y when Y is part of some candidate key. BCNF removes that exception, so every determinant must be a superkey."
+      },
+      {
+        "key": "dbms-i-06",
+        "topic": "Transactions",
+        "prompt": "Which ACID property ensures that concurrently running transactions produce the same result as some serial order of them?",
+        "options": [
+          "Durability",
+          "Atomicity",
+          "Consistency",
+          "Isolation"
+        ],
+        "correctOption": 3,
+        "explanation": "Isolation hides transactions' intermediate states from each other. Atomicity is all-or-nothing and durability means committed data survives crashes."
+      },
+      {
+        "key": "dbms-i-07",
+        "topic": "Recovery",
+        "prompt": "How does a database typically guarantee durability for a committed transaction?",
+        "options": [
+          "Its log records are flushed to stable storage before the commit is acknowledged",
+          "All modified data pages are written to disk immediately",
+          "The transaction is kept in memory until shutdown",
+          "The data is copied to a second table"
+        ],
+        "correctOption": 0,
+        "explanation": "With write-ahead logging, the log on disk is enough to redo committed changes after a crash, so data pages can be written later."
+      },
+      {
+        "key": "dbms-i-08",
+        "topic": "Indexing",
+        "prompt": "Why are B+ trees well suited to range queries such as WHERE price BETWEEN 100 AND 200?",
+        "options": [
+          "They hash keys into buckets",
+          "Internal nodes store the full rows",
+          "All keys are in the leaves, which are linked in key order, so the scan walks along the leaves",
+          "They keep the whole index in memory"
+        ],
+        "correctOption": 2,
+        "explanation": "After one root-to-leaf search for 100, the database follows leaf links until it passes 200, without going back up the tree. Hash indexes cannot do range scans."
+      },
+      {
+        "key": "dbms-i-09",
+        "topic": "Indexing",
+        "prompt": "Why can a table have only one clustered index?",
+        "options": [
+          "A second clustered index would duplicate the foreign keys",
+          "Databases limit the total number of indexes to one",
+          "A clustered index must be on the primary key",
+          "A clustered index determines the physical order of the rows, and rows can be stored in only one order"
+        ],
+        "correctOption": 3,
+        "explanation": "In a clustered index the leaf level is the data itself, sorted by the index key. Non-clustered indexes are separate structures, so a table can have many."
+      },
+      {
+        "key": "dbms-i-10",
+        "topic": "SQL",
+        "prompt": "emp(name, dept, salary) holds (Asha, A, 50), (Ravi, A, 70), (Anil, B, 40), (Meera, B, 60) and (Dev, B, 80). What does this query return?\n\n```sql\nSELECT COUNT(*)\nFROM emp e\nWHERE salary > (SELECT AVG(salary) FROM emp WHERE dept = e.dept);\n```",
+        "options": [
+          "3",
+          "1",
+          "2",
+          "0"
+        ],
+        "correctOption": 2,
+        "explanation": "The correlated subquery is re-evaluated per row with that row's dept. A averages 60 (Ravi is above); B averages 60 (Dev is above). Meera equals the average, which is not greater."
+      },
+      {
+        "key": "dbms-i-11",
+        "topic": "SQL",
+        "prompt": "Tables a(x) and b(x) each contain the values 1 and 2. What does this query return?\n\n```sql\nSELECT COUNT(*) FROM (SELECT x FROM a UNION SELECT x FROM b) AS u;\n```",
+        "options": [
+          "4",
+          "2",
+          "1",
+          "0"
+        ],
+        "correctOption": 1,
+        "explanation": "UNION removes duplicate rows, leaving 1 and 2. UNION ALL keeps duplicates and would give 4."
+      },
+      {
+        "key": "dbms-i-12",
+        "topic": "Joins",
+        "prompt": "R(A, B) holds (1, x), (2, y) and (3, x). S(B, C) holds (x, 10), (x, 20) and (z, 30). How many rows are in the natural join of R and S?\n\n```sql\nSELECT COUNT(*) FROM R NATURAL JOIN S;\n```",
+        "options": [
+          "2",
+          "3",
+          "4",
+          "9"
+        ],
+        "correctOption": 2,
+        "explanation": "A natural join matches on the common column B. Both R rows with x pair with both S rows with x: 2 × 2 = 4. y and z have no partner. 9 would be the cross product."
+      },
+      {
+        "key": "dbms-i-13",
+        "topic": "Concurrency",
+        "prompt": "What is a dirty read?",
+        "options": [
+          "Reading rows that match a condition and later seeing new matching rows",
+          "Reading the same row twice and getting different committed values",
+          "Reading data written by another transaction that has not committed yet",
+          "Reading data from a corrupted disk page"
+        ],
+        "correctOption": 2,
+        "explanation": "If the writer later rolls back, the reader used a value that never officially existed. The other options describe non-repeatable reads and phantoms."
+      },
+      {
+        "key": "dbms-i-14",
+        "topic": "Concurrency",
+        "prompt": "When is a schedule conflict serializable?",
+        "options": [
+          "When it uses timestamps",
+          "When every transaction commits",
+          "When no two transactions access the same item",
+          "When its precedence graph has no cycles"
+        ],
+        "correctOption": 3,
+        "explanation": "Each conflicting pair of operations adds an edge Ti → Tj. If the graph is acyclic, a topological order of it is an equivalent serial schedule."
+      },
+      {
+        "key": "dbms-i-15",
+        "topic": "Concurrency",
+        "prompt": "What does basic two-phase locking (2PL) guarantee?",
+        "options": [
+          "Freedom from cascading rollbacks",
+          "Freedom from deadlocks",
+          "Conflict-serializable schedules, though deadlocks can still occur",
+          "That transactions never wait for locks"
+        ],
+        "correctOption": 2,
+        "explanation": "A growing phase followed by a shrinking phase ensures serializability. Deadlock is still possible, and cascading aborts are only prevented by strict 2PL."
+      },
+      {
+        "key": "dbms-i-16",
+        "topic": "ER Model",
+        "prompt": "How is a many-to-many relationship between Student and Course mapped to relational tables?",
+        "options": [
+          "A separate table whose key combines the primary keys of Student and Course",
+          "A foreign key to Course in the Student table",
+          "A foreign key to Student in the Course table",
+          "One merged Student-Course table"
+        ],
+        "correctOption": 0,
+        "explanation": "A single foreign key can only point to one row. A junction table, such as Enrollment(student_id, course_id), records each pair."
+      },
+      {
+        "key": "dbms-i-17",
+        "topic": "SQL",
+        "prompt": "Table emp has a dept column with the values A, NULL, A and NULL. How many rows does this query return?\n\n```sql\nSELECT dept, COUNT(*) FROM emp GROUP BY dept;\n```",
+        "options": [
+          "2",
+          "3",
+          "4",
+          "1"
+        ],
+        "correctOption": 0,
+        "explanation": "GROUP BY treats all NULLs as one group, giving one row for A and one for NULL, each with count 2. This differs from = comparisons, where NULL never equals NULL."
+      },
+      {
+        "key": "dbms-i-18",
+        "topic": "Normalization",
+        "prompt": "R(A, B, C) is decomposed into R1(A, B) and R2(B, C). When is this decomposition lossless?",
+        "options": [
+          "When B → A or B → C holds",
+          "Always, since every attribute appears somewhere",
+          "Only when A → C holds",
+          "Only when A, B and C are all keys"
+        ],
+        "correctOption": 0,
+        "explanation": "A binary decomposition is lossless if the shared attributes (B) form a superkey of at least one of the two parts. Otherwise joining them back can create spurious rows."
+      },
+      {
+        "key": "dbms-i-19",
+        "topic": "Views",
+        "prompt": "What does an ordinary (non-materialised) view store?",
+        "options": [
+          "A backup of the base tables",
+          "A copy of the query result that is refreshed nightly",
+          "An index on the base tables",
+          "Only its defining query, which runs against the base tables when the view is used"
+        ],
+        "correctOption": 3,
+        "explanation": "A view is a saved query, so it always reflects current data. A materialised view stores the result and must be refreshed."
+      },
+      {
+        "key": "dbms-i-20",
+        "topic": "Concurrency",
+        "prompt": "Under the standard SQL isolation levels, what is the lowest level that prevents non-repeatable reads?",
+        "options": [
+          "READ UNCOMMITTED",
+          "REPEATABLE READ",
+          "READ COMMITTED",
+          "There is no such level"
+        ],
+        "correctOption": 1,
+        "explanation": "READ COMMITTED prevents dirty reads only. REPEATABLE READ also keeps rows you read from changing; SERIALIZABLE also prevents phantoms."
+      }
+    ],
+    "Advanced": [
+      {
+        "key": "dbms-a-01",
+        "topic": "SQL",
+        "prompt": "t(x) holds 1, 2 and 3. s(y) holds 2 and NULL. What does this query return?\n\n```sql\nSELECT COUNT(*) FROM t WHERE x NOT IN (SELECT y FROM s);\n```",
+        "options": [
+          "3",
+          "1",
+          "2",
+          "0"
+        ],
+        "correctOption": 3,
+        "explanation": "x NOT IN (2, NULL) means x <> 2 AND x <> NULL. The second comparison is UNKNOWN for every x, so no row qualifies. NOT EXISTS does not have this trap."
+      },
+      {
+        "key": "dbms-a-02",
+        "topic": "Keys",
+        "prompt": "R(A, B, C, D) has exactly one candidate key, A. How many superkeys does R have?",
+        "options": [
+          "15",
+          "4",
+          "8",
+          "16"
+        ],
+        "correctOption": 2,
+        "explanation": "A superkey is any set containing A: A together with any subset of B, C and D, which gives 2³ = 8."
+      },
+      {
+        "key": "dbms-a-03",
+        "topic": "Functional Dependencies",
+        "prompt": "R(A, B, C, D) has the dependencies A → B, B → C and C → A. How many candidate keys does R have?",
+        "options": [
+          "4",
+          "1",
+          "2",
+          "3"
+        ],
+        "correctOption": 3,
+        "explanation": "D appears in no dependency, so every key contains D. A, B and C determine each other, so AD, BD and CD are each candidate keys."
+      },
+      {
+        "key": "dbms-a-04",
+        "topic": "Normalization",
+        "prompt": "R(A, B, C) has the dependencies AB → C and C → B. What is the highest normal form R satisfies?",
+        "options": [
+          "2NF",
+          "BCNF",
+          "3NF",
+          "1NF"
+        ],
+        "correctOption": 2,
+        "explanation": "The candidate keys are AB and AC. C → B violates BCNF because C is not a superkey, but B is prime (part of AB), so 3NF allows it."
+      },
+      {
+        "key": "dbms-a-05",
+        "topic": "Concurrency",
+        "prompt": "Is the schedule r1(X), w2(X), w1(X), c1, c2 conflict serializable?",
+        "options": [
+          "Yes; it is equivalent to T1 then T2",
+          "No; its precedence graph has the cycle T1 → T2 → T1",
+          "Yes; it is equivalent to T2 then T1",
+          "Yes; every schedule whose transactions commit is serializable"
+        ],
+        "correctOption": 1,
+        "explanation": "r1(X) before w2(X) gives T1 → T2, and w2(X) before w1(X) gives T2 → T1. A cycle means no equivalent serial order exists."
+      },
+      {
+        "key": "dbms-a-06",
+        "topic": "Recovery",
+        "prompt": "T2 reads an item written by T1, and T2 commits before T1 commits. What property does this schedule lack?",
+        "options": [
+          "Conflict serializability",
+          "Recoverability",
+          "Atomicity of T2",
+          "Durability of T1"
+        ],
+        "correctOption": 1,
+        "explanation": "If T1 later aborts, T2 has already committed using a value that is being undone. A recoverable schedule commits a reader only after the writer it read from commits."
+      },
+      {
+        "key": "dbms-a-07",
+        "topic": "Concurrency",
+        "prompt": "Why does strict two-phase locking prevent cascading rollbacks?",
+        "options": [
+          "It forbids reading data at all",
+          "Transactions acquire all locks before starting",
+          "It aborts the younger transaction on every conflict",
+          "Exclusive locks are held until the transaction commits or aborts, so no one can read its uncommitted writes"
+        ],
+        "correctOption": 3,
+        "explanation": "Cascading aborts happen when others read uncommitted data. Holding write locks until the end makes that impossible."
+      },
+      {
+        "key": "dbms-a-08",
+        "topic": "Concurrency",
+        "prompt": "Under timestamp ordering with Thomas's write rule, what happens when a transaction tries to write an item that a younger transaction has already written?",
+        "options": [
+          "The obsolete write is ignored and the transaction continues",
+          "The transaction is always rolled back",
+          "The younger transaction is rolled back",
+          "The write waits until the younger transaction commits"
+        ],
+        "correctOption": 0,
+        "explanation": "The younger value would overwrite it in any serial order anyway, so skipping the outdated write keeps the schedule view-serialisable without an abort."
+      },
+      {
+        "key": "dbms-a-09",
+        "topic": "Indexing",
+        "prompt": "A disk block is 1024 bytes, a search key is 8 bytes and a child pointer is 8 bytes. What is the maximum number of child pointers in an internal node of a B+ tree?",
+        "options": [
+          "64",
+          "128",
+          "63",
+          "65"
+        ],
+        "correctOption": 0,
+        "explanation": "A node with p pointers holds p − 1 keys: 8p + 8(p − 1) ≤ 1024 gives 16p ≤ 1032, so p = 64."
+      },
+      {
+        "key": "dbms-a-10",
+        "topic": "Indexing",
+        "prompt": "A B+ tree indexes 1,000,000 keys. Every node, leaves included, holds at most 100 entries and is full. How many levels does the tree have?",
+        "options": [
+          "4",
+          "2",
+          "3",
+          "6"
+        ],
+        "correctOption": 2,
+        "explanation": "The leaves need 1,000,000 / 100 = 10,000 nodes, the next level 100 and the root 1: three levels. That is why B+ tree lookups take only a handful of disk reads."
+      },
+      {
+        "key": "dbms-a-11",
+        "topic": "Query Processing",
+        "prompt": "Which join algorithm is usually best for an equality join between two large, unsorted tables with no useful indexes?",
+        "options": [
+          "Cartesian product followed by a filter",
+          "Simple nested-loop join",
+          "Index nested-loop join",
+          "Hash join"
+        ],
+        "correctOption": 3,
+        "explanation": "A hash join builds a hash table on the smaller input and probes it with the larger, reading each table about once. Nested loops would compare every pair."
+      },
+      {
+        "key": "dbms-a-12",
+        "topic": "Query Processing",
+        "prompt": "R occupies 100 blocks and S 500 blocks, and 12 buffer pages are available. With block nested-loop join and R as the outer relation, how many block reads are needed?",
+        "options": [
+          "5,100",
+          "50,100",
+          "600",
+          "5,000"
+        ],
+        "correctOption": 0,
+        "explanation": "Use 10 pages for chunks of R (one for S and one for output): 10 chunks. Cost = 100 (read R) + 10 × 500 (scan S per chunk) = 5,100."
+      },
+      {
+        "key": "dbms-a-13",
+        "topic": "Recovery",
+        "prompt": "What does the write-ahead logging (WAL) rule require?",
+        "options": [
+          "Data pages must be written before their log records",
+          "A change's log record must reach stable storage before the changed data page is written to disk",
+          "Logs are written only at checkpoints",
+          "Every query must be logged before it runs"
+        ],
+        "correctOption": 1,
+        "explanation": "If the data page reached disk first and the system crashed, there would be no log record to undo it. WAL makes undo and redo always possible."
+      },
+      {
+        "key": "dbms-a-14",
+        "topic": "Concurrency",
+        "prompt": "Under the standard SQL isolation levels, which is the lowest level that prevents phantom reads?",
+        "options": [
+          "READ COMMITTED",
+          "REPEATABLE READ",
+          "SERIALIZABLE",
+          "READ UNCOMMITTED"
+        ],
+        "correctOption": 2,
+        "explanation": "Phantoms are new rows that start matching a query's condition. The standard allows them under REPEATABLE READ; only SERIALIZABLE rules them out (some engines go further than the standard)."
+      },
+      {
+        "key": "dbms-a-15",
+        "topic": "SQL",
+        "prompt": "sales(day, amount) holds (1, 10), (2, 20) and (3, 30). What does this query return for day 3?\n\n```sql\nSELECT running\nFROM (SELECT day, SUM(amount) OVER (ORDER BY day) AS running FROM sales) AS t\nWHERE day = 3;\n```",
+        "options": [
+          "50",
+          "30",
+          "60",
+          "20"
+        ],
+        "correctOption": 2,
+        "explanation": "With ORDER BY, the window frame runs from the first row to the current one, giving a running total: 10, 30, 60."
+      },
+      {
+        "key": "dbms-a-16",
+        "topic": "SQL",
+        "prompt": "results(name, score) holds (Asha, 90), (Ravi, 90) and (Anil, 80). What does this query return?\n\n```sql\nSELECT r, d\nFROM (SELECT name,\n             RANK() OVER (ORDER BY score DESC) AS r,\n             DENSE_RANK() OVER (ORDER BY score DESC) AS d\n      FROM results) AS ranked\nWHERE name = 'Anil';\n```",
+        "options": [
+          "2|2",
+          "3|2",
+          "3|3",
+          "2|3"
+        ],
+        "correctOption": 1,
+        "explanation": "Asha and Ravi tie at rank 1. RANK skips the positions used by ties, so Anil is 3; DENSE_RANK does not skip, so Anil is 2. The ranks are computed in the subquery over all rows, before the outer WHERE keeps Anil."
+      },
+      {
+        "key": "dbms-a-17",
+        "topic": "SQL",
+        "prompt": "emp(salary) holds 100, 300, 300 and 200. What does this query return?\n\n```sql\nSELECT MAX(salary)\nFROM emp\nWHERE salary < (SELECT MAX(salary) FROM emp);\n```",
+        "options": [
+          "200",
+          "300",
+          "100",
+          "NULL"
+        ],
+        "correctOption": 0,
+        "explanation": "The subquery finds the maximum, 300; the outer query takes the largest salary below it. Duplicates of the maximum are excluded, so this is the second-highest distinct salary."
+      },
+      {
+        "key": "dbms-a-18",
+        "topic": "Relational Algebra",
+        "prompt": "Which relational algebra operator directly answers \"find the students who are enrolled in every course\"?",
+        "options": [
+          "Division (÷)",
+          "Natural join (⋈)",
+          "Union (∪)",
+          "Projection (π)"
+        ],
+        "correctOption": 0,
+        "explanation": "Enrollment(student, course) ÷ Course(course) returns the students paired with all courses. In SQL it is usually written with a double NOT EXISTS."
+      },
+      {
+        "key": "dbms-a-19",
+        "topic": "Joins",
+        "prompt": "R has 1,000 rows and a NOT NULL foreign key referencing the primary key of S, which has 50 rows. How many rows does the join of R and S on that key return?",
+        "options": [
+          "Between 0 and 50",
+          "50",
+          "50,000",
+          "1,000"
+        ],
+        "correctOption": 3,
+        "explanation": "Each R row matches exactly one S row: at least one because of referential integrity, and at most one because the key is unique."
+      },
+      {
+        "key": "dbms-a-20",
+        "topic": "Concurrency",
+        "prompt": "Under the wait-die deadlock-prevention scheme, what happens when an older transaction requests a lock held by a younger one?",
+        "options": [
+          "The older transaction is rolled back",
+          "The older transaction waits",
+          "The younger transaction is rolled back",
+          "Both transactions are rolled back"
+        ],
+        "correctOption": 1,
+        "explanation": "In wait-die, older transactions may wait for younger ones, but a younger requester \"dies\" (is restarted with its original timestamp). Wound-wait does the opposite."
+      }
+    ]
+  }
+}
