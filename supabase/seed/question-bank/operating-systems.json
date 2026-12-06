@@ -1,0 +1,791 @@
+{
+  "skillId": "operating-systems",
+  "levels": {
+    "Beginner": [
+      {
+        "key": "operating-systems-b-01",
+        "topic": "Processes",
+        "prompt": "What is the difference between a program and a process?",
+        "options": [
+          "A process is a program in execution, with its own state such as registers, stack and open files",
+          "A process is a program stored on disk",
+          "They are the same thing",
+          "A program is a running process that has finished"
+        ],
+        "correctOption": 0,
+        "explanation": "A program is passive code on disk. Each time it runs, the OS creates a process with a program counter, memory and other resources."
+      },
+      {
+        "key": "operating-systems-b-02",
+        "topic": "Processes",
+        "prompt": "A running process requests a disk read. Which state does it move to?",
+        "options": [
+          "New",
+          "Ready",
+          "Terminated",
+          "Waiting (blocked)"
+        ],
+        "correctOption": 3,
+        "explanation": "It cannot continue until the I/O completes, so it blocks. When the read finishes it moves to ready, not straight back to running."
+      },
+      {
+        "key": "operating-systems-b-03",
+        "topic": "Processes",
+        "prompt": "What happens during a context switch?",
+        "options": [
+          "The OS saves the state of the current process and loads the saved state of another",
+          "A process switches from user code to a library",
+          "The CPU changes its clock speed",
+          "A program is copied from disk into memory"
+        ],
+        "correctOption": 0,
+        "explanation": "The PCB of the outgoing process stores its registers and program counter, and the incoming process's state is restored. The switch itself does no useful work, so it is overhead."
+      },
+      {
+        "key": "operating-systems-b-04",
+        "topic": "Scheduling",
+        "prompt": "Processes P1, P2 and P3 arrive at time 0 in that order with CPU bursts of 24, 3 and 3. What is the average waiting time under FCFS?",
+        "options": [
+          "24",
+          "3",
+          "10",
+          "17"
+        ],
+        "correctOption": 3,
+        "explanation": "They wait 0, 24 and 27 time units: (0 + 24 + 27) / 3 = 17. Running the long job first makes the short ones wait (the convoy effect)."
+      },
+      {
+        "key": "operating-systems-b-05",
+        "topic": "Threads",
+        "prompt": "What do threads of the same process share?",
+        "options": [
+          "Their registers and program counter",
+          "The address space, including code, global data and the heap",
+          "Their stacks",
+          "Nothing; each thread is fully isolated"
+        ],
+        "correctOption": 1,
+        "explanation": "Threads share memory and open files, which makes communication cheap. Each thread still has its own registers, program counter and stack."
+      },
+      {
+        "key": "operating-systems-b-06",
+        "topic": "System Calls",
+        "prompt": "What happens when a user program makes a system call?",
+        "options": [
+          "The call runs as an ordinary function in user mode",
+          "The program gets permanent kernel privileges",
+          "The program is terminated",
+          "The CPU switches to kernel mode so the OS can perform the privileged operation"
+        ],
+        "correctOption": 3,
+        "explanation": "A trap instruction enters the kernel at a fixed entry point, the kernel does the work, and control returns to user mode."
+      },
+      {
+        "key": "operating-systems-b-07",
+        "topic": "Deadlock",
+        "prompt": "Which of these is NOT one of the four necessary conditions for deadlock?",
+        "options": [
+          "Mutual exclusion",
+          "Preemption of resources",
+          "Hold and wait",
+          "Circular wait"
+        ],
+        "correctOption": 1,
+        "explanation": "The four conditions are mutual exclusion, hold and wait, no preemption and circular wait. Allowing preemption breaks one of them."
+      },
+      {
+        "key": "operating-systems-b-08",
+        "topic": "Memory",
+        "prompt": "What is a key benefit of virtual memory?",
+        "options": [
+          "A process can run even if it is larger than the available physical memory",
+          "Memory accesses become faster than cache accesses",
+          "Programs no longer need a CPU",
+          "All processes share one address space"
+        ],
+        "correctOption": 0,
+        "explanation": "Only the pages in use need to be in RAM; the rest stay on disk. Each process also gets its own isolated address space."
+      },
+      {
+        "key": "operating-systems-b-09",
+        "topic": "Memory",
+        "prompt": "When does a page fault occur?",
+        "options": [
+          "When a page contains a programming error",
+          "When a process references a page that is not currently in physical memory",
+          "When memory is completely full",
+          "When two processes use the same page"
+        ],
+        "correctOption": 1,
+        "explanation": "The MMU finds the page-table entry marked invalid, traps to the OS, which loads the page from disk and restarts the instruction."
+      },
+      {
+        "key": "operating-systems-b-10",
+        "topic": "Scheduling",
+        "prompt": "Which scheduling algorithm gives each ready process a fixed time slice in turn?",
+        "options": [
+          "Shortest job first",
+          "First-come, first-served",
+          "Round robin",
+          "Priority scheduling"
+        ],
+        "correctOption": 2,
+        "explanation": "Round robin preempts a process when its quantum expires and moves it to the back of the ready queue, which gives good response time."
+      },
+      {
+        "key": "operating-systems-b-11",
+        "topic": "Scheduling",
+        "prompt": "Which scheduling algorithm can starve long processes if short ones keep arriving?",
+        "options": [
+          "Priority scheduling with aging",
+          "First-come, first-served",
+          "Round robin",
+          "Shortest job first"
+        ],
+        "correctOption": 3,
+        "explanation": "SJF always prefers the shortest job, so a long job may wait forever. Aging raises the priority of waiting jobs to prevent starvation."
+      },
+      {
+        "key": "operating-systems-b-12",
+        "topic": "Synchronization",
+        "prompt": "What initial value does a semaphore need when it is used as a mutual-exclusion lock?",
+        "options": [
+          "0",
+          "1",
+          "The number of processes",
+          "-1"
+        ],
+        "correctOption": 1,
+        "explanation": "With value 1, the first wait() takes the lock (value 0) and later callers block until signal(). Starting at 0 would block everyone."
+      },
+      {
+        "key": "operating-systems-b-13",
+        "topic": "Memory",
+        "prompt": "What is external fragmentation?",
+        "options": [
+          "Memory used by the kernel",
+          "Wasted space inside an allocated block",
+          "Enough free memory exists in total, but it is split into holes too small for a request",
+          "Free space on disk"
+        ],
+        "correctOption": 2,
+        "explanation": "It arises with variable-size contiguous allocation. Wasted space inside an allocated block is internal fragmentation."
+      },
+      {
+        "key": "operating-systems-b-14",
+        "topic": "Memory",
+        "prompt": "Which kind of fragmentation does paging eliminate?",
+        "options": [
+          "Both kinds",
+          "Internal fragmentation",
+          "External fragmentation",
+          "Neither kind"
+        ],
+        "correctOption": 2,
+        "explanation": "Any free frame can hold any page, so scattered free frames are still usable. The last page of a process may be partly empty, which is internal fragmentation."
+      },
+      {
+        "key": "operating-systems-b-15",
+        "topic": "File Systems",
+        "prompt": "Which of these is NOT stored in a Unix inode?",
+        "options": [
+          "The file's size",
+          "The file's name",
+          "Pointers to the file's data blocks",
+          "The file's permissions"
+        ],
+        "correctOption": 1,
+        "explanation": "Names live in directory entries, which map a name to an inode number. That is why one file can have several hard links."
+      },
+      {
+        "key": "operating-systems-b-16",
+        "topic": "I/O",
+        "prompt": "What is an interrupt?",
+        "options": [
+          "A delay added by the scheduler",
+          "A software bug that stops the program",
+          "An instruction that ends a process",
+          "A signal that makes the CPU pause its current work and run a handler"
+        ],
+        "correctOption": 3,
+        "explanation": "Devices raise interrupts, for example when I/O completes, so the CPU does not have to keep polling them."
+      },
+      {
+        "key": "operating-systems-b-17",
+        "topic": "Scheduling",
+        "prompt": "Which scheduler chooses which process in the ready queue gets the CPU next?",
+        "options": [
+          "The short-term (CPU) scheduler",
+          "The long-term (job) scheduler",
+          "The medium-term scheduler",
+          "The disk scheduler"
+        ],
+        "correctOption": 0,
+        "explanation": "The short-term scheduler runs very often, on every context switch. The long-term scheduler controls how many jobs are admitted; the medium-term one swaps processes out."
+      },
+      {
+        "key": "operating-systems-b-18",
+        "topic": "Memory",
+        "prompt": "What is thrashing?",
+        "options": [
+          "The CPU overheating",
+          "Two processes writing the same file",
+          "The system spends most of its time paging, so little useful work gets done",
+          "A disk head moving back and forth"
+        ],
+        "correctOption": 2,
+        "explanation": "When processes do not have enough frames for their working sets, they fault constantly. CPU utilisation drops even though the system looks busy."
+      },
+      {
+        "key": "operating-systems-b-19",
+        "topic": "Synchronization",
+        "prompt": "Which of these is NOT a requirement for a correct solution to the critical-section problem?",
+        "options": [
+          "Processes must enter the critical section in strict alternation",
+          "Mutual exclusion",
+          "Progress",
+          "Bounded waiting"
+        ],
+        "correctOption": 0,
+        "explanation": "Strict alternation actually violates progress: a process may be blocked even though the other does not want to enter."
+      },
+      {
+        "key": "operating-systems-b-20",
+        "topic": "Processes",
+        "prompt": "Which Unix system call creates a new process?",
+        "options": [
+          "malloc()",
+          "exec()",
+          "fork()",
+          "printf()"
+        ],
+        "correctOption": 2,
+        "explanation": "fork duplicates the calling process. exec replaces the current process image with a new program, malloc allocates memory and printf is a library function."
+      }
+    ],
+    "Intermediate": [
+      {
+        "key": "operating-systems-i-01",
+        "topic": "Scheduling",
+        "prompt": "Four processes arrive at time 0 with bursts P1 = 6, P2 = 8, P3 = 7 and P4 = 3. What is the average waiting time under non-preemptive shortest job first?",
+        "options": [
+          "10.25",
+          "7",
+          "6",
+          "8"
+        ],
+        "correctOption": 1,
+        "explanation": "The order is P4, P1, P3, P2, with waiting times 0, 3, 9 and 16, so the average is 28 / 4 = 7. FCFS order would give 10.25."
+      },
+      {
+        "key": "operating-systems-i-02",
+        "topic": "Scheduling",
+        "prompt": "Under shortest remaining time first (preemptive SJF), processes arrive as P1 (time 0, burst 8), P2 (1, 4), P3 (2, 9) and P4 (3, 5). What is the average waiting time?",
+        "options": [
+          "6.5",
+          "7.75",
+          "5",
+          "8.25"
+        ],
+        "correctOption": 0,
+        "explanation": "The timeline is P1 0–1, P2 1–5, P4 5–10, P1 10–17, P3 17–26. Waiting times are 9, 0, 15 and 2, which average 26 / 4 = 6.5."
+      },
+      {
+        "key": "operating-systems-i-03",
+        "topic": "Scheduling",
+        "prompt": "P1, P2 and P3 arrive at time 0 with bursts 24, 3 and 3. Under round robin with a quantum of 4, what is the average waiting time?",
+        "options": [
+          "4",
+          "17",
+          "5.67",
+          "7"
+        ],
+        "correctOption": 2,
+        "explanation": "The timeline is P1 0–4, P2 4–7, P3 7–10, then P1 10–30. Waiting times are 6, 4 and 7, so the average is 17 / 3 ≈ 5.67."
+      },
+      {
+        "key": "operating-systems-i-04",
+        "topic": "Memory",
+        "prompt": "With 3 frames, initially empty, how many page faults does FIFO page replacement cause for the reference string 7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3, 2, 1, 2, 0, 1, 7, 0, 1?",
+        "options": [
+          "12",
+          "15",
+          "9",
+          "20"
+        ],
+        "correctOption": 1,
+        "explanation": "FIFO evicts the page that has been in memory longest, regardless of how recently it was used. Simulating the string gives 15 faults."
+      },
+      {
+        "key": "operating-systems-i-05",
+        "topic": "Memory",
+        "prompt": "With 3 frames, initially empty, how many page faults does LRU page replacement cause for the reference string 7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3, 2, 1, 2, 0, 1, 7, 0, 1?",
+        "options": [
+          "9",
+          "15",
+          "12",
+          "10"
+        ],
+        "correctOption": 2,
+        "explanation": "LRU evicts the page unused for the longest time. Simulating the string gives 12 faults, between optimal (9) and FIFO (15)."
+      },
+      {
+        "key": "operating-systems-i-06",
+        "topic": "Memory",
+        "prompt": "Which page-replacement algorithm can cause more page faults when it is given more frames (Belady's anomaly)?",
+        "options": [
+          "LRU",
+          "FIFO",
+          "Optimal",
+          "None; more frames never hurt"
+        ],
+        "correctOption": 1,
+        "explanation": "LRU and optimal are stack algorithms: the pages held with n frames are always a subset of those held with n + 1. FIFO lacks this property."
+      },
+      {
+        "key": "operating-systems-i-07",
+        "topic": "Deadlock",
+        "prompt": "Five processes share resources A, B and C, with Available = (3, 3, 2). Allocation / Max are P0 (0,1,0)/(7,5,3), P1 (2,0,0)/(3,2,2), P2 (3,0,2)/(9,0,2), P3 (2,1,1)/(2,2,2) and P4 (0,0,2)/(4,3,3). What does the Banker's algorithm conclude?",
+        "options": [
+          "The state is safe; for example P1, P3, P4, P0, P2 can finish in that order",
+          "The state is safe; for example P0, P1, P2, P3, P4 can finish in that order",
+          "The state is unsafe, because P0 needs more than is available",
+          "The state is unsafe, because P2 can never finish"
+        ],
+        "correctOption": 0,
+        "explanation": "Need = Max − Allocation. P1 needs (1,2,2) ≤ (3,3,2), and each finishing process returns its allocation, letting P3, P4, P0 and P2 finish in turn. P0 cannot go first: it needs (7,4,3)."
+      },
+      {
+        "key": "operating-systems-i-08",
+        "topic": "Memory",
+        "prompt": "A TLB lookup takes 20 ns and a memory access 100 ns, and the TLB hit ratio is 80%. With a single-level page table, what is the effective memory access time?",
+        "options": [
+          "100 ns",
+          "120 ns",
+          "140 ns",
+          "220 ns"
+        ],
+        "correctOption": 2,
+        "explanation": "A hit costs 20 + 100 = 120 ns; a miss costs 20 + 100 (page table) + 100 (data) = 220 ns. 0.8 × 120 + 0.2 × 220 = 140 ns."
+      },
+      {
+        "key": "operating-systems-i-09",
+        "topic": "Memory",
+        "prompt": "A system has 32-bit virtual addresses, 4 KB pages and 4-byte page-table entries. How large is a single-level page table for one process?",
+        "options": [
+          "1 MB",
+          "4 KB",
+          "4 MB",
+          "16 MB"
+        ],
+        "correctOption": 2,
+        "explanation": "4 KB pages leave 32 − 12 = 20 bits for the page number, so the table has 2²⁰ entries × 4 bytes = 4 MB. This size is why multi-level page tables exist."
+      },
+      {
+        "key": "operating-systems-i-10",
+        "topic": "Memory",
+        "prompt": "With a page size of 1 KB, which page number and offset does logical address 3085 map to?",
+        "options": [
+          "Page 2, offset 1037",
+          "Page 3, offset 85",
+          "Page 30, offset 85",
+          "Page 3, offset 13"
+        ],
+        "correctOption": 3,
+        "explanation": "Page = ⌊3085 / 1024⌋ = 3 and offset = 3085 − 3 × 1024 = 13. With power-of-two pages this is just splitting the address bits."
+      },
+      {
+        "key": "operating-systems-i-11",
+        "topic": "Synchronization",
+        "prompt": "In the bounded-buffer producer-consumer solution with N slots, what are the initial values of the semaphores empty, full and mutex?",
+        "options": [
+          "empty = 1, full = 1, mutex = N",
+          "empty = 0, full = N, mutex = 1",
+          "empty = N, full = N, mutex = 0",
+          "empty = N, full = 0, mutex = 1"
+        ],
+        "correctOption": 3,
+        "explanation": "All N slots start empty and none are full; mutex starts at 1 so one process at a time can touch the buffer."
+      },
+      {
+        "key": "operating-systems-i-12",
+        "topic": "Synchronization",
+        "prompt": "In the producer, why must wait(empty) come before wait(mutex)?",
+        "options": [
+          "wait(mutex) cannot be called first by rule",
+          "It makes the producer faster",
+          "If the producer took mutex first and then blocked on a full buffer, the consumer could never get mutex to free a slot: deadlock",
+          "It prevents the consumer from starving"
+        ],
+        "correctOption": 2,
+        "explanation": "Holding the buffer lock while sleeping on empty blocks the only process that could signal empty. Always acquire counting semaphores before the mutex."
+      },
+      {
+        "key": "operating-systems-i-13",
+        "topic": "Deadlock",
+        "prompt": "Which approach is the Banker's algorithm?",
+        "options": [
+          "Ignoring deadlock",
+          "Deadlock prevention",
+          "Deadlock detection and recovery",
+          "Deadlock avoidance"
+        ],
+        "correctOption": 3,
+        "explanation": "Avoidance grants a request only if the resulting state is still safe. Prevention instead makes one of the four conditions impossible, for example by ordering resources."
+      },
+      {
+        "key": "operating-systems-i-14",
+        "topic": "Deadlock",
+        "prompt": "A resource-allocation graph contains a cycle, and every resource type has exactly one instance. What can you conclude?",
+        "options": [
+          "The processes in the cycle are deadlocked",
+          "Deadlock is possible but not certain",
+          "There is no deadlock",
+          "The graph is drawn incorrectly"
+        ],
+        "correctOption": 0,
+        "explanation": "With single-instance resources, a cycle is both necessary and sufficient for deadlock. With multiple instances, a cycle only means deadlock is possible."
+      },
+      {
+        "key": "operating-systems-i-15",
+        "topic": "Disk Scheduling",
+        "prompt": "The disk head is at cylinder 53 and the queue holds 98, 183, 37, 122, 14, 124, 65 and 67. What is the total head movement under SSTF?",
+        "options": [
+          "299 cylinders",
+          "640 cylinders",
+          "208 cylinders",
+          "236 cylinders"
+        ],
+        "correctOption": 3,
+        "explanation": "SSTF always picks the closest request: 65, 67, 37, 14, 98, 122, 124, 183, moving 12 + 2 + 30 + 23 + 84 + 24 + 2 + 59 = 236. FCFS would move 640."
+      },
+      {
+        "key": "operating-systems-i-16",
+        "topic": "Threads",
+        "prompt": "In the many-to-one threading model, what happens when one user-level thread makes a blocking system call?",
+        "options": [
+          "The whole process blocks, because the kernel sees only one schedulable entity",
+          "Only that thread blocks",
+          "The call fails immediately",
+          "The kernel creates a new thread to continue"
+        ],
+        "correctOption": 0,
+        "explanation": "The kernel does not know about the user-level threads. One-to-one models (used by Linux and Windows) let other threads keep running."
+      },
+      {
+        "key": "operating-systems-i-17",
+        "topic": "Memory",
+        "prompt": "Free holes are 100, 500, 200, 300 and 600 KB, in that order. Requests of 212, 417, 112 and 426 KB arrive in turn. Under first fit, which request cannot be satisfied?",
+        "options": [
+          "417 KB",
+          "426 KB",
+          "212 KB",
+          "None; all are satisfied"
+        ],
+        "correctOption": 1,
+        "explanation": "First fit puts 212 in the 500 hole (288 left), 417 in 600 (183 left) and 112 in the 288 remainder. No hole of 426 or more remains. Best fit would satisfy all four."
+      },
+      {
+        "key": "operating-systems-i-18",
+        "topic": "Synchronization",
+        "prompt": "What does Peterson's solution provide for two processes?",
+        "options": [
+          "Mutual exclusion only, without progress",
+          "Mutual exclusion, progress and bounded waiting, using only shared variables",
+          "Deadlock detection",
+          "A solution for any number of processes on modern CPUs without memory barriers"
+        ],
+        "correctOption": 1,
+        "explanation": "The flag and turn variables satisfy all three requirements in the textbook model. On modern hardware with reordering it also needs memory barriers."
+      },
+      {
+        "key": "operating-systems-i-19",
+        "topic": "Processes",
+        "prompt": "What does copy-on-write do when a process calls fork()?",
+        "options": [
+          "Parent and child share the same pages until one of them writes, and only then is that page copied",
+          "All memory is copied immediately",
+          "The child gets an empty address space",
+          "The parent is paused until the child exits"
+        ],
+        "correctOption": 0,
+        "explanation": "Pages are marked read-only and shared. A write triggers a fault that copies just that page, which makes fork followed by exec cheap."
+      },
+      {
+        "key": "operating-systems-i-20",
+        "topic": "Processes",
+        "prompt": "What happens to the code after a successful call to execvp() in a C program?",
+        "options": [
+          "It runs at the same time as the new program",
+          "It runs after the new program finishes",
+          "It runs in a child process",
+          "It never runs, because the process image is replaced by the new program"
+        ],
+        "correctOption": 3,
+        "explanation": "exec does not return on success; the same process continues with new code. That is why shells call fork first and exec in the child."
+      }
+    ],
+    "Advanced": [
+      {
+        "key": "operating-systems-a-01",
+        "topic": "Processes",
+        "prompt": "A C program runs for (int i = 0; i < 3; i++) fork(); How many new (child) processes are created in total?",
+        "options": [
+          "6",
+          "8",
+          "3",
+          "7"
+        ],
+        "correctOption": 3,
+        "explanation": "Each fork doubles the number of processes: 1 becomes 2, 4, then 8. The original is one of the 8, so 2³ − 1 = 7 are new."
+      },
+      {
+        "key": "operating-systems-a-02",
+        "topic": "Synchronization",
+        "prompt": "A counting semaphore starts at 10. Then 6 wait (P) operations and 4 signal (V) operations complete. What is its value?",
+        "options": [
+          "8",
+          "0",
+          "4",
+          "20"
+        ],
+        "correctOption": 0,
+        "explanation": "Each P decrements and each V increments: 10 − 6 + 4 = 8. No P blocked, because the value never reached 0."
+      },
+      {
+        "key": "operating-systems-a-03",
+        "topic": "Deadlock",
+        "prompt": "Three processes each need at most 4 units of a single resource type. What is the minimum number of units that guarantees deadlock can never occur?",
+        "options": [
+          "10",
+          "9",
+          "12",
+          "4"
+        ],
+        "correctOption": 0,
+        "explanation": "In the worst case each process holds 3 and waits for one more; with 9 units that is deadlock. One extra unit (3 × 3 + 1 = 10) always lets some process finish."
+      },
+      {
+        "key": "operating-systems-a-04",
+        "topic": "Memory",
+        "prompt": "With 3 frames, initially empty, how many page faults does the optimal (OPT) algorithm cause for the reference string 7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3, 2, 1, 2, 0, 1, 7, 0, 1?",
+        "options": [
+          "15",
+          "12",
+          "9",
+          "8"
+        ],
+        "correctOption": 2,
+        "explanation": "OPT evicts the page whose next use is furthest in the future. It is the lower bound for any algorithm but cannot be implemented because it needs future knowledge."
+      },
+      {
+        "key": "operating-systems-a-05",
+        "topic": "Memory",
+        "prompt": "Why do real operating systems usually use the clock (second-chance) algorithm instead of exact LRU?",
+        "options": [
+          "LRU suffers from Belady's anomaly",
+          "Clock gives fewer faults than LRU",
+          "Exact LRU must update an ordering on every memory reference, which is too costly; clock approximates it with a reference bit",
+          "Clock needs no hardware support at all"
+        ],
+        "correctOption": 2,
+        "explanation": "The MMU sets a reference bit on access. The clock hand clears bits as it sweeps and evicts the first page found with its bit already clear."
+      },
+      {
+        "key": "operating-systems-a-06",
+        "topic": "Memory",
+        "prompt": "Why do systems use multi-level page tables for large address spaces?",
+        "options": [
+          "They make every memory access faster",
+          "Page-table pages for unused regions of the address space need not be allocated",
+          "They remove the need for a TLB",
+          "They prevent page faults"
+        ],
+        "correctOption": 1,
+        "explanation": "Most of a 32- or 64-bit address space is unused, so only the inner tables actually needed exist. The cost is extra memory accesses on a TLB miss."
+      },
+      {
+        "key": "operating-systems-a-07",
+        "topic": "Memory",
+        "prompt": "How many entries does an inverted page table have?",
+        "options": [
+          "One per TLB entry",
+          "One per virtual page of each process",
+          "One per process",
+          "One per physical frame, shared by all processes"
+        ],
+        "correctOption": 3,
+        "explanation": "Its size depends on physical memory, not on the address spaces. Lookup searches by (process ID, page number), usually with a hash table."
+      },
+      {
+        "key": "operating-systems-a-08",
+        "topic": "Memory",
+        "prompt": "According to the working-set model, when does thrashing occur?",
+        "options": [
+          "When the sum of all processes' working-set sizes exceeds the number of available frames",
+          "When one process has a very large working set",
+          "When the TLB is too small",
+          "When pages are larger than frames"
+        ],
+        "correctOption": 0,
+        "explanation": "Each process needs its working set resident to run well. The fix is to suspend some processes until the working sets fit."
+      },
+      {
+        "key": "operating-systems-a-09",
+        "topic": "Synchronization",
+        "prompt": "A low-priority task holds a lock that a high-priority task needs, and a medium-priority task keeps preempting the low one. What is this called, and what is the usual fix?",
+        "options": [
+          "Starvation; aging lowers the high-priority task",
+          "Priority inversion; priority inheritance temporarily raises the lock holder's priority",
+          "Deadlock; kill the medium task",
+          "Convoy effect; switch to FCFS"
+        ],
+        "correctOption": 1,
+        "explanation": "The high-priority task effectively waits behind the medium one. With inheritance, the low task runs at the high priority until it releases the lock."
+      },
+      {
+        "key": "operating-systems-a-10",
+        "topic": "Synchronization",
+        "prompt": "Two threads each run x = x + 1 1,000 times on a shared x that starts at 0, with no synchronisation. Each increment is a separate load, add and store. Which final values are possible?",
+        "options": [
+          "Exactly 2,000",
+          "Any value from 2 to 2,000",
+          "Any value from 1,000 to 2,000",
+          "Any value from 0 to 2,000"
+        ],
+        "correctOption": 1,
+        "explanation": "Lost updates make values below 2,000 possible. A carefully interleaved schedule can even end at 2: one thread's stale store can wipe out almost all of the other's work, twice."
+      },
+      {
+        "key": "operating-systems-a-11",
+        "topic": "Synchronization",
+        "prompt": "A spinlock built on test-and-set provides mutual exclusion. Which requirement does a simple test-and-set lock NOT guarantee?",
+        "options": [
+          "Bounded waiting",
+          "Mutual exclusion",
+          "Progress",
+          "Atomicity of the test-and-set instruction"
+        ],
+        "correctOption": 0,
+        "explanation": "Whichever spinner happens to win the race gets the lock, so one thread can lose indefinitely. A ticket lock or a queue adds fairness."
+      },
+      {
+        "key": "operating-systems-a-12",
+        "topic": "Disk Scheduling",
+        "prompt": "The head is at cylinder 53 and moving toward higher cylinders, and the queue holds 98, 183, 37, 122, 14, 124, 65 and 67. What is the total head movement under LOOK?",
+        "options": [
+          "208 cylinders",
+          "236 cylinders",
+          "331 cylinders",
+          "299 cylinders"
+        ],
+        "correctOption": 3,
+        "explanation": "LOOK serves 65 up to 183 (130 cylinders), then reverses to 37 and 14 (169 more): 299. Unlike SCAN, it does not travel to the disk edge first."
+      },
+      {
+        "key": "operating-systems-a-13",
+        "topic": "Memory",
+        "prompt": "A memory access takes 200 ns, servicing a page fault takes 8 ms, and the page-fault rate is 0.001. What is the effective access time?",
+        "options": [
+          "About 200 ns",
+          "About 8.2 µs",
+          "About 8 ms",
+          "About 1.8 µs"
+        ],
+        "correctOption": 1,
+        "explanation": "EAT = 0.999 × 200 ns + 0.001 × 8,000,000 ns ≈ 8,200 ns. Even one fault in a thousand slows memory down about 40 times."
+      },
+      {
+        "key": "operating-systems-a-14",
+        "topic": "Scheduling",
+        "prompt": "How does a multilevel feedback queue scheduler treat a process that keeps using its full time quantum?",
+        "options": [
+          "It terminates it",
+          "It moves it to a higher-priority queue",
+          "It moves the process to a lower-priority queue, so interactive and short jobs are favoured",
+          "It leaves it in the same queue forever"
+        ],
+        "correctOption": 2,
+        "explanation": "Using the whole quantum suggests a CPU-bound job. Jobs that block early (I/O-bound) stay high, and aging can move long-waiting jobs back up."
+      },
+      {
+        "key": "operating-systems-a-15",
+        "topic": "Synchronization",
+        "prompt": "In the first readers-writers solution (readers have priority), what can happen to writers?",
+        "options": [
+          "They can read at the same time as readers",
+          "They always run first",
+          "They can starve while readers keep arriving",
+          "They deadlock with each other"
+        ],
+        "correctOption": 2,
+        "explanation": "As long as at least one reader is active, new readers enter immediately, so a writer may wait forever. The second readers-writers solution gives writers priority instead."
+      },
+      {
+        "key": "operating-systems-a-16",
+        "topic": "Deadlock",
+        "prompt": "In the dining philosophers problem, each philosopher picks up the left fork and then the right. Which change prevents deadlock?",
+        "options": [
+          "A sixth fork is placed in the middle",
+          "Each philosopher waits one second before eating",
+          "Philosophers put the forks down faster",
+          "One philosopher picks up the right fork first"
+        ],
+        "correctOption": 3,
+        "explanation": "Reversing the order for one philosopher breaks circular wait. Letting at most four philosophers sit at once also works; delays only change the timing."
+      },
+      {
+        "key": "operating-systems-a-17",
+        "topic": "Storage",
+        "prompt": "A RAID 5 array uses five 1 TB disks. What is its usable capacity and fault tolerance?",
+        "options": [
+          "4 TB, and it survives the failure of any one disk",
+          "5 TB, and it survives no failures",
+          "2.5 TB, and it survives two failures",
+          "4 TB, and it survives any two failures"
+        ],
+        "correctOption": 0,
+        "explanation": "Parity equal to one disk's capacity is spread across all five, leaving 4 TB. One missing disk can be rebuilt from the others; RAID 6 tolerates two."
+      },
+      {
+        "key": "operating-systems-a-18",
+        "topic": "File Systems",
+        "prompt": "An inode has 10 direct block pointers and 1 single-indirect pointer. Blocks are 1 KB and pointers 4 bytes. What is the maximum file size?",
+        "options": [
+          "256 KB",
+          "10 KB",
+          "266 KB",
+          "1,034 KB"
+        ],
+        "correctOption": 2,
+        "explanation": "The direct pointers address 10 KB. The indirect block holds 1024 / 4 = 256 pointers, adding 256 KB, for 266 KB in total."
+      },
+      {
+        "key": "operating-systems-a-19",
+        "topic": "Scheduling",
+        "prompt": "Under highest response ratio next (HRRN), the ready processes have (waiting time, service time) of P1 (10, 5), P2 (9, 3), P3 (4, 1) and P4 (20, 20). Which runs next?",
+        "options": [
+          "P1",
+          "P3",
+          "P2",
+          "P4"
+        ],
+        "correctOption": 1,
+        "explanation": "Response ratio = (waiting + service) / service: P1 = 3, P2 = 4, P3 = 5 and P4 = 2. HRRN favours short jobs while aging long waiters."
+      },
+      {
+        "key": "operating-systems-a-20",
+        "topic": "I/O",
+        "prompt": "What is the main advantage of DMA (direct memory access) for large transfers?",
+        "options": [
+          "The data skips main memory entirely",
+          "The CPU copies each byte faster",
+          "The device can run user programs",
+          "The device controller moves the data to memory and interrupts the CPU once, at the end"
+        ],
+        "correctOption": 3,
+        "explanation": "With programmed I/O the CPU moves every word. DMA frees the CPU for other work, at the cost of some contention for the memory bus."
+      }
+    ]
+  }
+}
