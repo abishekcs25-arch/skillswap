@@ -1,0 +1,791 @@
+{
+  "skillId": "html-css",
+  "levels": {
+    "Beginner": [
+      {
+        "key": "html-css-b-01",
+        "topic": "HTML Basics",
+        "prompt": "What is HTML used for?",
+        "options": [
+          "Describing the structure and meaning of web page content",
+          "Styling the colours and layout of a page",
+          "Running logic on the server",
+          "Storing data in a database"
+        ],
+        "correctOption": 0,
+        "explanation": "HTML provides structure (headings, paragraphs, links, forms), CSS handles presentation, and JavaScript adds behaviour."
+      },
+      {
+        "key": "html-css-b-02",
+        "topic": "HTML Basics",
+        "prompt": "What does <!DOCTYPE html> at the top of a page do?",
+        "options": [
+          "It tells the browser to render the page in standards mode",
+          "It imports the HTML library",
+          "It marks the file as a template",
+          "It is a comment that browsers ignore"
+        ],
+        "correctOption": 0,
+        "explanation": "Without it, browsers fall back to \"quirks mode\", which imitates old, inconsistent rendering behaviour."
+      },
+      {
+        "key": "html-css-b-03",
+        "topic": "Semantic HTML",
+        "prompt": "Which element is meant for a block of major navigation links?",
+        "options": [
+          "<section>",
+          "<div class=\"nav\">",
+          "<menu-links>",
+          "<nav>"
+        ],
+        "correctOption": 3,
+        "explanation": "Semantic elements tell browsers and assistive technology what a region is, so screen reader users can jump straight to the navigation."
+      },
+      {
+        "key": "html-css-b-04",
+        "topic": "Accessibility",
+        "prompt": "What is the alt attribute on an <img> for?",
+        "options": [
+          "An alternative image URL",
+          "The image's tooltip only",
+          "A text alternative read by screen readers and shown if the image cannot load",
+          "The image's caption in search results only"
+        ],
+        "correctOption": 2,
+        "explanation": "Describe what the image conveys. Purely decorative images should have an empty alt=\"\" so screen readers skip them."
+      },
+      {
+        "key": "html-css-b-05",
+        "topic": "Links",
+        "prompt": "What does target=\"_blank\" on a link do?",
+        "options": [
+          "It downloads the linked file",
+          "It opens the link in the same tab",
+          "It opens the link in a new tab or window",
+          "It disables the link"
+        ],
+        "correctOption": 2,
+        "explanation": "Use it sparingly, because unexpected new tabs can confuse users. rel=\"noopener\" stops the new page from controlling the original one."
+      },
+      {
+        "key": "html-css-b-06",
+        "topic": "Layout",
+        "prompt": "By default, how do <div> and <span> differ?",
+        "options": [
+          "They are identical",
+          "<div> is a block element that starts on a new line; <span> is inline and flows within text",
+          "<span> is a block element and <div> is inline",
+          "<div> can only contain text"
+        ],
+        "correctOption": 1,
+        "explanation": "Both are generic containers with no meaning. CSS display can change how either one is laid out."
+      },
+      {
+        "key": "html-css-b-07",
+        "topic": "Semantic HTML",
+        "prompt": "How should heading levels such as <h1> to <h6> be used?",
+        "options": [
+          "Only inside tables",
+          "To choose a font size",
+          "Only once each per page",
+          "To show the document's outline, in order of importance, without skipping levels"
+        ],
+        "correctOption": 3,
+        "explanation": "Screen reader users often navigate by headings. Use CSS to change their size."
+      },
+      {
+        "key": "html-css-b-08",
+        "topic": "Lists",
+        "prompt": "Which element creates a numbered list?",
+        "options": [
+          "<dl>",
+          "<ul>",
+          "<ol>",
+          "<li>"
+        ],
+        "correctOption": 2,
+        "explanation": "<ol> is an ordered list and <ul> an unordered (bulleted) list. Both contain <li> items."
+      },
+      {
+        "key": "html-css-b-09",
+        "topic": "Selectors",
+        "prompt": "What does the CSS selector .card match?",
+        "options": [
+          "The element with id \"card\"",
+          "Elements whose class attribute includes \"card\"",
+          "All <card> elements",
+          "Elements with a data-card attribute"
+        ],
+        "correctOption": 1,
+        "explanation": "A dot selects by class and a hash (#card) selects by id. An element can have many classes but only one id."
+      },
+      {
+        "key": "html-css-b-10",
+        "topic": "Box Model",
+        "prompt": "In the CSS box model, what is the order of the layers from the inside out?",
+        "options": [
+          "Content, padding, border, margin",
+          "Content, margin, border, padding",
+          "Padding, content, border, margin",
+          "Border, padding, content, margin"
+        ],
+        "correctOption": 0,
+        "explanation": "Padding is inside the border and takes the element's background. Margin is outside the border and is always transparent."
+      },
+      {
+        "key": "html-css-b-11",
+        "topic": "Colours",
+        "prompt": "What colour is #ff0000?",
+        "options": [
+          "Red",
+          "Green",
+          "Blue",
+          "Black"
+        ],
+        "correctOption": 0,
+        "explanation": "The three hex pairs are red, green and blue from 00 to ff. Here red is at maximum and the other two are zero."
+      },
+      {
+        "key": "html-css-b-12",
+        "topic": "Forms",
+        "prompt": "Given <label for=\"email\">Email</label> <input id=\"email\">, what does the for attribute do?",
+        "options": [
+          "It links the label to the input with that id, so clicking the label focuses the input and screen readers announce it",
+          "It sets the input's default value",
+          "It validates the input as an email address",
+          "Nothing; it is only for styling"
+        ],
+        "correctOption": 0,
+        "explanation": "Every form control needs an accessible label. Wrapping the input inside the <label> works too."
+      },
+      {
+        "key": "html-css-b-13",
+        "topic": "Forms",
+        "prompt": "A <button> inside a <form> has no type attribute. What type is it?",
+        "options": [
+          "none",
+          "button",
+          "reset",
+          "submit"
+        ],
+        "correctOption": 3,
+        "explanation": "An untyped button inside a form submits it when clicked. Write type=\"button\" for buttons that only run JavaScript."
+      },
+      {
+        "key": "html-css-b-14",
+        "topic": "Display",
+        "prompt": "How does display: none differ from visibility: hidden?",
+        "options": [
+          "They are identical",
+          "display: none removes the element from the layout, while visibility: hidden hides it but keeps its space",
+          "visibility: hidden removes it from the layout",
+          "display: none only hides the text"
+        ],
+        "correctOption": 1,
+        "explanation": "Both also hide the element from screen readers. opacity: 0 hides it visually but keeps it interactive."
+      },
+      {
+        "key": "html-css-b-15",
+        "topic": "Units",
+        "prompt": "The root font size is 16px. How big is 1.5rem?",
+        "options": [
+          "1.5px",
+          "16px",
+          "24px",
+          "32px"
+        ],
+        "correctOption": 2,
+        "explanation": "rem is relative to the root element's font size: 1.5 × 16 = 24. Because it does not depend on the parent, it does not compound like em."
+      },
+      {
+        "key": "html-css-b-16",
+        "topic": "CSS Basics",
+        "prompt": "How do you write a comment in CSS?",
+        "options": [
+          "# comment",
+          "// comment",
+          "<!-- comment -->",
+          "/* comment */"
+        ],
+        "correctOption": 3,
+        "explanation": "// line comments are not valid in plain CSS, although preprocessors such as Sass accept them."
+      },
+      {
+        "key": "html-css-b-17",
+        "topic": "CSS Basics",
+        "prompt": "Which element links an external stylesheet to an HTML page?",
+        "options": [
+          "<script href=\"styles.css\">",
+          "<style src=\"styles.css\">",
+          "<css href=\"styles.css\">",
+          "<link rel=\"stylesheet\" href=\"styles.css\">"
+        ],
+        "correctOption": 3,
+        "explanation": "Put it in the <head>. External stylesheets can be cached and shared by many pages."
+      },
+      {
+        "key": "html-css-b-18",
+        "topic": "Flexbox",
+        "prompt": "Which declarations centre a child both horizontally and vertically inside a flex container?",
+        "options": [
+          "display: flex; text-align: center;",
+          "display: flex; justify-content: center; align-items: center;",
+          "display: block; margin: center;",
+          "display: flex; float: center;"
+        ],
+        "correctOption": 1,
+        "explanation": "In a row flex container, justify-content aligns along the main (horizontal) axis and align-items along the cross (vertical) axis."
+      },
+      {
+        "key": "html-css-b-19",
+        "topic": "Forms",
+        "prompt": "What does <input type=\"email\"> add over type=\"text\"?",
+        "options": [
+          "Encryption of the email address",
+          "Built-in validation of the email format and an email-friendly keyboard on phones",
+          "Automatic sending of an email",
+          "Nothing"
+        ],
+        "correctOption": 1,
+        "explanation": "Native types such as email, number and date give validation and better mobile input for free. Always validate on the server too."
+      },
+      {
+        "key": "html-css-b-20",
+        "topic": "Cascade",
+        "prompt": "What colour is the text \"Hi\"?\n\n```css\n.note { color: red; }\n.note { color: blue; }\n```\n\n```html\n<p class=\"note\">Hi</p>\n```",
+        "options": [
+          "Black",
+          "Red",
+          "Blue",
+          "Purple"
+        ],
+        "correctOption": 2,
+        "explanation": "When two rules have the same specificity, the one that appears later in the stylesheet wins."
+      }
+    ],
+    "Intermediate": [
+      {
+        "key": "html-css-i-01",
+        "topic": "Specificity",
+        "prompt": "What colour is the text \"Hi\"?\n\n```css\n#nav .item a { color: red; }\n.menu .item a { color: blue; }\n```\n\n```html\n<ul id=\"nav\" class=\"menu\">\n  <li class=\"item\"><a href=\"/\">Hi</a></li>\n</ul>\n```",
+        "options": [
+          "Red",
+          "Blue",
+          "Black",
+          "It depends on the browser"
+        ],
+        "correctOption": 0,
+        "explanation": "The id selector gives the first rule specificity (1, 1, 1), which beats (0, 2, 1) whatever the source order."
+      },
+      {
+        "key": "html-css-i-02",
+        "topic": "Specificity",
+        "prompt": "What is the specificity of the selector ul li.active a:hover, written as (ids, classes, elements)?",
+        "options": [
+          "(0, 2, 3)",
+          "(0, 1, 3)",
+          "(0, 2, 2)",
+          "(1, 2, 3)"
+        ],
+        "correctOption": 0,
+        "explanation": "The class .active and the pseudo-class :hover count as classes (2). ul, li and a are elements (3). There are no ids."
+      },
+      {
+        "key": "html-css-i-03",
+        "topic": "Box Model",
+        "prompt": "An element has width: 200px, padding: 20px and border: 5px, with the default box-sizing: content-box. How wide is it on screen, from border edge to border edge?",
+        "options": [
+          "200px",
+          "250px",
+          "240px",
+          "210px"
+        ],
+        "correctOption": 1,
+        "explanation": "200 + 2 × 20 + 2 × 5 = 250. With box-sizing: border-box, the padding and border fit inside the 200px."
+      },
+      {
+        "key": "html-css-i-04",
+        "topic": "Box Model",
+        "prompt": "One block has margin-bottom: 20px and the block below it has margin-top: 30px. How large is the vertical gap between them?",
+        "options": [
+          "10px",
+          "50px",
+          "20px",
+          "30px"
+        ],
+        "correctOption": 3,
+        "explanation": "Adjacent vertical margins of blocks in normal flow collapse into the larger of the two. Horizontal margins and flex or grid items never collapse."
+      },
+      {
+        "key": "html-css-i-05",
+        "topic": "Positioning",
+        "prompt": "An element with position: absolute is placed relative to what?",
+        "options": [
+          "Its parent element, always",
+          "Its nearest ancestor whose position is not static (or the initial containing block if there is none)",
+          "The browser window, always",
+          "Where it would have been in normal flow"
+        ],
+        "correctOption": 1,
+        "explanation": "That is why parents often get position: relative. Absolute elements are taken out of the normal flow."
+      },
+      {
+        "key": "html-css-i-06",
+        "topic": "Positioning",
+        "prompt": "How does position: sticky with top: 0 behave?",
+        "options": [
+          "It is always fixed to the top of the window",
+          "The element scrolls normally until it reaches the top edge of its scroll container, then stays there within its parent",
+          "It never moves",
+          "It sticks to its parent's bottom edge"
+        ],
+        "correctOption": 1,
+        "explanation": "Sticky elements stop sticking when their parent scrolls out of view. An ancestor with overflow: hidden often breaks it."
+      },
+      {
+        "key": "html-css-i-07",
+        "topic": "Stacking",
+        "prompt": "Why might z-index: 10 have no effect on an element?",
+        "options": [
+          "z-index needs !important",
+          "z-index only accepts values below 10",
+          "z-index only works on images",
+          "The element is not positioned (position: static) and is not a flex or grid item"
+        ],
+        "correctOption": 3,
+        "explanation": "z-index applies to positioned elements and to flex and grid items, and only within their stacking context."
+      },
+      {
+        "key": "html-css-i-08",
+        "topic": "Flexbox",
+        "prompt": "What does the shorthand flex: 1 set?",
+        "options": [
+          "width: 1px",
+          "flex-grow: 1 only",
+          "flex-grow: 1, flex-shrink: 1, flex-basis: 0%",
+          "flex-basis: 1px"
+        ],
+        "correctOption": 2,
+        "explanation": "With a basis of 0, items with flex: 1 split the space equally whatever their content size."
+      },
+      {
+        "key": "html-css-i-09",
+        "topic": "Grid",
+        "prompt": "What does grid-template-columns: repeat(3, 1fr) create?",
+        "options": [
+          "One column three times as wide",
+          "Three columns that share the available space equally",
+          "Three columns of 1px",
+          "Three rows"
+        ],
+        "correctOption": 1,
+        "explanation": "fr distributes the free space after fixed sizes and gaps are taken out."
+      },
+      {
+        "key": "html-css-i-10",
+        "topic": "Responsive Design",
+        "prompt": "In a mobile-first stylesheet, when does a rule inside @media (min-width: 768px) apply?",
+        "options": [
+          "Only when printing",
+          "Only when it is narrower than 768px",
+          "Only on phones",
+          "When the viewport is 768px wide or wider"
+        ],
+        "correctOption": 3,
+        "explanation": "Mobile-first means base styles target small screens, and min-width queries add changes for larger screens."
+      },
+      {
+        "key": "html-css-i-11",
+        "topic": "Pseudo-elements",
+        "prompt": "What does p::before { content: \"→ \"; } do?",
+        "options": [
+          "It runs before the page loads",
+          "It selects the element just before each paragraph",
+          "It inserts generated content at the start of each paragraph's content",
+          "It styles the first letter"
+        ],
+        "correctOption": 2,
+        "explanation": "Pseudo-elements (::) style parts of an element or generated content. Pseudo-classes (:) select elements by state, such as :hover."
+      },
+      {
+        "key": "html-css-i-12",
+        "topic": "Units",
+        "prompt": "A parent has font-size: 20px. Its child has font-size: 1.5em, and the child's own child also has font-size: 1.5em. What is the grandchild's font size?",
+        "options": [
+          "20px",
+          "30px",
+          "45px",
+          "22.5px"
+        ],
+        "correctOption": 2,
+        "explanation": "em for font-size is relative to the parent's font size, so it compounds: 20 × 1.5 = 30, then 30 × 1.5 = 45. rem avoids this."
+      },
+      {
+        "key": "html-css-i-13",
+        "topic": "Inheritance",
+        "prompt": "A <div> has color: red and border: 1px solid. Which of these does a <p> inside it inherit?",
+        "options": [
+          "Only the colour",
+          "Only the border",
+          "Both",
+          "Neither"
+        ],
+        "correctOption": 0,
+        "explanation": "Text-related properties such as color and font inherit by default. Box properties such as border, margin and padding do not."
+      },
+      {
+        "key": "html-css-i-14",
+        "topic": "Accessibility",
+        "prompt": "Why is <button> better than <div onclick=\"...\"> for a clickable control?",
+        "options": [
+          "Buttons load faster",
+          "A div cannot have click handlers",
+          "A native button is focusable and works with the keyboard and screen readers without extra code",
+          "There is no difference"
+        ],
+        "correctOption": 2,
+        "explanation": "A clickable div needs role, tabindex and key handlers added by hand to be accessible, and is easy to get wrong."
+      },
+      {
+        "key": "html-css-i-15",
+        "topic": "Responsive Design",
+        "prompt": "What does <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> do?",
+        "options": [
+          "It makes mobile browsers use the device's width for layout instead of a wide virtual desktop viewport",
+          "It disables zooming",
+          "It sets the page title",
+          "It loads a mobile stylesheet"
+        ],
+        "correctOption": 0,
+        "explanation": "Without it, phones render the page at around 980px wide and shrink it, so media queries do not behave as expected."
+      },
+      {
+        "key": "html-css-i-16",
+        "topic": "Custom Properties",
+        "prompt": "What colour is the text \"Hi\"?\n\n```css\n:root { --brand: green; }\n.card { --brand: purple; }\np { color: var(--brand); }\n```\n\n```html\n<div class=\"card\"><p>Hi</p></div>\n```",
+        "options": [
+          "Black",
+          "Green",
+          "Purple",
+          "It is invalid CSS"
+        ],
+        "correctOption": 2,
+        "explanation": "Custom properties cascade and inherit like other properties, so the p gets --brand from its nearest ancestor that sets it, the .card."
+      },
+      {
+        "key": "html-css-i-17",
+        "topic": "Selectors",
+        "prompt": "Which links does a[href^=\"https\"] match?",
+        "options": [
+          "All links",
+          "Links whose href contains \"https\" anywhere",
+          "Links whose href ends with \"https\"",
+          "Links whose href starts with \"https\""
+        ],
+        "correctOption": 3,
+        "explanation": "^= means \"starts with\", $= means \"ends with\" and *= means \"contains\"."
+      },
+      {
+        "key": "html-css-i-18",
+        "topic": "Selectors",
+        "prompt": "A list has 7 <li> items. How many does li:nth-child(2n + 1) select?",
+        "options": [
+          "3",
+          "4",
+          "7",
+          "2"
+        ],
+        "correctOption": 1,
+        "explanation": "2n + 1 gives positions 1, 3, 5 and 7, the odd children. It is the same as :nth-child(odd)."
+      },
+      {
+        "key": "html-css-i-19",
+        "topic": "Forms",
+        "prompt": "What happens when a form with method=\"get\" is submitted?",
+        "options": [
+          "The field values are added to the URL as a query string",
+          "The values are sent in the request body",
+          "The values are emailed",
+          "Nothing is sent"
+        ],
+        "correctOption": 0,
+        "explanation": "GET suits searches and filters that can be bookmarked. Use POST for anything that changes data or contains sensitive values."
+      },
+      {
+        "key": "html-css-i-20",
+        "topic": "Performance",
+        "prompt": "What does loading=\"lazy\" on an <img> do?",
+        "options": [
+          "It hides the image",
+          "It lowers the image's quality",
+          "It loads the image before the HTML",
+          "It defers loading the image until it is close to the viewport"
+        ],
+        "correctOption": 3,
+        "explanation": "Lazy loading saves bandwidth for images far down the page. Do not lazy-load the main image shown at the top of the page."
+      }
+    ],
+    "Advanced": [
+      {
+        "key": "html-css-a-01",
+        "topic": "Stacking",
+        "prompt": "A parent has position: relative; z-index: 1. Its child has position: relative; z-index: 9999. A sibling of the parent has position: relative; z-index: 2 and overlaps it. Which one appears on top?",
+        "options": [
+          "The parent",
+          "The child, because 9999 is larger",
+          "The sibling, because the child is confined to its parent's stacking context",
+          "It is random"
+        ],
+        "correctOption": 2,
+        "explanation": "A positioned element with a z-index creates a stacking context. Everything inside is layered as a unit at the parent's level, 1."
+      },
+      {
+        "key": "html-css-a-02",
+        "topic": "Cascade",
+        "prompt": "What colour is the text \"Hi\"?\n\n```css\np.note { color: red !important; }\n#main p { color: blue; }\n```\n\n```html\n<div id=\"main\"><p class=\"note\" style=\"color: green\">Hi</p></div>\n```",
+        "options": [
+          "Blue",
+          "Green",
+          "Red",
+          "Black"
+        ],
+        "correctOption": 2,
+        "explanation": "!important declarations beat normal ones, including inline styles and more specific selectors. Use it rarely."
+      },
+      {
+        "key": "html-css-a-03",
+        "topic": "Cascade Layers",
+        "prompt": "What colour is the text \"Hi\"?\n\n```css\n@layer base {\n  #title { color: red; }\n}\n.heading { color: blue; }\n```\n\n```html\n<h1 id=\"title\" class=\"heading\">Hi</h1>\n```",
+        "options": [
+          "Red",
+          "Blue",
+          "Black",
+          "It depends on source order"
+        ],
+        "correctOption": 1,
+        "explanation": "For normal declarations, styles outside any layer beat styles in a layer, before specificity is considered."
+      },
+      {
+        "key": "html-css-a-04",
+        "topic": "Selectors",
+        "prompt": "What colour is the text \"Hi\"?\n\n```css\n:where(#hero) p { color: red; }\np { color: blue; }\n```\n\n```html\n<section id=\"hero\"><p>Hi</p></section>\n```",
+        "options": [
+          "Black",
+          "Red",
+          "Blue",
+          "Purple"
+        ],
+        "correctOption": 2,
+        "explanation": ":where() always has zero specificity, so both rules are (0, 0, 1) and the later one wins. :is() would take its most specific argument, the id."
+      },
+      {
+        "key": "html-css-a-05",
+        "topic": "Box Model",
+        "prompt": "An element's containing block is 400px wide. What does padding-top: 50% compute to?",
+        "options": [
+          "50% of the parent's height",
+          "50% of the element's height",
+          "0px",
+          "200px"
+        ],
+        "correctOption": 3,
+        "explanation": "Percentage padding and margin, vertical ones included, are relative to the containing block's width. This was the classic aspect-ratio trick before the aspect-ratio property."
+      },
+      {
+        "key": "html-css-a-06",
+        "topic": "Flexbox",
+        "prompt": "A 300px-wide flex container holds two items, each with flex: 0 1 200px and no padding or borders. How wide is each item?",
+        "options": [
+          "150px",
+          "200px",
+          "100px",
+          "300px"
+        ],
+        "correctOption": 0,
+        "explanation": "The items want 400px in total, 100px too much. Shrinking is shared in proportion to flex-shrink × basis, which is equal here, so each loses 50px."
+      },
+      {
+        "key": "html-css-a-07",
+        "topic": "Grid",
+        "prompt": "A 400px-wide grid with no gaps has grid-template-columns: 100px 1fr 2fr. How wide are the three columns?",
+        "options": [
+          "100px, 1px and 2px",
+          "100px, 150px and 150px",
+          "133px, 133px and 133px",
+          "100px, 100px and 200px"
+        ],
+        "correctOption": 3,
+        "explanation": "The fixed 100px is taken first, then the remaining 300px is split in a 1 : 2 ratio."
+      },
+      {
+        "key": "html-css-a-08",
+        "topic": "Rendering",
+        "prompt": "Why can a plain <script src=\"app.js\"> in the <head> slow down the first render?",
+        "options": [
+          "The parser stops at it until the script has downloaded and run, delaying the rest of the HTML",
+          "Scripts in the head are run twice",
+          "It blocks CSS from loading",
+          "Scripts cannot be cached"
+        ],
+        "correctOption": 0,
+        "explanation": "Add defer, put the script at the end of the body, or use type=\"module\", which is deferred by default."
+      },
+      {
+        "key": "html-css-a-09",
+        "topic": "Rendering",
+        "prompt": "How do <script defer> and <script async> differ?",
+        "options": [
+          "defer runs after the document is parsed, in document order; async runs as soon as it downloads, in any order",
+          "They are identical",
+          "async runs after parsing in order; defer runs immediately",
+          "defer stops the script downloading until it is clicked"
+        ],
+        "correctOption": 0,
+        "explanation": "Use defer for scripts that depend on the DOM or each other, and async for independent scripts such as analytics."
+      },
+      {
+        "key": "html-css-a-10",
+        "topic": "Rendering",
+        "prompt": "Which kind of style change usually triggers layout (reflow) and not just repaint?",
+        "options": [
+          "Changing its opacity",
+          "Changing its color",
+          "Changing its background colour",
+          "Changing an element's width"
+        ],
+        "correctOption": 3,
+        "explanation": "Geometry changes force the browser to recalculate positions, often of many elements. Colour changes only repaint."
+      },
+      {
+        "key": "html-css-a-11",
+        "topic": "Performance",
+        "prompt": "Which properties are cheapest to animate for smooth 60 fps motion?",
+        "options": [
+          "width and height",
+          "transform and opacity",
+          "top and left",
+          "margin and padding"
+        ],
+        "correctOption": 1,
+        "explanation": "Browsers can usually animate transform and opacity on the compositor without layout or paint. Animating top or width forces layout on every frame."
+      },
+      {
+        "key": "html-css-a-12",
+        "topic": "Performance",
+        "prompt": "How do you prevent layout shift (CLS) when images load?",
+        "options": [
+          "Put images inside a table",
+          "Lazy-load every image",
+          "Use only PNG images",
+          "Give images width and height attributes (or an aspect-ratio) so the browser reserves their space"
+        ],
+        "correctOption": 3,
+        "explanation": "Without dimensions, the image has zero height until it loads and pushes the content below it down."
+      },
+      {
+        "key": "html-css-a-13",
+        "topic": "Accessibility",
+        "prompt": "What does the \"first rule of ARIA\" say?",
+        "options": [
+          "Always use aria-label instead of visible text",
+          "Add ARIA roles to every element",
+          "Use a native HTML element with the needed semantics and behaviour whenever possible, instead of adding ARIA to a generic element",
+          "ARIA replaces the need for keyboard support"
+        ],
+        "correctOption": 2,
+        "explanation": "ARIA changes only what assistive technology announces, not behaviour. role=\"button\" on a div still needs focus and keyboard handling."
+      },
+      {
+        "key": "html-css-a-14",
+        "topic": "Accessibility",
+        "prompt": "What is @media (prefers-reduced-motion: reduce) for?",
+        "options": [
+          "Reducing or removing animations for users who have asked their operating system for less motion",
+          "Making pages load faster on slow networks",
+          "Detecting mobile devices",
+          "Pausing videos on battery saver"
+        ],
+        "correctOption": 0,
+        "explanation": "Large motion can trigger dizziness or nausea for people with vestibular disorders. Respecting this setting is part of WCAG."
+      },
+      {
+        "key": "html-css-a-15",
+        "topic": "Security",
+        "prompt": "Why add rel=\"noopener\" to a link with target=\"_blank\"?",
+        "options": [
+          "It makes the link open faster",
+          "It stops the opened page from accessing window.opener, which it could use to redirect the original tab (reverse tabnabbing)",
+          "It stops the link from being indexed",
+          "It stops cookies being sent"
+        ],
+        "correctOption": 1,
+        "explanation": "Modern browsers apply noopener to target=\"_blank\" by default, but adding it explicitly is harmless and protects older browsers."
+      },
+      {
+        "key": "html-css-a-16",
+        "topic": "Security",
+        "prompt": "A page's Content-Security-Policy is script-src 'self'. What happens to an inline <script> block on that page?",
+        "options": [
+          "It runs after a warning dialog",
+          "It runs normally",
+          "It is blocked, because inline scripts need 'unsafe-inline', a nonce or a hash",
+          "It is converted to an external file"
+        ],
+        "correctOption": 2,
+        "explanation": "Blocking inline scripts is CSP's main protection against XSS: injected markup cannot run code."
+      },
+      {
+        "key": "html-css-a-17",
+        "topic": "Responsive Images",
+        "prompt": "What does srcset=\"hero-480.jpg 480w, hero-1080.jpg 1080w\" together with a sizes attribute let the browser do?",
+        "options": [
+          "Crop the image to 480px",
+          "Show both images",
+          "Load the images in sequence",
+          "Choose the most suitable file for the display size and pixel density"
+        ],
+        "correctOption": 3,
+        "explanation": "The w values tell the browser each file's width, and sizes tells it how wide the image will be shown, so it can download the smallest file that is sharp enough."
+      },
+      {
+        "key": "html-css-a-18",
+        "topic": "Specificity",
+        "prompt": "What colour is the text \"Hi\"?\n\n```css\n#a #b .c { color: red; }\n#a .b .c .d .e { color: blue; }\n```\n\n```html\n<div id=\"a\" class=\"a\">\n  <div id=\"b\" class=\"b\">\n    <p class=\"c d e\">Hi</p>\n  </div>\n</div>\n```",
+        "options": [
+          "Blue",
+          "Red",
+          "Black",
+          "It depends on source order"
+        ],
+        "correctOption": 1,
+        "explanation": "Specificity is compared column by column: (2, 1, 0) beats (1, 4, 0), because ids are compared first. No number of classes beats an id."
+      },
+      {
+        "key": "html-css-a-19",
+        "topic": "HTML Parsing",
+        "prompt": "How does the browser parse <p>Hello<div>World</div></p>?",
+        "options": [
+          "The <div> automatically closes the <p>, and the stray </p> creates a new empty paragraph",
+          "Exactly as written, with the div inside the p",
+          "The div is ignored",
+          "The page fails to render"
+        ],
+        "correctOption": 0,
+        "explanation": "A <p> cannot contain block elements such as <div>. HTML parsers repair invalid markup in standard ways instead of failing, so the DOM may not match the source."
+      },
+      {
+        "key": "html-css-a-20",
+        "topic": "Layout",
+        "prompt": "What does display: flow-root do?",
+        "options": [
+          "It removes the element from the flow",
+          "It makes the element establish a new block formatting context, so it contains its floats and its margins do not collapse with its children's",
+          "It turns the element into a flex container",
+          "It makes it the root element"
+        ],
+        "correctOption": 1,
+        "explanation": "It is the modern, side-effect-free replacement for the \"clearfix\" hack and for overflow: hidden used only to contain floats."
+      }
+    ]
+  }
+}
