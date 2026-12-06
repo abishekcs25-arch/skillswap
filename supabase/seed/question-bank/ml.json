@@ -1,0 +1,791 @@
+{
+  "skillId": "ml",
+  "levels": {
+    "Beginner": [
+      {
+        "key": "ml-b-01",
+        "topic": "Basics",
+        "prompt": "What makes a learning task supervised?",
+        "options": [
+          "The data has no labels",
+          "A human supervises the training run",
+          "The model has no parameters",
+          "The training data includes the correct output (label) for each example"
+        ],
+        "correctOption": 3,
+        "explanation": "Supervised learning learns a mapping from inputs to known outputs. Learning structure from unlabelled data is unsupervised learning."
+      },
+      {
+        "key": "ml-b-02",
+        "topic": "Regression",
+        "prompt": "Predicting a house's sale price from its size and location is which kind of task?",
+        "options": [
+          "Dimensionality reduction",
+          "Classification",
+          "Clustering",
+          "Regression"
+        ],
+        "correctOption": 3,
+        "explanation": "The target is a continuous number. Predicting a category, such as \"will sell within a month: yes or no\", would be classification."
+      },
+      {
+        "key": "ml-b-03",
+        "topic": "Clustering",
+        "prompt": "Which is an example of unsupervised learning?",
+        "options": [
+          "Grouping customers by purchase behaviour without predefined groups",
+          "Predicting whether an email is spam from labelled emails",
+          "Predicting tomorrow's temperature from past readings",
+          "Recognising handwritten digits from labelled images"
+        ],
+        "correctOption": 0,
+        "explanation": "Clustering finds structure without labels. The other tasks learn from examples with known answers."
+      },
+      {
+        "key": "ml-b-04",
+        "topic": "Evaluation",
+        "prompt": "Why is data split into a training set and a test set?",
+        "options": [
+          "To have more data for training",
+          "To make training faster",
+          "To estimate how well the model performs on data it has not seen",
+          "Because models can only read half the data"
+        ],
+        "correctOption": 2,
+        "explanation": "Error on the training data is optimistic, since the model has fitted it. Held-out data shows how the model generalises."
+      },
+      {
+        "key": "ml-b-05",
+        "topic": "Evaluation",
+        "prompt": "What does overfitting look like?",
+        "options": [
+          "Very low error on the training data but much higher error on new data",
+          "High error on both training and test data",
+          "Equal error on training and test data",
+          "Training that never finishes"
+        ],
+        "correctOption": 0,
+        "explanation": "The model has memorised noise in the training set. High error everywhere is underfitting."
+      },
+      {
+        "key": "ml-b-06",
+        "topic": "Evaluation",
+        "prompt": "A classifier labels 120 test examples and gets 90 of them right. What is its accuracy?",
+        "options": [
+          "90%",
+          "75%",
+          "25%",
+          "133%"
+        ],
+        "correctOption": 1,
+        "explanation": "Accuracy = correct / total = 90 / 120 = 0.75."
+      },
+      {
+        "key": "ml-b-07",
+        "topic": "Basics",
+        "prompt": "In a dataset used to predict loan default, what is \"annual income\"?",
+        "options": [
+          "A feature (input variable)",
+          "The label",
+          "A hyperparameter",
+          "A model"
+        ],
+        "correctOption": 0,
+        "explanation": "Features are the inputs the model uses; the label is what it predicts (default or not)."
+      },
+      {
+        "key": "ml-b-08",
+        "topic": "Regression",
+        "prompt": "A trained linear regression model is y = 3x + 2. What does it predict for x = 4?",
+        "options": [
+          "14",
+          "12",
+          "9",
+          "20"
+        ],
+        "correctOption": 0,
+        "explanation": "Substitute x: 3 × 4 + 2 = 14. The weight 3 is the slope and 2 is the intercept."
+      },
+      {
+        "key": "ml-b-09",
+        "topic": "Classification",
+        "prompt": "On a number line, training points are 1 (A), 2 (A), 4 (B), 6 (B) and 9 (A). What does k-nearest neighbours with k = 3 predict for the point 5?",
+        "options": [
+          "A",
+          "B",
+          "A tie that cannot be decided",
+          "Nothing, because k must be even"
+        ],
+        "correctOption": 1,
+        "explanation": "The three nearest points are 4 and 6 (distance 1, both B) and 2 (distance 3, A). The majority vote is B. Odd k avoids ties between two classes."
+      },
+      {
+        "key": "ml-b-10",
+        "topic": "Clustering",
+        "prompt": "Which algorithm groups unlabelled points into k clusters by repeatedly assigning each point to its nearest centroid?",
+        "options": [
+          "k-nearest neighbours",
+          "k-means",
+          "Linear regression",
+          "Logistic regression"
+        ],
+        "correctOption": 1,
+        "explanation": "k-means alternates between assigning points to the nearest centroid and moving each centroid to its points' mean. k-NN is a supervised classifier."
+      },
+      {
+        "key": "ml-b-11",
+        "topic": "Basics",
+        "prompt": "In k-nearest neighbours, what kind of value is k?",
+        "options": [
+          "The number of features",
+          "A parameter learned from the data",
+          "A hyperparameter chosen before training",
+          "The label"
+        ],
+        "correctOption": 2,
+        "explanation": "Hyperparameters configure the learning process and are usually tuned on validation data. Parameters, like regression weights, are learned."
+      },
+      {
+        "key": "ml-b-12",
+        "topic": "Preprocessing",
+        "prompt": "Why should features be scaled before using k-nearest neighbours?",
+        "options": [
+          "Scaling removes outliers",
+          "Scaling makes the dataset smaller",
+          "k-NN cannot handle decimals",
+          "Otherwise features with large ranges, such as salary, dominate the distance"
+        ],
+        "correctOption": 3,
+        "explanation": "Distance adds up differences across features. A feature measured in thousands swamps one measured in single digits unless both are standardised."
+      },
+      {
+        "key": "ml-b-13",
+        "topic": "Evaluation",
+        "prompt": "In a confusion matrix for a disease test, what is a false positive?",
+        "options": [
+          "The model predicts healthy, but the person has the disease",
+          "The model predicts disease, but the person is healthy",
+          "The model correctly predicts disease",
+          "The model refuses to predict"
+        ],
+        "correctOption": 1,
+        "explanation": "Positive refers to the prediction and false means it was wrong. Missing a real case is a false negative."
+      },
+      {
+        "key": "ml-b-14",
+        "topic": "Classification",
+        "prompt": "What does logistic regression output for an example?",
+        "options": [
+          "A cluster number",
+          "Any real number for a continuous target",
+          "A probability between 0 and 1 for the positive class",
+          "A list of nearest neighbours"
+        ],
+        "correctOption": 2,
+        "explanation": "It passes a linear score through the sigmoid function. Despite its name, it is a classification model."
+      },
+      {
+        "key": "ml-b-15",
+        "topic": "Trees",
+        "prompt": "What does each internal node of a decision tree do?",
+        "options": [
+          "Averages all the features",
+          "Stores one training example",
+          "Tests a condition on a feature, such as age < 30, to choose a branch",
+          "Computes a neural activation"
+        ],
+        "correctOption": 2,
+        "explanation": "The tree routes an example from the root to a leaf, and the leaf gives the prediction."
+      },
+      {
+        "key": "ml-b-16",
+        "topic": "Evaluation",
+        "prompt": "What is underfitting?",
+        "options": [
+          "The model is too simple to capture the pattern, so error is high even on the training data",
+          "The model memorises the training data",
+          "Training stopped too late",
+          "The test set is too small"
+        ],
+        "correctOption": 0,
+        "explanation": "For example, a straight line for clearly curved data. It shows up as high bias."
+      },
+      {
+        "key": "ml-b-17",
+        "topic": "Evaluation",
+        "prompt": "What is a validation set used for?",
+        "options": [
+          "Storing unlabelled data",
+          "Training the final weights",
+          "Replacing the test set entirely",
+          "Choosing hyperparameters and models without touching the test set"
+        ],
+        "correctOption": 3,
+        "explanation": "Tuning on the test set would make its score optimistic. The test set is kept for one final estimate."
+      },
+      {
+        "key": "ml-b-18",
+        "topic": "Regression",
+        "prompt": "A model predicts 2 and 4 where the true values are 3 and 6. What is the mean squared error?",
+        "options": [
+          "1.5",
+          "2.5",
+          "5",
+          "3"
+        ],
+        "correctOption": 1,
+        "explanation": "The errors are −1 and −2; squared they are 1 and 4, and their mean is 2.5. Squaring punishes large errors more."
+      },
+      {
+        "key": "ml-b-19",
+        "topic": "Libraries",
+        "prompt": "In scikit-learn, which call trains a model on features X and labels y?",
+        "options": [
+          "model.train(y, X)",
+          "model.predict(X, y)",
+          "model.fit(X, y)",
+          "model.score()"
+        ],
+        "correctOption": 2,
+        "explanation": "Estimators share one API: fit learns from data, predict makes predictions and score evaluates."
+      },
+      {
+        "key": "ml-b-20",
+        "topic": "Evaluation",
+        "prompt": "A model is trained on the whole dataset, then evaluated on part of that same data. What is wrong?",
+        "options": [
+          "The score will be too pessimistic",
+          "Nothing; more training data is always better",
+          "The model will refuse to train",
+          "The score is overly optimistic, because the model has already seen the evaluation data"
+        ],
+        "correctOption": 3,
+        "explanation": "Evaluation data must be unseen. Otherwise even a model that memorised everything would look perfect."
+      }
+    ],
+    "Intermediate": [
+      {
+        "key": "ml-i-01",
+        "topic": "Evaluation",
+        "prompt": "A classifier has 40 true positives, 10 false positives and 20 false negatives. What are its precision and recall?",
+        "options": [
+          "Precision 0.67, recall 0.80",
+          "Precision 0.80, recall 0.67",
+          "Precision 0.80, recall 0.80",
+          "Precision 0.40, recall 0.20"
+        ],
+        "correctOption": 1,
+        "explanation": "Precision = TP / (TP + FP) = 40 / 50. Recall = TP / (TP + FN) = 40 / 60."
+      },
+      {
+        "key": "ml-i-02",
+        "topic": "Evaluation",
+        "prompt": "With precision 0.8 and recall 2/3, what is the F1 score?",
+        "options": [
+          "0.75",
+          "0.73",
+          "0.53",
+          "0.67"
+        ],
+        "correctOption": 1,
+        "explanation": "F1 = 2PR / (P + R) = 2 × 0.8 × 0.667 / 1.467 ≈ 0.727. As a harmonic mean it is pulled toward the smaller value, so it sits just below the arithmetic mean (0.733) here, and far below it when precision and recall differ a lot."
+      },
+      {
+        "key": "ml-i-03",
+        "topic": "Evaluation",
+        "prompt": "In a fraud dataset, 99% of transactions are legitimate. A model predicts \"legitimate\" for every transaction. Why is its 99% accuracy misleading?",
+        "options": [
+          "The model is overfitting",
+          "Accuracy cannot exceed 95%",
+          "It catches no fraud at all: recall on the fraud class is 0",
+          "Accuracy is only valid for regression"
+        ],
+        "correctOption": 2,
+        "explanation": "On imbalanced data, accuracy is dominated by the majority class. Use precision, recall, F1 or PR-AUC for the rare class."
+      },
+      {
+        "key": "ml-i-04",
+        "topic": "Evaluation",
+        "prompt": "As model complexity increases, what typically happens to bias and variance?",
+        "options": [
+          "Both decrease",
+          "Bias decreases and variance increases",
+          "Bias increases and variance decreases",
+          "Both increase"
+        ],
+        "correctOption": 1,
+        "explanation": "Flexible models fit the training data closely (low bias) but change a lot with different samples (high variance). The best test error lies in between."
+      },
+      {
+        "key": "ml-i-05",
+        "topic": "Regularization",
+        "prompt": "Which regularisation tends to drive some weights to exactly zero, performing feature selection?",
+        "options": [
+          "L1 (lasso)",
+          "L2 (ridge)",
+          "Dropout",
+          "Early stopping"
+        ],
+        "correctOption": 0,
+        "explanation": "The L1 penalty has corners at zero, so the optimum often lands on them. L2 shrinks weights smoothly toward zero without making them exactly zero."
+      },
+      {
+        "key": "ml-i-06",
+        "topic": "Evaluation",
+        "prompt": "In 5-fold cross-validation, how is each data point used?",
+        "options": [
+          "It is used once in total",
+          "It is used only for training",
+          "It is used for validation five times",
+          "It is in the validation fold exactly once and in training four times"
+        ],
+        "correctOption": 3,
+        "explanation": "Each fold takes a turn as validation set, and the five scores are averaged for a more stable estimate."
+      },
+      {
+        "key": "ml-i-07",
+        "topic": "Optimization",
+        "prompt": "A weight is 2.0, the gradient of the loss with respect to it is 4.0, and the learning rate is 0.1. What is the weight after one gradient descent step?",
+        "options": [
+          "1.6",
+          "2.4",
+          "1.9",
+          "-2.0"
+        ],
+        "correctOption": 0,
+        "explanation": "w ← w − η × gradient = 2.0 − 0.1 × 4.0 = 1.6. Moving against the gradient decreases the loss."
+      },
+      {
+        "key": "ml-i-08",
+        "topic": "Optimization",
+        "prompt": "What usually happens if the learning rate in gradient descent is far too large?",
+        "options": [
+          "The model underfits but stays stable",
+          "Training converges faster to a better minimum",
+          "The loss oscillates or diverges instead of decreasing",
+          "Nothing changes"
+        ],
+        "correctOption": 2,
+        "explanation": "Steps overshoot the minimum and can grow each time. Too small a rate converges very slowly."
+      },
+      {
+        "key": "ml-i-09",
+        "topic": "Trees",
+        "prompt": "A node contains 4 positive and 4 negative examples. What is its entropy (base 2)?",
+        "options": [
+          "0 bits",
+          "1 bit",
+          "0.5 bits",
+          "2 bits"
+        ],
+        "correctOption": 1,
+        "explanation": "H = −(0.5 log₂ 0.5 + 0.5 log₂ 0.5) = 1. A 50/50 split is maximally uncertain for two classes; a pure node has entropy 0."
+      },
+      {
+        "key": "ml-i-10",
+        "topic": "Trees",
+        "prompt": "A node with 4 positive and 4 negative examples splits into children with (3+, 1−) and (1+, 3−). What is the information gain?",
+        "options": [
+          "0 bits",
+          "About 0.81 bits",
+          "1 bit",
+          "About 0.19 bits"
+        ],
+        "correctOption": 3,
+        "explanation": "Each child has entropy ≈ 0.811. Gain = 1 − (4/8 × 0.811 + 4/8 × 0.811) ≈ 0.189. Decision trees choose the split with the highest gain."
+      },
+      {
+        "key": "ml-i-11",
+        "topic": "Clustering",
+        "prompt": "k-means runs on the points 1, 2, 10 and 12 with initial centroids 1 and 10. Where are the centroids after one update?",
+        "options": [
+          "1.5 and 10",
+          "1 and 10",
+          "1.5 and 11",
+          "6.25 and 6.25"
+        ],
+        "correctOption": 2,
+        "explanation": "The assignment step gives {1, 2} and {10, 12}. Moving each centroid to its cluster mean gives 1.5 and 11."
+      },
+      {
+        "key": "ml-i-12",
+        "topic": "Evaluation",
+        "prompt": "What does a ROC AUC of 0.5 mean?",
+        "options": [
+          "The model always predicts the positive class",
+          "The model is correct half the time on every class",
+          "The model is perfect",
+          "The model ranks positives above negatives no better than random guessing"
+        ],
+        "correctOption": 3,
+        "explanation": "AUC is the probability that a random positive gets a higher score than a random negative. 1.0 is perfect ranking."
+      },
+      {
+        "key": "ml-i-13",
+        "topic": "Preprocessing",
+        "prompt": "How should a nominal feature such as city (Delhi, Pune, Goa) be encoded for a linear model?",
+        "options": [
+          "By dropping it",
+          "As integers 1, 2 and 3",
+          "One-hot encoding, with one binary column per city",
+          "As the length of each city name"
+        ],
+        "correctOption": 2,
+        "explanation": "Integer codes impose a false order and spacing (Goa = 3 × Delhi). One-hot columns let the model learn a separate effect per city."
+      },
+      {
+        "key": "ml-i-14",
+        "topic": "Preprocessing",
+        "prompt": "A feature has mean 60 and standard deviation 5. What is the standardised (z-score) value of 70?",
+        "options": [
+          "14",
+          "10",
+          "0.5",
+          "2"
+        ],
+        "correctOption": 3,
+        "explanation": "z = (x − μ) / σ = (70 − 60) / 5 = 2: the value is two standard deviations above the mean."
+      },
+      {
+        "key": "ml-i-15",
+        "topic": "Ensembles",
+        "prompt": "Why does a random forest usually generalise better than a single deep decision tree?",
+        "options": [
+          "Averaging many trees trained on bootstrap samples and random feature subsets reduces variance",
+          "Each tree in the forest is shallower and therefore unbiased",
+          "It uses gradient descent",
+          "It never overfits under any settings"
+        ],
+        "correctOption": 0,
+        "explanation": "Deep trees have low bias but high variance. Bagging averages out their errors, and random feature choice makes the trees less correlated."
+      },
+      {
+        "key": "ml-i-16",
+        "topic": "Classification",
+        "prompt": "A logistic regression model gives an example the score w·x + b = 0. What probability does it assign to the positive class?",
+        "options": [
+          "0.5",
+          "0",
+          "1",
+          "It depends on the learning rate"
+        ],
+        "correctOption": 0,
+        "explanation": "σ(0) = 1 / (1 + e⁰) = 0.5, so the decision boundary is the set of points where w·x + b = 0."
+      },
+      {
+        "key": "ml-i-17",
+        "topic": "Preprocessing",
+        "prompt": "Why does fitting a StandardScaler on the full dataset before splitting it into train and test sets cause a problem?",
+        "options": [
+          "It removes the test set",
+          "The scaler only works on small data",
+          "It changes the labels",
+          "Test-set statistics leak into training, so the evaluation is optimistic"
+        ],
+        "correctOption": 3,
+        "explanation": "Preprocessing must be learned from training data only. Pipelines fitted inside cross-validation prevent this kind of leakage."
+      },
+      {
+        "key": "ml-i-18",
+        "topic": "Clustering",
+        "prompt": "What is the elbow method used for in k-means?",
+        "options": [
+          "Choosing k by plotting within-cluster sum of squares against k and finding where improvement levels off",
+          "Initialising the centroids",
+          "Removing outliers",
+          "Choosing the distance metric"
+        ],
+        "correctOption": 0,
+        "explanation": "Adding clusters always lowers the sum of squares; the \"elbow\" marks where extra clusters stop giving a large improvement."
+      },
+      {
+        "key": "ml-i-19",
+        "topic": "Classification",
+        "prompt": "What does the naive Bayes classifier assume?",
+        "options": [
+          "All features are normally distributed",
+          "Features are conditionally independent of each other given the class",
+          "Classes are equally likely",
+          "Features are independent of the class"
+        ],
+        "correctOption": 1,
+        "explanation": "This assumption lets it multiply per-feature probabilities. It is rarely exactly true, yet the classifier often works well, for example on text."
+      },
+      {
+        "key": "ml-i-20",
+        "topic": "Dimensionality Reduction",
+        "prompt": "What does principal component analysis (PCA) find?",
+        "options": [
+          "Clusters in the data",
+          "The features most correlated with the label",
+          "Orthogonal directions that capture the most variance in the data, without using labels",
+          "A nonlinear decision boundary"
+        ],
+        "correctOption": 2,
+        "explanation": "PCA projects onto the top eigenvectors of the covariance matrix. It is unsupervised, so it may discard directions that matter for the label."
+      }
+    ],
+    "Advanced": [
+      {
+        "key": "ml-a-01",
+        "topic": "Regularization",
+        "prompt": "Why does ridge regression help when features are highly correlated?",
+        "options": [
+          "It increases the variance of the weights",
+          "It removes correlated features automatically",
+          "It turns the model into a classifier",
+          "Adding λI to XᵀX makes it well-conditioned and invertible, which stabilises the weights"
+        ],
+        "correctOption": 3,
+        "explanation": "With multicollinearity XᵀX is nearly singular, so ordinary least squares gives huge, unstable weights. The penalty trades a little bias for much lower variance."
+      },
+      {
+        "key": "ml-a-02",
+        "topic": "Probability",
+        "prompt": "P(spam) = 0.4, P(word | spam) = 0.6 and P(word | not spam) = 0.1. What is P(spam | word)?",
+        "options": [
+          "0.8",
+          "0.6",
+          "0.24",
+          "0.4"
+        ],
+        "correctOption": 0,
+        "explanation": "Bayes' rule: 0.6 × 0.4 / (0.6 × 0.4 + 0.1 × 0.6) = 0.24 / 0.30 = 0.8."
+      },
+      {
+        "key": "ml-a-03",
+        "topic": "SVM",
+        "prompt": "After training a hard-margin SVM, a training point that is not a support vector is removed and the model is retrained. What happens to the decision boundary?",
+        "options": [
+          "It always becomes nonlinear",
+          "It moves toward the removed point",
+          "It does not change",
+          "Training fails"
+        ],
+        "correctOption": 2,
+        "explanation": "The SVM solution depends only on the support vectors, the points on the margin. Points further away have zero weight in the dual."
+      },
+      {
+        "key": "ml-a-04",
+        "topic": "SVM",
+        "prompt": "What does the kernel trick allow an SVM to do?",
+        "options": [
+          "Train without any labelled data",
+          "Work with dot products in a high-dimensional feature space without computing the mapping explicitly",
+          "Use fewer support vectors",
+          "Turn regression into classification"
+        ],
+        "correctOption": 1,
+        "explanation": "The algorithm only needs dot products, so a kernel K(x, z) = φ(x)·φ(z), such as the RBF kernel, gives nonlinear boundaries cheaply."
+      },
+      {
+        "key": "ml-a-05",
+        "topic": "Ensembles",
+        "prompt": "In gradient boosting, what does each new tree learn?",
+        "options": [
+          "The negative gradient of the loss for the current ensemble (the residuals for squared error)",
+          "The original labels, on a bootstrap sample",
+          "A random subset of features with equal weight",
+          "The same thing as every other tree"
+        ],
+        "correctOption": 0,
+        "explanation": "Boosting builds trees one after another, each correcting the current errors. Bagging (random forests) trains independent trees in parallel."
+      },
+      {
+        "key": "ml-a-06",
+        "topic": "Evaluation",
+        "prompt": "Training and validation error are both high and close together, and adding more data barely changes them. What is the most likely problem and fix?",
+        "options": [
+          "High bias: use a more expressive model or better features",
+          "High variance: collect more data",
+          "Data leakage: remove the test set",
+          "Overfitting: add stronger regularisation"
+        ],
+        "correctOption": 0,
+        "explanation": "When the curves converge at a high error, the model cannot represent the pattern. More data helps high-variance models, not high-bias ones."
+      },
+      {
+        "key": "ml-a-07",
+        "topic": "Evaluation",
+        "prompt": "What usually happens when the probability threshold of a classifier is raised from 0.5 to 0.8?",
+        "options": [
+          "Both stay the same",
+          "Recall rises and precision falls",
+          "Both rise",
+          "Precision rises and recall falls"
+        ],
+        "correctOption": 3,
+        "explanation": "Fewer examples are called positive. Those that are tend to be right (higher precision), but more true positives are missed (lower recall)."
+      },
+      {
+        "key": "ml-a-08",
+        "topic": "Regression",
+        "prompt": "Ordinary least squares is fitted to the points (1, 2), (2, 4) and (3, 5). What is the slope?",
+        "options": [
+          "1.5",
+          "2",
+          "1.67",
+          "3"
+        ],
+        "correctOption": 0,
+        "explanation": "Slope = Σ(x − x̄)(y − ȳ) / Σ(x − x̄)². With x̄ = 2 and ȳ = 11/3, the numerator is 3 and the denominator 2."
+      },
+      {
+        "key": "ml-a-09",
+        "topic": "Basics",
+        "prompt": "Why does k-nearest neighbours often degrade as the number of features grows very large?",
+        "options": [
+          "Distances between points become similar, so \"nearest\" carries little information (the curse of dimensionality)",
+          "k must equal the number of features",
+          "It runs out of labels",
+          "High-dimensional data cannot be stored"
+        ],
+        "correctOption": 0,
+        "explanation": "In high dimensions data is sparse and the nearest and farthest neighbours are almost equally far. Feature selection or dimensionality reduction helps."
+      },
+      {
+        "key": "ml-a-10",
+        "topic": "Evaluation",
+        "prompt": "For a rare-event classifier, which approach is most appropriate?",
+        "options": [
+          "Remove the rare class",
+          "Report accuracy only",
+          "Use class weights or resampling during training, and evaluate with precision-recall metrics",
+          "Duplicate the test set"
+        ],
+        "correctOption": 2,
+        "explanation": "Weighting makes errors on the rare class count more. PR-AUC focuses on the positive class, whereas ROC AUC can look good due to many easy negatives."
+      },
+      {
+        "key": "ml-a-11",
+        "topic": "Evaluation",
+        "prompt": "Positive examples get scores 0.9 and 0.6; negative examples get 0.7 and 0.2. What is the ROC AUC?",
+        "options": [
+          "0.5",
+          "0.75",
+          "1.0",
+          "0.25"
+        ],
+        "correctOption": 1,
+        "explanation": "Of the 4 positive-negative pairs, 3 rank the positive higher (only 0.6 < 0.7 fails), so AUC = 3/4."
+      },
+      {
+        "key": "ml-a-12",
+        "topic": "Neural Networks",
+        "prompt": "What is the largest output of softmax applied to the scores [2, 1, 0]?",
+        "options": [
+          "About 0.50",
+          "About 0.67",
+          "About 0.33",
+          "About 0.90"
+        ],
+        "correctOption": 1,
+        "explanation": "e² / (e² + e¹ + e⁰) = 7.389 / 11.107 ≈ 0.665. Softmax turns scores into probabilities that sum to 1."
+      },
+      {
+        "key": "ml-a-13",
+        "topic": "Neural Networks",
+        "prompt": "A classifier assigns probability 0.25 to the true class of an example. What is the cross-entropy loss (natural log)?",
+        "options": [
+          "About 0.60",
+          "About 0.25",
+          "About 1.39",
+          "About 2.00"
+        ],
+        "correctOption": 2,
+        "explanation": "Loss = −ln(0.25) = ln 4 ≈ 1.386. It is 0 for a confident correct prediction and grows without bound as the probability approaches 0."
+      },
+      {
+        "key": "ml-a-14",
+        "topic": "Regularization",
+        "prompt": "What happens to a ridge regression model as the penalty λ becomes extremely large?",
+        "options": [
+          "The intercept is forced to zero",
+          "It overfits the training data",
+          "Some weights become exactly zero and the rest grow",
+          "All feature weights shrink toward zero, so the model underfits and predicts roughly the mean"
+        ],
+        "correctOption": 3,
+        "explanation": "The penalty dominates the loss. The intercept is normally not penalised, so predictions approach the mean of the target."
+      },
+      {
+        "key": "ml-a-15",
+        "topic": "Evaluation",
+        "prompt": "Why use stratified k-fold cross-validation for classification?",
+        "options": [
+          "It trains faster",
+          "Each fold keeps roughly the same class proportions as the full dataset",
+          "It removes duplicate rows",
+          "It guarantees higher accuracy"
+        ],
+        "correctOption": 1,
+        "explanation": "With imbalanced classes, a plain random fold might contain very few minority examples, making the scores noisy or undefined."
+      },
+      {
+        "key": "ml-a-16",
+        "topic": "Regularization",
+        "prompt": "How does early stopping act as regularisation?",
+        "options": [
+          "It adds noise to the inputs",
+          "It removes features with small weights",
+          "Training stops when validation error starts rising, before the model fits noise in the training data",
+          "It lowers the learning rate to zero at the start"
+        ],
+        "correctOption": 2,
+        "explanation": "Weights grow as training continues. Stopping at the best validation point limits the effective model complexity."
+      },
+      {
+        "key": "ml-a-17",
+        "topic": "Data",
+        "prompt": "A loan-default model uses the feature \"number of collection calls in the next 90 days\". What is wrong?",
+        "options": [
+          "Nothing; it is highly predictive",
+          "Target leakage: the feature is only known after the outcome, so it will not exist at prediction time",
+          "It is categorical",
+          "It needs scaling"
+        ],
+        "correctOption": 1,
+        "explanation": "The feature is a consequence of default. The model will look excellent offline and fail in production."
+      },
+      {
+        "key": "ml-a-18",
+        "topic": "Tuning",
+        "prompt": "When only a few of many hyperparameters strongly affect performance, why does random search often beat grid search with the same budget?",
+        "options": [
+          "It needs no validation data",
+          "It always finds the global optimum",
+          "It uses gradients",
+          "It tries many more distinct values of each important hyperparameter"
+        ],
+        "correctOption": 3,
+        "explanation": "A grid repeats the same few values of each parameter, wasting trials on unimportant ones. Random sampling covers each dimension more densely."
+      },
+      {
+        "key": "ml-a-19",
+        "topic": "Clustering",
+        "prompt": "What does k-means++ improve over plain k-means?",
+        "options": [
+          "It finds non-spherical clusters",
+          "It chooses k automatically",
+          "It spreads out the initial centroids, which usually gives better clusters and faster convergence",
+          "It guarantees the global optimum"
+        ],
+        "correctOption": 2,
+        "explanation": "Each new centre is chosen with probability proportional to its squared distance from the nearest existing centre. The result is still a local optimum."
+      },
+      {
+        "key": "ml-a-20",
+        "topic": "Evaluation",
+        "prompt": "A team trains 50 models, picks the one with the best test-set score and reports that score as its expected performance. What is wrong?",
+        "options": [
+          "Fifty models is too few",
+          "Nothing; the test set is untouched by training",
+          "They should report the worst score",
+          "Selecting on the test set makes the reported score optimistically biased"
+        ],
+        "correctOption": 3,
+        "explanation": "Choosing the maximum of 50 noisy estimates overfits the test set. Select on validation data or cross-validation and keep a final test set untouched."
+      }
+    ]
+  }
+}
