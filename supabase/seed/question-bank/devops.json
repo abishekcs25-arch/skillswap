@@ -1,0 +1,791 @@
+{
+  "skillId": "devops",
+  "levels": {
+    "Beginner": [
+      {
+        "key": "devops-b-01",
+        "topic": "CI/CD",
+        "prompt": "What is continuous integration (CI)?",
+        "options": [
+          "Writing all code in one file",
+          "Deploying to production once a month",
+          "Automatically building and testing every change that is merged into a shared branch",
+          "Manually testing before each release"
+        ],
+        "correctOption": 2,
+        "explanation": "Integrating small changes often finds conflicts and bugs early, while they are still cheap to fix."
+      },
+      {
+        "key": "devops-b-02",
+        "topic": "CI/CD",
+        "prompt": "What is the difference between continuous delivery and continuous deployment?",
+        "options": [
+          "Deployment means no testing",
+          "They are the same",
+          "Delivery is automatic and deployment is manual",
+          "With delivery, every change is kept ready to release and a person triggers the release; with deployment, changes that pass the pipeline go to production automatically"
+        ],
+        "correctOption": 3,
+        "explanation": "Both need a reliable automated pipeline. The only difference is whether the final step to production needs a human."
+      },
+      {
+        "key": "devops-b-03",
+        "topic": "Version Control",
+        "prompt": "What does git commit do?",
+        "options": [
+          "It uploads changes to GitHub",
+          "It records a snapshot of the staged changes in the local repository",
+          "It deletes the working directory",
+          "It merges two branches"
+        ],
+        "correctOption": 1,
+        "explanation": "Commits are local until you git push them to a remote."
+      },
+      {
+        "key": "devops-b-04",
+        "topic": "Version Control",
+        "prompt": "What does git push do?",
+        "options": [
+          "It creates a new branch",
+          "It saves changes without a commit",
+          "It downloads changes from the remote",
+          "It uploads local commits to a remote repository"
+        ],
+        "correctOption": 3,
+        "explanation": "git pull goes the other way: it fetches the remote changes and merges them into your branch."
+      },
+      {
+        "key": "devops-b-05",
+        "topic": "Containers",
+        "prompt": "What is a Dockerfile?",
+        "options": [
+          "A running container",
+          "A text file of instructions for building a container image",
+          "A log file produced by Docker",
+          "A virtual machine disk"
+        ],
+        "correctOption": 1,
+        "explanation": "Each instruction, such as FROM, COPY or RUN, adds a layer to the image."
+      },
+      {
+        "key": "devops-b-06",
+        "topic": "Containers",
+        "prompt": "What is the difference between a container image and a container?",
+        "options": [
+          "Images can only run on Linux",
+          "They are the same",
+          "A container is a template and an image is running",
+          "An image is a read-only template; a container is a running instance created from it"
+        ],
+        "correctOption": 3,
+        "explanation": "Many containers can run from one image, each with its own thin writable layer."
+      },
+      {
+        "key": "devops-b-07",
+        "topic": "Containers",
+        "prompt": "What does docker run -p 8080:80 nginx do with ports?",
+        "options": [
+          "It maps container port 8080 to host port 80",
+          "It maps port 8080 on the host to port 80 inside the container",
+          "It opens both ports inside the container only",
+          "It limits the container to 80 MB of memory"
+        ],
+        "correctOption": 1,
+        "explanation": "The format is host:container. Visiting localhost:8080 reaches nginx listening on port 80 in the container."
+      },
+      {
+        "key": "devops-b-08",
+        "topic": "Infrastructure as Code",
+        "prompt": "What is Infrastructure as Code (IaC)?",
+        "options": [
+          "Writing application code on servers",
+          "Defining servers, networks and other infrastructure in version-controlled configuration files that tools apply automatically",
+          "Drawing architecture diagrams",
+          "Documenting servers in a wiki"
+        ],
+        "correctOption": 1,
+        "explanation": "IaC makes environments reproducible, reviewable and easy to recreate. Terraform, Pulumi and CloudFormation are common tools."
+      },
+      {
+        "key": "devops-b-09",
+        "topic": "Monitoring",
+        "prompt": "How do metrics differ from logs?",
+        "options": [
+          "Logs are numbers and metrics are text",
+          "They are the same",
+          "Metrics are numeric measurements over time, such as request rate; logs are records of individual events",
+          "Metrics are only collected once a day"
+        ],
+        "correctOption": 2,
+        "explanation": "Metrics are cheap to store and good for dashboards and alerts. Logs give the detail needed to investigate a specific event."
+      },
+      {
+        "key": "devops-b-10",
+        "topic": "CI/CD",
+        "prompt": "What is the usual order of stages in a simple CI/CD pipeline?",
+        "options": [
+          "Test, deploy, build",
+          "Deploy, test, build",
+          "Build, test, deploy",
+          "Deploy, build, test"
+        ],
+        "correctOption": 2,
+        "explanation": "Each stage acts as a gate: a failure stops the pipeline before broken code reaches users."
+      },
+      {
+        "key": "devops-b-11",
+        "topic": "CI/CD",
+        "prompt": "Which file format do GitHub Actions and many other CI systems use for pipeline definitions?",
+        "options": [
+          "YAML",
+          "CSV",
+          "XML only",
+          "Binary files"
+        ],
+        "correctOption": 0,
+        "explanation": "YAML relies on indentation, so a misplaced space is a common cause of broken pipelines. Validate it with a linter."
+      },
+      {
+        "key": "devops-b-12",
+        "topic": "Version Control",
+        "prompt": "What is a Git branch?",
+        "options": [
+          "A deleted commit",
+          "A copy of the whole repository on another server",
+          "A backup of the .git folder",
+          "An independent line of development: a movable pointer to a commit"
+        ],
+        "correctOption": 3,
+        "explanation": "Branches are cheap in Git, which makes it easy to develop features in isolation and merge them later."
+      },
+      {
+        "key": "devops-b-13",
+        "topic": "Collaboration",
+        "prompt": "What is a pull request (or merge request)?",
+        "options": [
+          "A request for a new server",
+          "A command that downloads code",
+          "A request to merge changes from one branch into another, where the changes can be reviewed and tested first",
+          "A Git error message"
+        ],
+        "correctOption": 2,
+        "explanation": "Code review and automated checks on pull requests catch problems before they reach the main branch."
+      },
+      {
+        "key": "devops-b-14",
+        "topic": "Deployment",
+        "prompt": "What is a rollback?",
+        "options": [
+          "Returning to the previous working version after a bad deployment",
+          "Deleting the database",
+          "Restarting a server",
+          "Rewriting Git history"
+        ],
+        "correctOption": 0,
+        "explanation": "Fast, practised rollbacks reduce the impact of a failed release. Database migrations need to be designed so rolling back is safe."
+      },
+      {
+        "key": "devops-b-15",
+        "topic": "Environments",
+        "prompt": "What is a staging environment for?",
+        "options": [
+          "Testing a release in a setup that closely matches production before it goes live",
+          "Storing old code",
+          "Developing new features on a laptop",
+          "Running production traffic"
+        ],
+        "correctOption": 0,
+        "explanation": "The closer staging is to production, the more problems it catches. Differences between them hide bugs."
+      },
+      {
+        "key": "devops-b-16",
+        "topic": "Security",
+        "prompt": "Where should API keys and passwords used by a pipeline be kept?",
+        "options": [
+          "Hard-coded in the source code",
+          "In the README",
+          "In a commit message",
+          "In the CI system's secret store or a secrets manager, never in the repository"
+        ],
+        "correctOption": 3,
+        "explanation": "Anything committed stays in Git history even after it is deleted. If a secret is committed, rotate it."
+      },
+      {
+        "key": "devops-b-17",
+        "topic": "Version Control",
+        "prompt": "What does git status show?",
+        "options": [
+          "The remote server's status",
+          "The commit history",
+          "Which files are modified, staged or untracked in the working directory",
+          "Whether the build passes"
+        ],
+        "correctOption": 2,
+        "explanation": "Check it before committing to make sure you are committing exactly what you intend."
+      },
+      {
+        "key": "devops-b-18",
+        "topic": "Containers",
+        "prompt": "What is a container registry?",
+        "options": [
+          "A service that stores and distributes container images, such as Docker Hub or GitHub Container Registry",
+          "A list of running containers",
+          "A Dockerfile linter",
+          "The Windows registry"
+        ],
+        "correctOption": 0,
+        "explanation": "CI pipelines usually build an image, push it to a registry, and deployment systems pull it from there."
+      },
+      {
+        "key": "devops-b-19",
+        "topic": "Monitoring",
+        "prompt": "What is alerting for?",
+        "options": [
+          "Sending marketing emails",
+          "Notifying the on-call person automatically when something is wrong, such as a high error rate",
+          "Storing logs",
+          "Backing up the database"
+        ],
+        "correctOption": 1,
+        "explanation": "Good alerts are actionable and tied to user impact. Too many noisy alerts get ignored."
+      },
+      {
+        "key": "devops-b-20",
+        "topic": "Version Control",
+        "prompt": "What is a .gitignore file for?",
+        "options": [
+          "Listing files and folders that Git should not track, such as build output or local secrets",
+          "Listing files to delete",
+          "Hiding the repository from other users",
+          "Ignoring merge conflicts"
+        ],
+        "correctOption": 0,
+        "explanation": "It only affects untracked files. A file that is already tracked must be removed with git rm --cached before the ignore rule applies."
+      }
+    ],
+    "Intermediate": [
+      {
+        "key": "devops-i-01",
+        "topic": "Containers",
+        "prompt": "Why should a Dockerfile copy package.json and install dependencies before copying the rest of the source code?",
+        "options": [
+          "It makes the image smaller",
+          "Dependencies must always be installed first or the build fails",
+          "Docker caches layers, so code changes then reuse the cached dependency layer instead of reinstalling everything",
+          "It is only a style convention"
+        ],
+        "correctOption": 2,
+        "explanation": "A layer is rebuilt when its inputs change, and so is every layer after it. Put rarely changing steps first."
+      },
+      {
+        "key": "devops-i-02",
+        "topic": "Containers",
+        "prompt": "What is the main benefit of a multi-stage Docker build?",
+        "options": [
+          "It builds images on several machines at once",
+          "The final image contains only what is needed to run, not the compilers and build tools",
+          "It runs tests automatically",
+          "It allows several base images in one container at runtime"
+        ],
+        "correctOption": 1,
+        "explanation": "Smaller images download faster and have fewer packages that could contain vulnerabilities."
+      },
+      {
+        "key": "devops-i-03",
+        "topic": "Version Control",
+        "prompt": "How does git revert differ from git reset?",
+        "options": [
+          "reset adds a new commit and revert deletes commits",
+          "They are identical",
+          "revert adds a new commit that undoes an earlier one, keeping history; reset moves the branch pointer back, rewriting history",
+          "revert only works on the last commit"
+        ],
+        "correctOption": 2,
+        "explanation": "Use revert on shared branches, because rewriting history that others have pulled causes problems."
+      },
+      {
+        "key": "devops-i-04",
+        "topic": "Version Control",
+        "prompt": "What does git reset --soft HEAD~1 do?",
+        "options": [
+          "It pushes the last commit",
+          "It deletes the last commit and its changes",
+          "It unstages all files",
+          "It undoes the last commit but keeps its changes staged"
+        ],
+        "correctOption": 3,
+        "explanation": "--soft moves only the branch pointer. --mixed (the default) also unstages the changes, and --hard discards them."
+      },
+      {
+        "key": "devops-i-05",
+        "topic": "Version Control",
+        "prompt": "How does rebasing a feature branch onto main differ from merging main into it?",
+        "options": [
+          "Rebase deletes the feature branch",
+          "They produce identical history",
+          "Rebase replays the branch's commits on top of main, giving a linear history with new commit IDs; merge adds a merge commit",
+          "Merge rewrites the commit IDs"
+        ],
+        "correctOption": 2,
+        "explanation": "Do not rebase commits that others have already pulled, because their copies will no longer match."
+      },
+      {
+        "key": "devops-i-06",
+        "topic": "Version Control",
+        "prompt": "When does git merge do a fast-forward?",
+        "options": [
+          "Always",
+          "When there are merge conflicts",
+          "When the target branch has no new commits since the other branch was created, so its pointer can simply move forward",
+          "Only when --no-ff is used"
+        ],
+        "correctOption": 2,
+        "explanation": "No merge commit is created. --no-ff forces a merge commit to record that a feature branch existed."
+      },
+      {
+        "key": "devops-i-07",
+        "topic": "Deployment",
+        "prompt": "How does a blue-green deployment work?",
+        "options": [
+          "Servers are painted different colours",
+          "The new version (green) runs alongside the old one (blue), and traffic is switched over all at once, with an instant switch back if needed",
+          "Half the servers run each version permanently",
+          "The old version is deleted before the new one starts"
+        ],
+        "correctOption": 1,
+        "explanation": "It gives near-zero downtime and quick rollback, but needs capacity for two full environments."
+      },
+      {
+        "key": "devops-i-08",
+        "topic": "Deployment",
+        "prompt": "What is a canary release?",
+        "options": [
+          "Releasing only on weekends",
+          "Sending a small percentage of traffic to the new version first and increasing it if metrics stay healthy",
+          "Testing only on developer machines",
+          "Releasing to all users at once"
+        ],
+        "correctOption": 1,
+        "explanation": "Problems affect only a few users, and the canary's error rate and latency are compared with the stable version."
+      },
+      {
+        "key": "devops-i-09",
+        "topic": "Deployment",
+        "prompt": "What do feature flags allow?",
+        "options": [
+          "Deploying code with a feature switched off, then turning it on for some or all users without a new deployment",
+          "Marking files as important in Git",
+          "Running only some tests",
+          "Disabling the CI server"
+        ],
+        "correctOption": 0,
+        "explanation": "They separate deployment from release. Old flags should be removed so they do not pile up as technical debt."
+      },
+      {
+        "key": "devops-i-10",
+        "topic": "Infrastructure as Code",
+        "prompt": "In Terraform, what is the difference between terraform plan and terraform apply?",
+        "options": [
+          "plan shows what changes would be made; apply actually makes them",
+          "They are the same",
+          "apply previews changes and plan makes them",
+          "plan deletes all resources"
+        ],
+        "correctOption": 0,
+        "explanation": "Reviewing the plan, for example in a pull request, catches unintended changes such as a resource being destroyed and recreated."
+      },
+      {
+        "key": "devops-i-11",
+        "topic": "Infrastructure as Code",
+        "prompt": "What is Terraform's state file for?",
+        "options": [
+          "It records which real resources correspond to the configuration, so Terraform can work out what to change",
+          "It stores application logs",
+          "It holds the source code",
+          "It lists the team's members"
+        ],
+        "correctOption": 0,
+        "explanation": "Teams keep state in a shared remote backend with locking. It can contain secrets, so protect it."
+      },
+      {
+        "key": "devops-i-12",
+        "topic": "Infrastructure as Code",
+        "prompt": "What does declarative infrastructure code describe?",
+        "options": [
+          "The history of past changes",
+          "Every command to run, in order",
+          "Only the cost of the resources",
+          "The desired end state, leaving the tool to work out the steps"
+        ],
+        "correctOption": 3,
+        "explanation": "Terraform and Kubernetes manifests are declarative. Shell scripts are imperative: they list steps."
+      },
+      {
+        "key": "devops-i-13",
+        "topic": "Configuration Management",
+        "prompt": "Why should configuration management tasks, such as Ansible tasks, be idempotent?",
+        "options": [
+          "It hides errors",
+          "They must run only once ever",
+          "It makes them run faster the first time",
+          "Running them again on a machine that is already correct changes nothing, so they are safe to re-run"
+        ],
+        "correctOption": 3,
+        "explanation": "For example, \"ensure package X is installed\" is idempotent, but \"append a line to a file\" may add a duplicate each run."
+      },
+      {
+        "key": "devops-i-14",
+        "topic": "Reliability",
+        "prompt": "How do SLIs, SLOs and SLAs relate?",
+        "options": [
+          "SLOs are only for databases",
+          "They are three names for uptime",
+          "An SLA is a measurement and an SLI is a contract",
+          "An SLI is a measurement, an SLO is the target for it, and an SLA is a contract with consequences if the promise is broken"
+        ],
+        "correctOption": 3,
+        "explanation": "For example: SLI = share of requests faster than 300 ms; SLO = 99% over 30 days; SLA = refunds if the provider falls below 98%."
+      },
+      {
+        "key": "devops-i-15",
+        "topic": "Reliability",
+        "prompt": "A service has a 99.9% availability SLO over 30 days. How much downtime does its error budget allow?",
+        "options": [
+          "432 minutes",
+          "4.32 minutes",
+          "8.76 hours",
+          "43.2 minutes"
+        ],
+        "correctOption": 3,
+        "explanation": "0.1% of 30 × 24 × 60 = 43,200 minutes is 43.2 minutes. When the budget runs out, teams slow releases and focus on reliability."
+      },
+      {
+        "key": "devops-i-16",
+        "topic": "Monitoring",
+        "prompt": "Which are the \"four golden signals\" of monitoring?",
+        "options": [
+          "Logs, metrics, traces and alerts",
+          "CPU, RAM, disk and network",
+          "Latency, traffic, errors and saturation",
+          "Uptime, downtime, cost and users"
+        ],
+        "correctOption": 2,
+        "explanation": "They come from Google's SRE book and describe user-facing health. Resource metrics help explain the cause."
+      },
+      {
+        "key": "devops-i-17",
+        "topic": "Logging",
+        "prompt": "Why aggregate logs from all servers into a central system?",
+        "options": [
+          "So you can search and correlate events across many short-lived servers and containers in one place",
+          "To make logs smaller",
+          "Because servers cannot store logs",
+          "To avoid writing logs"
+        ],
+        "correctOption": 0,
+        "explanation": "Containers come and go, so logs written only inside them are lost. Structured JSON logs make searching easier."
+      },
+      {
+        "key": "devops-i-18",
+        "topic": "Containers",
+        "prompt": "Why is deploying the image tag latest risky?",
+        "options": [
+          "The tag can point to a different image at any time, so deployments are not reproducible; pin a version or digest",
+          "latest images are always slower",
+          "Registries delete latest tags",
+          "latest only works on Linux"
+        ],
+        "correctOption": 0,
+        "explanation": "A digest such as image@sha256:... identifies exact bytes. Specific version tags make rollbacks straightforward."
+      },
+      {
+        "key": "devops-i-19",
+        "topic": "Containers",
+        "prompt": "How do Kubernetes readiness and liveness probes differ?",
+        "options": [
+          "They are the same",
+          "A failing readiness probe stops traffic being sent to the pod; a failing liveness probe makes Kubernetes restart the container",
+          "Liveness controls traffic and readiness restarts containers",
+          "Both delete the pod"
+        ],
+        "correctOption": 1,
+        "explanation": "A liveness probe that checks external dependencies can cause restart storms when a database blips. Keep it simple."
+      },
+      {
+        "key": "devops-i-20",
+        "topic": "Workflow",
+        "prompt": "What is trunk-based development?",
+        "options": [
+          "Each developer works on a long-lived personal branch for months",
+          "Developers merge small changes into the main branch frequently, often daily, using short-lived branches",
+          "Only one developer can commit",
+          "Code is never merged"
+        ],
+        "correctOption": 1,
+        "explanation": "Small, frequent merges avoid painful conflicts. Unfinished features stay hidden behind feature flags."
+      }
+    ],
+    "Advanced": [
+      {
+        "key": "devops-a-01",
+        "topic": "GitOps",
+        "prompt": "What is GitOps?",
+        "options": [
+          "Running Git on production servers",
+          "Using Git as the source of truth for the desired state, with an agent in the cluster that pulls changes and keeps the cluster in sync",
+          "Storing logs in Git",
+          "Deploying by SSH-ing into servers"
+        ],
+        "correctOption": 1,
+        "explanation": "Tools such as Argo CD and Flux reconcile continuously, so manual changes are detected and reverted. Every change is a reviewed commit."
+      },
+      {
+        "key": "devops-a-02",
+        "topic": "Infrastructure as Code",
+        "prompt": "What is configuration drift?",
+        "options": [
+          "Real infrastructure gradually differing from its code definition, usually because of manual changes",
+          "Servers physically moving",
+          "Code becoming slower over time",
+          "Logs filling the disk"
+        ],
+        "correctOption": 0,
+        "explanation": "Running terraform plan regularly, or GitOps reconciliation, detects drift. Removing manual access prevents it."
+      },
+      {
+        "key": "devops-a-03",
+        "topic": "Infrastructure",
+        "prompt": "What is immutable infrastructure?",
+        "options": [
+          "Servers that cannot be deleted",
+          "Servers are never changed after they are deployed; to update, you build a new image and replace them",
+          "Infrastructure that never fails",
+          "Read-only databases"
+        ],
+        "correctOption": 1,
+        "explanation": "Every server matches a known, tested image, which removes drift and the \"works on this server only\" problem."
+      },
+      {
+        "key": "devops-a-04",
+        "topic": "Metrics",
+        "prompt": "Which four measures make up the DORA metrics of software delivery performance?",
+        "options": [
+          "CPU, memory, disk and network",
+          "Lines of code, commits, bugs and meetings",
+          "Deployment frequency, lead time for changes, change failure rate, and time to restore service",
+          "Story points, velocity, burndown and capacity"
+        ],
+        "correctOption": 2,
+        "explanation": "They balance speed (the first two) with stability (the last two). High performers do well on both."
+      },
+      {
+        "key": "devops-a-05",
+        "topic": "Metrics",
+        "prompt": "A team made 40 deployments last quarter, and 6 of them caused an incident needing a fix or rollback. What is the change failure rate?",
+        "options": [
+          "40%",
+          "6%",
+          "85%",
+          "15%"
+        ],
+        "correctOption": 3,
+        "explanation": "6 / 40 = 0.15. It measures stability; tracking it next to deployment frequency shows whether speed is coming at the cost of quality."
+      },
+      {
+        "key": "devops-a-06",
+        "topic": "Containers",
+        "prompt": "Why does this Dockerfile reinstall all dependencies after every code change?\n\n```dockerfile\nFROM node:24\nWORKDIR /app\nCOPY . .\nRUN npm ci\nCMD [\"node\", \"server.js\"]\n```",
+        "options": [
+          "The CMD line forces a rebuild",
+          "npm ci never uses a cache",
+          "COPY . . comes before RUN npm ci, so any changed file invalidates the cache for the install step",
+          "WORKDIR clears the cache"
+        ],
+        "correctOption": 2,
+        "explanation": "Copy only the package files, run npm ci, and then copy the rest. Code changes will then reuse the cached dependency layer."
+      },
+      {
+        "key": "devops-a-07",
+        "topic": "Container Security",
+        "prompt": "Why add a USER instruction to a Dockerfile?",
+        "options": [
+          "It sets the image's author",
+          "Containers run as root by default; running as an unprivileged user limits what an attacker can do after a compromise",
+          "It is required for the image to build",
+          "It makes the image smaller"
+        ],
+        "correctOption": 1,
+        "explanation": "Container isolation is not perfect, and root inside a container makes container escapes more dangerous."
+      },
+      {
+        "key": "devops-a-08",
+        "topic": "Supply Chain",
+        "prompt": "Which practice helps protect a pipeline against tampered or vulnerable dependencies and images?",
+        "options": [
+          "Disabling dependency updates",
+          "Always using the latest tag",
+          "Pinning images by digest, signing images, and generating a software bill of materials (SBOM)",
+          "Building images on developer laptops"
+        ],
+        "correctOption": 2,
+        "explanation": "Signing (for example with cosign) proves where an image came from, and an SBOM lists what is inside so new vulnerabilities can be traced quickly."
+      },
+      {
+        "key": "devops-a-09",
+        "topic": "Version Control",
+        "prompt": "git bisect is used to find which of 1,000 commits introduced a bug. About how many test steps does it need?",
+        "options": [
+          "About 1,000",
+          "About 500",
+          "About 10",
+          "About 100"
+        ],
+        "correctOption": 2,
+        "explanation": "Each step halves the range, so it needs about log₂(1000) ≈ 10 steps. git bisect run can automate them with a test script."
+      },
+      {
+        "key": "devops-a-10",
+        "topic": "Version Control",
+        "prompt": "What does git cherry-pick <commit> do?",
+        "options": [
+          "It applies the changes from that one commit as a new commit on the current branch",
+          "It deletes the commit",
+          "It merges the whole branch containing the commit",
+          "It marks the commit as reviewed"
+        ],
+        "correctOption": 0,
+        "explanation": "It is useful for backporting a fix to a release branch. Because the new commit has a different parent, it gets a different ID from the original."
+      },
+      {
+        "key": "devops-a-11",
+        "topic": "Infrastructure as Code",
+        "prompt": "Why do remote Terraform backends use state locking?",
+        "options": [
+          "To encrypt the state file",
+          "To stop two people or pipelines applying changes at the same time and corrupting the state",
+          "To stop anyone reading the configuration",
+          "To make plans run faster"
+        ],
+        "correctOption": 1,
+        "explanation": "A lock is taken during operations that write state. Forcing a lock open should be a last resort."
+      },
+      {
+        "key": "devops-a-12",
+        "topic": "Deployment",
+        "prompt": "A Kubernetes Deployment has 10 replicas and a rolling update with maxSurge: 25%. What is the most pods that can exist during the rollout?",
+        "options": [
+          "15",
+          "12",
+          "10",
+          "13"
+        ],
+        "correctOption": 3,
+        "explanation": "maxSurge percentages are rounded up: 25% of 10 = 2.5, rounded up to 3, so 10 + 3 = 13. maxUnavailable percentages are rounded down."
+      },
+      {
+        "key": "devops-a-13",
+        "topic": "Monitoring",
+        "prompt": "What helps most to reduce alert fatigue?",
+        "options": [
+          "Lowering every threshold",
+          "Adding more alerts for every metric",
+          "Sending all alerts to everyone",
+          "Alerting on user-facing symptoms, such as SLO burn rate, rather than on every possible cause"
+        ],
+        "correctOption": 3,
+        "explanation": "Each page should be urgent and actionable. Cause-based signals belong on dashboards for investigation."
+      },
+      {
+        "key": "devops-a-14",
+        "topic": "Reliability",
+        "prompt": "A service is burning its 30-day error budget at a burn rate of 2. If that continues, when does the budget run out?",
+        "options": [
+          "After 30 days",
+          "After 60 days",
+          "After 2 days",
+          "After 15 days"
+        ],
+        "correctOption": 3,
+        "explanation": "A burn rate of 1 uses the budget exactly over the window. A rate of 2 uses it twice as fast: 30 / 2 = 15 days."
+      },
+      {
+        "key": "devops-a-15",
+        "topic": "Observability",
+        "prompt": "What does distributed tracing add on top of logs and metrics?",
+        "options": [
+          "It stores logs more cheaply",
+          "It counts requests per second",
+          "It follows one request across many services, using a shared trace ID, to show where time was spent and where it failed",
+          "It replaces metrics"
+        ],
+        "correctOption": 2,
+        "explanation": "Standards such as OpenTelemetry propagate the trace context in request headers between services."
+      },
+      {
+        "key": "devops-a-16",
+        "topic": "Incident Management",
+        "prompt": "What is the purpose of a blameless postmortem?",
+        "options": [
+          "To learn how the system and processes allowed the incident and fix them, without punishing individuals",
+          "To find who to blame",
+          "To hide the incident from customers",
+          "To decide who gets a bonus"
+        ],
+        "correctOption": 0,
+        "explanation": "People share details honestly when they are not afraid of punishment, which leads to better fixes."
+      },
+      {
+        "key": "devops-a-17",
+        "topic": "Container Security",
+        "prompt": "A Dockerfile copies a secret file in one RUN step and deletes it in a later RUN step. Why is the secret still exposed?",
+        "options": [
+          "Deleted files are moved to a recycle bin",
+          "Earlier layers are kept in the image, so the file can still be extracted from the layer that added it",
+          "Docker never deletes files",
+          "The secret is printed in the build log"
+        ],
+        "correctOption": 1,
+        "explanation": "Use build secrets (RUN --mount=type=secret) or multi-stage builds, so secrets never land in an image layer."
+      },
+      {
+        "key": "devops-a-18",
+        "topic": "CI/CD",
+        "prompt": "Why do CI caches for dependencies usually use a hash of the lockfile as their key?",
+        "options": [
+          "The cache is reused while dependencies are unchanged, and rebuilt as soon as the lockfile changes",
+          "Lockfiles are encrypted",
+          "It makes the cache smaller",
+          "Hashes are required by Git"
+        ],
+        "correctOption": 0,
+        "explanation": "A key that never changes serves stale dependencies, and one that changes every run never hits the cache."
+      },
+      {
+        "key": "devops-a-19",
+        "topic": "CI/CD Security",
+        "prompt": "Why should pull requests from forks not get access to repository secrets in CI?",
+        "options": [
+          "Forks always contain bugs",
+          "Forks cannot run CI",
+          "Secrets slow down CI",
+          "Anyone can open a fork pull request, so its code could print or send the secrets to an attacker"
+        ],
+        "correctOption": 3,
+        "explanation": "Run untrusted code without secrets, and use separately reviewed workflows for anything that needs them."
+      },
+      {
+        "key": "devops-a-20",
+        "topic": "Deployment",
+        "prompt": "What does automated canary analysis do in progressive delivery?",
+        "options": [
+          "It compares the canary's metrics with the stable version and automatically promotes or rolls back the release",
+          "It picks which developer reviews the code",
+          "It writes the release notes",
+          "It runs unit tests"
+        ],
+        "correctOption": 0,
+        "explanation": "Tools such as Argo Rollouts and Flagger automate this, so bad releases are stopped without waiting for a human."
+      }
+    ]
+  }
+}
