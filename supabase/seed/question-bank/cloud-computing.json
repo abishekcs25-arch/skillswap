@@ -1,0 +1,791 @@
+{
+  "skillId": "cloud-computing",
+  "levels": {
+    "Beginner": [
+      {
+        "key": "cloud-computing-b-01",
+        "topic": "Service Models",
+        "prompt": "Which of these is an example of Software as a Service (SaaS)?",
+        "options": [
+          "A platform that runs the code you upload",
+          "Renting a virtual machine and installing your own OS",
+          "A web email service you simply log in to and use",
+          "Buying your own servers"
+        ],
+        "correctOption": 2,
+        "explanation": "With SaaS the provider runs the whole application. IaaS rents raw infrastructure, and PaaS runs your code on a managed platform."
+      },
+      {
+        "key": "cloud-computing-b-02",
+        "topic": "Service Models",
+        "prompt": "With Infrastructure as a Service (IaaS), who is responsible for patching the virtual machine's operating system?",
+        "options": [
+          "The hardware manufacturer",
+          "The cloud provider",
+          "Nobody; it patches itself",
+          "The customer"
+        ],
+        "correctOption": 3,
+        "explanation": "The provider runs the physical hardware and the hypervisor. Everything from the guest OS upward is the customer's job."
+      },
+      {
+        "key": "cloud-computing-b-03",
+        "topic": "Fundamentals",
+        "prompt": "What does elasticity mean in cloud computing?",
+        "options": [
+          "Recovering from hardware failure",
+          "Storing data in several formats",
+          "Using flexible pricing contracts",
+          "Automatically adding or removing resources as demand changes"
+        ],
+        "correctOption": 3,
+        "explanation": "Elasticity lets you pay for what you use instead of buying capacity for the busiest day of the year."
+      },
+      {
+        "key": "cloud-computing-b-04",
+        "topic": "Infrastructure",
+        "prompt": "How does an availability zone relate to a region?",
+        "options": [
+          "They are the same thing",
+          "A region contains several availability zones, each made of one or more isolated data centres",
+          "An availability zone contains several regions",
+          "Availability zones are only for backups"
+        ],
+        "correctOption": 1,
+        "explanation": "Zones in a region have separate power and networking but low-latency links, so an app spread across zones survives one data centre failing."
+      },
+      {
+        "key": "cloud-computing-b-05",
+        "topic": "Storage",
+        "prompt": "What is object storage, such as Amazon S3, typically used for?",
+        "options": [
+          "Fast in-memory caching",
+          "The boot disk of a virtual machine",
+          "A relational database",
+          "Storing files such as images, videos and backups, accessed over an HTTP API"
+        ],
+        "correctOption": 3,
+        "explanation": "Objects are stored with a key and metadata in a flat namespace. It scales almost without limit and is cheap, but it is not a mountable disk."
+      },
+      {
+        "key": "cloud-computing-b-06",
+        "topic": "Pricing",
+        "prompt": "What does pay-as-you-go pricing mean?",
+        "options": [
+          "You pay a fixed amount whether or not you use anything",
+          "You are billed for the resources you actually use, such as compute hours or storage",
+          "You must pay for three years in advance",
+          "All services are free"
+        ],
+        "correctOption": 1,
+        "explanation": "It turns large upfront hardware costs into ongoing operating costs, which suits uncertain or changing demand."
+      },
+      {
+        "key": "cloud-computing-b-07",
+        "topic": "Compute",
+        "prompt": "What is a virtual machine?",
+        "options": [
+          "A container that shares the host kernel",
+          "A physical server in a data centre",
+          "A software-emulated computer with its own operating system, running on shared physical hardware through a hypervisor",
+          "A web browser tab"
+        ],
+        "correctOption": 2,
+        "explanation": "The hypervisor isolates many VMs on one physical host, which is what makes renting compute in small units possible."
+      },
+      {
+        "key": "cloud-computing-b-08",
+        "topic": "Containers",
+        "prompt": "How do containers differ from virtual machines?",
+        "options": [
+          "Containers need dedicated hardware",
+          "Containers each run a full operating system",
+          "Containers share the host operating system's kernel, so they are lighter and start faster",
+          "There is no difference"
+        ],
+        "correctOption": 2,
+        "explanation": "A container packages an app and its dependencies. The trade-off is weaker isolation than a VM, because all containers share one kernel."
+      },
+      {
+        "key": "cloud-computing-b-09",
+        "topic": "Serverless",
+        "prompt": "What is a serverless function, such as AWS Lambda?",
+        "options": [
+          "A virtual machine you manage yourself",
+          "A function that runs without any computers",
+          "Code that the provider runs on demand in response to events, billed for the time it actually runs",
+          "A database feature"
+        ],
+        "correctOption": 2,
+        "explanation": "Servers still exist, but the provider manages and scales them. You pay nothing while the function is idle."
+      },
+      {
+        "key": "cloud-computing-b-10",
+        "topic": "Networking",
+        "prompt": "What does a content delivery network (CDN) do?",
+        "options": [
+          "It caches content at edge locations close to users, reducing latency and load on the origin server",
+          "It hosts your database",
+          "It encrypts your source code",
+          "It replaces DNS"
+        ],
+        "correctOption": 0,
+        "explanation": "A user in Mumbai gets files from a nearby edge server instead of a distant origin."
+      },
+      {
+        "key": "cloud-computing-b-11",
+        "topic": "Networking",
+        "prompt": "What does a load balancer do?",
+        "options": [
+          "It distributes incoming requests across several servers",
+          "It compresses network traffic",
+          "It stores session data permanently",
+          "It assigns IP addresses"
+        ],
+        "correctOption": 0,
+        "explanation": "It also removes unhealthy servers from rotation, improving both scalability and availability."
+      },
+      {
+        "key": "cloud-computing-b-12",
+        "topic": "Deployment Models",
+        "prompt": "What is a hybrid cloud?",
+        "options": [
+          "A setup that combines on-premises infrastructure with a public cloud",
+          "A cloud that uses both SSDs and hard drives",
+          "Two regions of the same provider",
+          "A cloud that runs only containers"
+        ],
+        "correctOption": 0,
+        "explanation": "Organisations use hybrid setups to keep some systems in-house, for regulation or legacy reasons, while using the cloud for others."
+      },
+      {
+        "key": "cloud-computing-b-13",
+        "topic": "Security",
+        "prompt": "In the shared responsibility model, which is always the customer's responsibility?",
+        "options": [
+          "Their data and who is given access to it",
+          "The physical security of the data centres",
+          "The hypervisor",
+          "Power and cooling"
+        ],
+        "correctOption": 0,
+        "explanation": "The provider secures the cloud itself. Customers secure what they put in it: data, identities and access policies, and configuration."
+      },
+      {
+        "key": "cloud-computing-b-14",
+        "topic": "Scaling",
+        "prompt": "What is horizontal scaling?",
+        "options": [
+          "Adding more machines to share the load",
+          "Giving one machine more CPU and memory",
+          "Moving to a faster region",
+          "Compressing data"
+        ],
+        "correctOption": 0,
+        "explanation": "Vertical scaling (a bigger machine) has a ceiling and a single point of failure. Horizontal scaling needs the app to run on many machines at once."
+      },
+      {
+        "key": "cloud-computing-b-15",
+        "topic": "Storage",
+        "prompt": "What is block storage, such as Amazon EBS, used for?",
+        "options": [
+          "Sending messages between services",
+          "Serving images to browsers",
+          "Archiving data for years",
+          "A virtual disk attached to a virtual machine, for example for its operating system or a database"
+        ],
+        "correctOption": 3,
+        "explanation": "Block storage behaves like a raw hard drive that the OS formats with a file system. It is usually attached to one instance at a time."
+      },
+      {
+        "key": "cloud-computing-b-16",
+        "topic": "Security",
+        "prompt": "What does Identity and Access Management (IAM) control?",
+        "options": [
+          "How fast the network is",
+          "Who can perform which actions on which resources",
+          "Which region data is stored in",
+          "The price of each service"
+        ],
+        "correctOption": 1,
+        "explanation": "IAM policies grant permissions to users, groups and roles. Using roles for applications avoids storing long-lived keys in code."
+      },
+      {
+        "key": "cloud-computing-b-17",
+        "topic": "Reliability",
+        "prompt": "A service promises 99.9% uptime. About how much downtime does that allow in a year?",
+        "options": [
+          "About 52.6 minutes",
+          "About 8.76 hours",
+          "About 3.65 days",
+          "None"
+        ],
+        "correctOption": 1,
+        "explanation": "0.1% of 8,760 hours is 8.76 hours. Each extra 9 cuts the allowed downtime by a factor of ten: 99.99% allows about 52.6 minutes."
+      },
+      {
+        "key": "cloud-computing-b-18",
+        "topic": "Serverless",
+        "prompt": "What is a cold start in serverless computing?",
+        "options": [
+          "A function that runs in a cold region",
+          "The extra delay when the provider must start a new execution environment before running the function",
+          "A function that has crashed",
+          "The first deployment of an app"
+        ],
+        "correctOption": 1,
+        "explanation": "Warm environments are reused for later calls. Cold starts are longer for large packages and some runtimes."
+      },
+      {
+        "key": "cloud-computing-b-19",
+        "topic": "Scaling",
+        "prompt": "What does an auto scaling group do?",
+        "options": [
+          "It copies data between regions",
+          "It scales the size of each disk",
+          "It reduces the price of instances",
+          "It keeps the number of instances between set limits, adding or removing them based on metrics such as CPU use"
+        ],
+        "correctOption": 3,
+        "explanation": "It also replaces instances that fail health checks, so the group heals itself."
+      },
+      {
+        "key": "cloud-computing-b-20",
+        "topic": "Deployment Models",
+        "prompt": "What is a private cloud?",
+        "options": [
+          "A public cloud region in your country",
+          "Any cloud account protected by a password",
+          "Cloud infrastructure used by a single organisation, either on its own premises or hosted for it",
+          "A cloud with no internet access at all"
+        ],
+        "correctOption": 2,
+        "explanation": "It offers self-service and automation like a public cloud, but the organisation carries the cost and the work of running it."
+      }
+    ],
+    "Intermediate": [
+      {
+        "key": "cloud-computing-i-01",
+        "topic": "Networking",
+        "prompt": "How many IP addresses are in the block 10.0.0.0/24?",
+        "options": [
+          "254",
+          "24",
+          "256",
+          "1,024"
+        ],
+        "correctOption": 2,
+        "explanation": "A /24 leaves 32 - 24 = 8 host bits, so there are 2^8 = 256 addresses. Cloud providers reserve a few in each subnet."
+      },
+      {
+        "key": "cloud-computing-i-02",
+        "topic": "Networking",
+        "prompt": "How many IP addresses are in a /26 block?",
+        "options": [
+          "64",
+          "26",
+          "128",
+          "32"
+        ],
+        "correctOption": 0,
+        "explanation": "32 - 26 = 6 host bits, giving 2^6 = 64 addresses. Each extra prefix bit halves the block."
+      },
+      {
+        "key": "cloud-computing-i-03",
+        "topic": "Networking",
+        "prompt": "What makes a subnet in a virtual network \"private\"?",
+        "options": [
+          "It is in a different region",
+          "It uses encrypted IP addresses",
+          "Only one VM can be placed in it",
+          "Its route table has no direct route to an internet gateway; outbound access, if any, goes through a NAT gateway"
+        ],
+        "correctOption": 3,
+        "explanation": "Databases and internal services usually sit in private subnets, so they cannot be reached directly from the internet."
+      },
+      {
+        "key": "cloud-computing-i-04",
+        "topic": "Security",
+        "prompt": "Security groups are described as stateful. What does that mean?",
+        "options": [
+          "Rules must be written for both directions of every connection",
+          "They store data about each user",
+          "They need a database",
+          "If an inbound request is allowed, the response traffic is automatically allowed out"
+        ],
+        "correctOption": 3,
+        "explanation": "Stateless filters, such as network ACLs, need explicit rules for return traffic as well."
+      },
+      {
+        "key": "cloud-computing-i-05",
+        "topic": "Reliability",
+        "prompt": "A request must pass through two services in series, each with 99.9% availability. What is the combined availability?",
+        "options": [
+          "99.0%",
+          "99.9%",
+          "99.99%",
+          "About 99.8%"
+        ],
+        "correctOption": 3,
+        "explanation": "Both must be up: 0.999 × 0.999 ≈ 0.998. Every dependency in a chain lowers overall availability."
+      },
+      {
+        "key": "cloud-computing-i-06",
+        "topic": "Reliability",
+        "prompt": "Two independent redundant instances each have 99% availability, and the service works if either one is up. What is the combined availability?",
+        "options": [
+          "99.99%",
+          "99%",
+          "98.01%",
+          "100%"
+        ],
+        "correctOption": 0,
+        "explanation": "It fails only if both fail: 1 - 0.01 × 0.01 = 0.9999. Redundancy multiplies the failure probabilities."
+      },
+      {
+        "key": "cloud-computing-i-07",
+        "topic": "Storage",
+        "prompt": "What is the trade-off of archive storage classes, such as S3 Glacier?",
+        "options": [
+          "They cannot hold large files",
+          "They are faster but more expensive",
+          "Storage is much cheaper, but retrieving data is slower and costs more",
+          "Data is deleted after 30 days"
+        ],
+        "correctOption": 2,
+        "explanation": "They suit backups and compliance archives that are rarely read. Lifecycle rules can move old objects there automatically."
+      },
+      {
+        "key": "cloud-computing-i-08",
+        "topic": "Databases",
+        "prompt": "What is a main benefit of a managed database service?",
+        "options": [
+          "It is always free",
+          "Queries never need indexes",
+          "The provider handles tasks such as backups, patching, replication and failover",
+          "You get root access to the host machine"
+        ],
+        "correctOption": 2,
+        "explanation": "You still own the schema, the queries and the access policies."
+      },
+      {
+        "key": "cloud-computing-i-09",
+        "topic": "Databases",
+        "prompt": "What is a common drawback of read replicas?",
+        "options": [
+          "Replication is usually asynchronous, so a replica can briefly return stale data",
+          "Replicas cannot serve queries",
+          "Writes must go to every replica",
+          "They make reads slower"
+        ],
+        "correctOption": 0,
+        "explanation": "Read-after-write flows, such as showing a profile right after editing it, may need to read from the primary."
+      },
+      {
+        "key": "cloud-computing-i-10",
+        "topic": "Containers",
+        "prompt": "What is Kubernetes?",
+        "options": [
+          "A container image format",
+          "A system that orchestrates containers: scheduling them onto machines, scaling them and restarting failed ones",
+          "A programming language for the cloud",
+          "A cloud provider"
+        ],
+        "correctOption": 1,
+        "explanation": "You declare the desired state, such as three replicas, and Kubernetes keeps working to make the cluster match it."
+      },
+      {
+        "key": "cloud-computing-i-11",
+        "topic": "Containers",
+        "prompt": "What is a Kubernetes pod?",
+        "options": [
+          "A cluster of nodes",
+          "A physical server",
+          "The smallest deployable unit: one or more containers that share a network namespace and storage",
+          "A container image registry"
+        ],
+        "correctOption": 2,
+        "explanation": "Containers in a pod can talk over localhost. Pods are disposable, and controllers such as Deployments recreate them."
+      },
+      {
+        "key": "cloud-computing-i-12",
+        "topic": "Pricing",
+        "prompt": "What are spot (or preemptible) instances?",
+        "options": [
+          "Instances reserved for three years",
+          "Spare capacity offered at a large discount that the provider can reclaim at short notice",
+          "Dedicated physical servers",
+          "Instances that never stop"
+        ],
+        "correctOption": 1,
+        "explanation": "They suit fault-tolerant, interruptible work such as batch jobs and CI builds, not stateful databases."
+      },
+      {
+        "key": "cloud-computing-i-13",
+        "topic": "Pricing",
+        "prompt": "How do reserved instances or savings plans lower costs?",
+        "options": [
+          "You commit to a level of use for one or three years in exchange for a discount",
+          "They run on older hardware",
+          "They switch off at night automatically",
+          "They remove data transfer charges"
+        ],
+        "correctOption": 0,
+        "explanation": "They are best for steady, predictable baseline load. Spiky load is usually covered with on-demand or spot capacity."
+      },
+      {
+        "key": "cloud-computing-i-14",
+        "topic": "Pricing",
+        "prompt": "Which kind of data transfer do cloud providers usually charge for?",
+        "options": [
+          "Neither",
+          "Data coming into the cloud (ingress)",
+          "Both directions, always at the same price",
+          "Data going out of the cloud to the internet (egress)"
+        ],
+        "correctOption": 3,
+        "explanation": "Egress fees can be a surprising part of the bill for apps that serve large files. CDNs and caching help reduce them."
+      },
+      {
+        "key": "cloud-computing-i-15",
+        "topic": "Architecture",
+        "prompt": "Why are stateless app servers easier to scale horizontally?",
+        "options": [
+          "They never fail",
+          "They use less CPU",
+          "They do not need a load balancer",
+          "Any server can handle any request, because session data is kept in a shared store rather than in one server's memory"
+        ],
+        "correctOption": 3,
+        "explanation": "Instances can be added, removed or replaced freely. State lives in databases, caches or tokens instead."
+      },
+      {
+        "key": "cloud-computing-i-16",
+        "topic": "Networking",
+        "prompt": "What does a load balancer's health check do?",
+        "options": [
+          "It scans traffic for viruses",
+          "It regularly probes each instance and stops sending traffic to ones that fail",
+          "It measures users' internet speed",
+          "It restarts the database"
+        ],
+        "correctOption": 1,
+        "explanation": "A good health endpoint checks that the app can really serve requests, not just that the process is running."
+      },
+      {
+        "key": "cloud-computing-i-17",
+        "topic": "Serverless",
+        "prompt": "A function runs 1,000,000 times a month for 200 ms each with 512 MB of memory. How many GB-seconds is that?",
+        "options": [
+          "200,000",
+          "100,000",
+          "512,000",
+          "1,000,000"
+        ],
+        "correctOption": 1,
+        "explanation": "GB-seconds = invocations × seconds × GB = 1,000,000 × 0.2 × 0.5 = 100,000. Serverless compute is usually billed in this unit."
+      },
+      {
+        "key": "cloud-computing-i-18",
+        "topic": "Messaging",
+        "prompt": "Why put a message queue between a web app and a slow image-processing service?",
+        "options": [
+          "Queues remove the need for workers",
+          "Queues make images smaller",
+          "The queue absorbs bursts and decouples them, so the web app responds quickly and workers process jobs at their own pace",
+          "It makes processing synchronous"
+        ],
+        "correctOption": 2,
+        "explanation": "If the workers are down, messages wait in the queue instead of being lost, and more workers can be added when the queue grows."
+      },
+      {
+        "key": "cloud-computing-i-19",
+        "topic": "Messaging",
+        "prompt": "How does publish/subscribe differ from a work queue?",
+        "options": [
+          "They are the same",
+          "Pub/sub delivers each message to every subscriber; a work queue delivers each message to one consumer",
+          "Pub/sub stores messages forever",
+          "Work queues deliver every message to all consumers"
+        ],
+        "correctOption": 1,
+        "explanation": "Use pub/sub to fan events out to several independent services, and queues to share work among a pool of workers."
+      },
+      {
+        "key": "cloud-computing-i-20",
+        "topic": "Security",
+        "prompt": "What does the principle of least privilege mean for cloud permissions?",
+        "options": [
+          "Give each user or service only the permissions it needs for its job, and nothing more",
+          "Give everyone administrator access to avoid delays",
+          "Use one shared account for the whole team",
+          "Remove all permissions from developers"
+        ],
+        "correctOption": 0,
+        "explanation": "If credentials leak, narrow permissions limit the damage. Review and remove unused permissions regularly."
+      }
+    ],
+    "Advanced": [
+      {
+        "key": "cloud-computing-a-01",
+        "topic": "Distributed Systems",
+        "prompt": "What does the CAP theorem say a distributed data store must choose between during a network partition?",
+        "options": [
+          "Cost or performance",
+          "Consistency or availability",
+          "Capacity or partitioning",
+          "Caching or availability"
+        ],
+        "correctOption": 1,
+        "explanation": "When nodes cannot communicate, the system must either refuse some requests (staying consistent) or answer with possibly stale data (staying available)."
+      },
+      {
+        "key": "cloud-computing-a-02",
+        "topic": "Disaster Recovery",
+        "prompt": "What is the difference between RPO and RTO?",
+        "options": [
+          "Both measure network latency",
+          "They mean the same thing",
+          "RTO measures data loss and RPO measures downtime",
+          "RPO is how much data loss (measured in time) is acceptable; RTO is how long recovery may take"
+        ],
+        "correctOption": 3,
+        "explanation": "Hourly backups give an RPO of up to an hour. A multi-region active-active setup can push both towards zero, at a high cost."
+      },
+      {
+        "key": "cloud-computing-a-03",
+        "topic": "Databases",
+        "prompt": "Why do multi-AZ database deployments usually use synchronous replication, but cross-region replicas asynchronous replication?",
+        "options": [
+          "Asynchronous replication is always more consistent",
+          "Synchronous replication is cheaper",
+          "Regions do not support synchronous replication by law",
+          "Zones are close together, so waiting for the standby is cheap; across regions the latency would slow every write too much"
+        ],
+        "correctOption": 3,
+        "explanation": "Synchronous replication gives zero data loss on failover. Asynchronous cross-region replicas trade a small RPO for performance."
+      },
+      {
+        "key": "cloud-computing-a-04",
+        "topic": "Caching",
+        "prompt": "A popular cache key expires and thousands of requests hit the database at once. What is this called, and what helps?",
+        "options": [
+          "A memory leak; restarting helps",
+          "A cold start; more memory helps",
+          "A cache stampede; request coalescing, locks and jittered expiry times help",
+          "A deadlock; a bigger database helps"
+        ],
+        "correctOption": 2,
+        "explanation": "Only one request should rebuild the value while the others wait or get the stale value. Randomised TTLs stop many keys expiring together."
+      },
+      {
+        "key": "cloud-computing-a-05",
+        "topic": "Reliability",
+        "prompt": "A client retries with exponential backoff, starting at 1 second and doubling each time. Ignoring jitter, how long does it wait before the 4th retry?",
+        "options": [
+          "16 seconds",
+          "4 seconds",
+          "8 seconds",
+          "1 second"
+        ],
+        "correctOption": 2,
+        "explanation": "The waits are 1, 2, 4 and 8 seconds. Adding random jitter stops many clients retrying in lockstep and overloading a recovering service."
+      },
+      {
+        "key": "cloud-computing-a-06",
+        "topic": "APIs",
+        "prompt": "Why do payment APIs ask clients to send an idempotency key?",
+        "options": [
+          "To identify the user",
+          "To encrypt the payment",
+          "So a retried request with the same key is processed only once, preventing double charges",
+          "To speed up the request"
+        ],
+        "correctOption": 2,
+        "explanation": "Networks fail after the server acts but before the client sees the reply. The server stores the key and returns the original result on retry."
+      },
+      {
+        "key": "cloud-computing-a-07",
+        "topic": "Networking",
+        "prompt": "You change a DNS record, but some users still reach the old server for hours. Why?",
+        "options": [
+          "Resolvers cache records until their TTL expires",
+          "DNS changes need a server restart",
+          "Browsers do not support DNS",
+          "The new server is offline"
+        ],
+        "correctOption": 0,
+        "explanation": "Lower the TTL well before a planned migration, so caches pick up the change quickly."
+      },
+      {
+        "key": "cloud-computing-a-08",
+        "topic": "Containers",
+        "prompt": "A Kubernetes Horizontal Pod Autoscaler targets 60% CPU. Three replicas are averaging 90%. How many replicas does it ask for?",
+        "options": [
+          "6",
+          "4",
+          "5",
+          "3"
+        ],
+        "correctOption": 2,
+        "explanation": "desired = ceil(current × currentMetric / target) = ceil(3 × 90 / 60) = ceil(4.5) = 5."
+      },
+      {
+        "key": "cloud-computing-a-09",
+        "topic": "Containers",
+        "prompt": "What does a service mesh, such as Istio or Linkerd, typically provide?",
+        "options": [
+          "Sidecar proxies that handle service-to-service traffic: mutual TLS, retries, timeouts and observability",
+          "A container registry",
+          "A replacement for Kubernetes",
+          "A database cluster"
+        ],
+        "correctOption": 0,
+        "explanation": "Cross-cutting networking features move out of application code into infrastructure, at the cost of extra moving parts."
+      },
+      {
+        "key": "cloud-computing-a-10",
+        "topic": "Multi-tenancy",
+        "prompt": "What is the \"noisy neighbour\" problem?",
+        "options": [
+          "Too many alerts from monitoring",
+          "Another tenant on shared hardware uses so much CPU, disk or network that your workload slows down",
+          "Loud fans in a data centre",
+          "Two services using the same port"
+        ],
+        "correctOption": 1,
+        "explanation": "Providers limit it with resource isolation and quotas. Dedicated hosts or provisioned capacity remove it, at a higher cost."
+      },
+      {
+        "key": "cloud-computing-a-11",
+        "topic": "Networking",
+        "prompt": "VPC A is peered with VPC B, and B is peered with C. Can A reach C through B?",
+        "options": [
+          "Yes, automatically",
+          "No; peering is not transitive, so A needs its own peering with C or a transit gateway",
+          "Only for HTTPS traffic",
+          "Only if they are in the same region"
+        ],
+        "correctOption": 1,
+        "explanation": "For many networks, a hub-and-spoke transit gateway is simpler than a full mesh of peerings."
+      },
+      {
+        "key": "cloud-computing-a-12",
+        "topic": "Security",
+        "prompt": "What is envelope encryption, as used with a key management service (KMS)?",
+        "options": [
+          "Encrypting the same data twice with one key",
+          "Data is encrypted with a data key, and that data key is encrypted with a master key that never leaves the KMS",
+          "Putting encrypted files in a ZIP archive",
+          "Encrypting only the file names"
+        ],
+        "correctOption": 1,
+        "explanation": "Large data is encrypted locally and quickly, and only the small data key is sent to the KMS. Rotating the master key does not require re-encrypting all the data."
+      },
+      {
+        "key": "cloud-computing-a-13",
+        "topic": "Serverless",
+        "prompt": "A function receives 100 requests per second and each takes 0.5 seconds. About how many instances are running at once?",
+        "options": [
+          "5",
+          "100",
+          "200",
+          "50"
+        ],
+        "correctOption": 3,
+        "explanation": "Little's law: concurrency = arrival rate × duration = 100 × 0.5 = 50. This is the number to compare against concurrency limits."
+      },
+      {
+        "key": "cloud-computing-a-14",
+        "topic": "Architecture",
+        "prompt": "What is the main goal of a cell-based architecture?",
+        "options": [
+          "To make every request go through one central database",
+          "To reduce the number of servers",
+          "To limit the blast radius of failures by splitting users across independent, identical copies of the system",
+          "To improve battery life"
+        ],
+        "correctOption": 2,
+        "explanation": "A bad deploy or overload affects only one cell's users, and changes can be rolled out cell by cell."
+      },
+      {
+        "key": "cloud-computing-a-15",
+        "topic": "Storage",
+        "prompt": "What does a presigned URL for an object store allow?",
+        "options": [
+          "Permanent public access to a whole bucket",
+          "Time-limited access to one object, such as an upload or a download, without giving the client any credentials",
+          "Deleting the bucket",
+          "Bypassing encryption"
+        ],
+        "correctOption": 1,
+        "explanation": "The URL carries a signature and an expiry time, so browsers can upload large files directly to storage instead of through your server."
+      },
+      {
+        "key": "cloud-computing-a-16",
+        "topic": "Disaster Recovery",
+        "prompt": "Which disaster recovery strategy gives the lowest RTO?",
+        "options": [
+          "Multi-site active-active, with full capacity serving traffic in more than one region",
+          "Backup and restore",
+          "Pilot light",
+          "Warm standby"
+        ],
+        "correctOption": 0,
+        "explanation": "Recovery time falls and cost rises in this order: backup and restore, pilot light, warm standby, multi-site active-active."
+      },
+      {
+        "key": "cloud-computing-a-17",
+        "topic": "Databases",
+        "prompt": "Data is sharded by user ID across several databases. What is a \"hot shard\"?",
+        "options": [
+          "A shard with no data",
+          "A shard stored on fast SSDs",
+          "A shard that is being backed up",
+          "One shard receiving far more traffic than the others, for example because it holds a very popular user"
+        ],
+        "correctOption": 3,
+        "explanation": "A good shard key spreads load evenly. Hot keys may need special handling, such as caching or further splitting."
+      },
+      {
+        "key": "cloud-computing-a-18",
+        "topic": "Distributed Systems",
+        "prompt": "A cache spreads keys over 4 servers using hash(key) % 4. A fifth server is added and the formula becomes hash(key) % 5. Roughly what fraction of keys move to a different server?",
+        "options": [
+          "About 80%",
+          "About 20%",
+          "About 50%",
+          "None"
+        ],
+        "correctOption": 0,
+        "explanation": "A key stays only if hash % 4 equals hash % 5, which is true for 1 in 5 keys. Consistent hashing would move only about 1 in 5 keys, those taken by the new server."
+      },
+      {
+        "key": "cloud-computing-a-19",
+        "topic": "Containers",
+        "prompt": "In Kubernetes, how do a container's resource requests differ from its limits?",
+        "options": [
+          "Requests are used to schedule the pod onto a node; limits cap usage, with CPU throttled and memory overuse killing the container",
+          "They are the same thing",
+          "Limits are used for scheduling and requests cap usage",
+          "Requests apply only to storage"
+        ],
+        "correctOption": 0,
+        "explanation": "Requests that are far too low cause overcrowded nodes; limits that are too low cause throttling and out-of-memory kills."
+      },
+      {
+        "key": "cloud-computing-a-20",
+        "topic": "Cost",
+        "prompt": "Why do teams tag cloud resources with labels such as team, project and environment?",
+        "options": [
+          "Tags encrypt resources",
+          "Tags make resources run faster",
+          "Tags are required for resources to start",
+          "To allocate costs to the people responsible and find waste"
+        ],
+        "correctOption": 3,
+        "explanation": "Tagging is the basis of FinOps: you cannot manage costs you cannot attribute. Policies can require tags when resources are created."
+      }
+    ]
+  }
+}
