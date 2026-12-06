@@ -1,0 +1,791 @@
+{
+  "skillId": "cpp",
+  "levels": {
+    "Beginner": [
+      {
+        "key": "cpp-b-01",
+        "topic": "Operators",
+        "prompt": "What does this code print? (Assume the needed standard headers are included.)\n\n```cpp\nint a = 7, b = 2;\nstd::cout << a / b << \" \" << a % b;\n```",
+        "options": [
+          "3.5 1",
+          "3 1",
+          "3 0",
+          "4 1"
+        ],
+        "correctOption": 1,
+        "explanation": "Dividing two ints truncates toward zero, giving 3. % gives the remainder, 1."
+      },
+      {
+        "key": "cpp-b-02",
+        "topic": "I/O",
+        "prompt": "What does std::endl do that \"\\n\" does not?",
+        "options": [
+          "It adds two newlines",
+          "It works on Windows line endings only",
+          "It also flushes the output stream",
+          "Nothing; they are identical"
+        ],
+        "correctOption": 2,
+        "explanation": "std::endl writes a newline and then flushes. Flushing on every line can slow down programs that print a lot, so \"\\n\" is often preferred."
+      },
+      {
+        "key": "cpp-b-03",
+        "topic": "References",
+        "prompt": "What does this code print? (Assume the needed standard headers are included.)\n\n```cpp\nint x = 5;\nint& r = x;\nr = 10;\nstd::cout << x;\n```",
+        "options": [
+          "The address of x",
+          "5",
+          "10",
+          "It does not compile"
+        ],
+        "correctOption": 2,
+        "explanation": "A reference is another name for an existing variable. Assigning through r changes x itself."
+      },
+      {
+        "key": "cpp-b-04",
+        "topic": "Pointers",
+        "prompt": "What does this code print? (Assume the needed standard headers are included.)\n\n```cpp\nint a[] = {10, 20, 30};\nint* p = a;\nstd::cout << *(p + 1);\n```",
+        "options": [
+          "10",
+          "20",
+          "11",
+          "The address of a[1]"
+        ],
+        "correctOption": 1,
+        "explanation": "An array name decays to a pointer to its first element. p + 1 points to the next int, and * reads it."
+      },
+      {
+        "key": "cpp-b-05",
+        "topic": "Types",
+        "prompt": "Which size does the C++ standard guarantee exactly?",
+        "options": [
+          "sizeof(bool) is always 4",
+          "sizeof(int) is always 4",
+          "sizeof(long) is always 8",
+          "sizeof(char) is always 1"
+        ],
+        "correctOption": 3,
+        "explanation": "The standard fixes only sizeof(char) == 1. Other sizes have minimum ranges and vary by platform, which is why fixed-width types like std::int32_t exist."
+      },
+      {
+        "key": "cpp-b-06",
+        "topic": "Variables",
+        "prompt": "Inside a function, int n; is declared without an initialiser and then read. What does the standard say?",
+        "options": [
+          "Its value is indeterminate and reading it is undefined behaviour",
+          "It is always 0",
+          "It is always -1",
+          "The program does not compile"
+        ],
+        "correctOption": 0,
+        "explanation": "Local variables of built-in types are not zero-initialised. Always initialise them, for example int n = 0; or int n{};."
+      },
+      {
+        "key": "cpp-b-07",
+        "topic": "Functions",
+        "prompt": "What is function overloading?",
+        "options": [
+          "Redefining a function in a derived class",
+          "A function that calls itself",
+          "Several functions sharing one name but taking different parameter lists",
+          "A function with default arguments"
+        ],
+        "correctOption": 2,
+        "explanation": "The compiler picks the overload whose parameters best match the call. Overloads cannot differ only by return type."
+      },
+      {
+        "key": "cpp-b-08",
+        "topic": "Pointers",
+        "prompt": "What does const int* p allow?",
+        "options": [
+          "p cannot be changed, but the int it points to can",
+          "p can point to another int, but you cannot change the int through p",
+          "Neither p nor the int can be changed",
+          "Both can be changed"
+        ],
+        "correctOption": 1,
+        "explanation": "Read it right to left: p is a pointer to a const int. int* const p is the opposite: a constant pointer to a modifiable int."
+      },
+      {
+        "key": "cpp-b-09",
+        "topic": "Strings",
+        "prompt": "What does this code print? (Assume the needed standard headers are included.)\n\n```cpp\nstd::string s = \"hello\";\nstd::cout << s.size() << s[1];\n```",
+        "options": [
+          "5h",
+          "5e",
+          "6e",
+          "4e"
+        ],
+        "correctOption": 1,
+        "explanation": "size() returns 5 characters (no terminator is counted), and indexes start at 0, so s[1] is e."
+      },
+      {
+        "key": "cpp-b-10",
+        "topic": "Vectors",
+        "prompt": "What does this code print? (Assume the needed standard headers are included.)\n\n```cpp\nstd::vector<int> v = {1, 2, 3};\nv.push_back(4);\nstd::cout << v.size() << v.back();\n```",
+        "options": [
+          "41",
+          "43",
+          "34",
+          "44"
+        ],
+        "correctOption": 3,
+        "explanation": "push_back adds 4 at the end, making 4 elements, and back() returns the last element, 4."
+      },
+      {
+        "key": "cpp-b-11",
+        "topic": "Classes",
+        "prompt": "What is the default access level for members of a class declared with the class keyword?",
+        "options": [
+          "protected",
+          "public",
+          "private",
+          "It depends on the compiler"
+        ],
+        "correctOption": 2,
+        "explanation": "class defaults to private and struct defaults to public. That default is the only difference between the two keywords."
+      },
+      {
+        "key": "cpp-b-12",
+        "topic": "Classes",
+        "prompt": "Which describes a constructor?",
+        "options": [
+          "A function that must be called manually after creating an object",
+          "A member function with the class's name and no return type, run when an object is created",
+          "A function that returns a new object as a pointer",
+          "A function that runs when the object is destroyed"
+        ],
+        "correctOption": 1,
+        "explanation": "Constructors set up an object's initial state. The destructor (~ClassName) is the one that runs at destruction."
+      },
+      {
+        "key": "cpp-b-13",
+        "topic": "Classes",
+        "prompt": "When does the destructor of a local object run?",
+        "options": [
+          "When the program ends",
+          "Only when you call delete on it",
+          "Automatically when the object goes out of scope",
+          "Only if you call it explicitly"
+        ],
+        "correctOption": 2,
+        "explanation": "Objects with automatic storage are destroyed at the end of their scope, in reverse order of construction. delete is only for objects created with new."
+      },
+      {
+        "key": "cpp-b-14",
+        "topic": "Memory",
+        "prompt": "An array was allocated with int* a = new int[10];. How should it be released?",
+        "options": [
+          "It is released automatically",
+          "delete a;",
+          "free(a);",
+          "delete[] a;"
+        ],
+        "correctOption": 3,
+        "explanation": "new[] must be paired with delete[], and new with delete. Mixing them is undefined behaviour. In modern code, std::vector avoids manual memory management."
+      },
+      {
+        "key": "cpp-b-15",
+        "topic": "Operators",
+        "prompt": "What does this code print? (Assume the needed standard headers are included.)\n\n```cpp\nstd::cout << 5 / 2 << \" \" << 5 / 2.0;\n```",
+        "options": [
+          "2 2.5",
+          "2.5 2.5",
+          "2 2",
+          "3 2.5"
+        ],
+        "correctOption": 0,
+        "explanation": "With two ints the result is an int (2). If either operand is a double, the other is converted and the division is done in floating point."
+      },
+      {
+        "key": "cpp-b-16",
+        "topic": "Functions",
+        "prompt": "What does this program print?\n\n```cpp\n#include <iostream>\n\nvoid f(int x)  { x = 9; }\nvoid g(int& x) { x = 9; }\n\nint main() {\n    int a = 1, b = 1;\n    f(a);\n    g(b);\n    std::cout << a << b;\n}\n```",
+        "options": [
+          "19",
+          "99",
+          "11",
+          "91"
+        ],
+        "correctOption": 0,
+        "explanation": "f receives a copy, so a is unchanged. g receives a reference to b and changes it."
+      },
+      {
+        "key": "cpp-b-17",
+        "topic": "Namespaces",
+        "prompt": "What does using namespace std; do?",
+        "options": [
+          "Lets you write names from the std namespace, like cout, without the std:: prefix",
+          "Includes all standard library headers",
+          "Makes the program run faster",
+          "Creates a new namespace called std"
+        ],
+        "correctOption": 0,
+        "explanation": "It only affects name lookup. You still need #include for each header. Avoid it in header files, where it leaks into every file that includes them."
+      },
+      {
+        "key": "cpp-b-18",
+        "topic": "Loops",
+        "prompt": "What does this code print? (Assume the needed standard headers are included.)\n\n```cpp\nfor (int i = 0; i < 5; i += 2) {\n    std::cout << i;\n}\n```",
+        "options": [
+          "024",
+          "01234",
+          "0246",
+          "135"
+        ],
+        "correctOption": 0,
+        "explanation": "i takes the values 0, 2 and 4. When it reaches 6 the condition fails and the loop ends."
+      },
+      {
+        "key": "cpp-b-19",
+        "topic": "I/O",
+        "prompt": "What does this code print? (Assume the needed standard headers are included.)\n\n```cpp\nstd::cout << (3 > 2) << \" \" << std::boolalpha << (3 > 2);\n```",
+        "options": [
+          "true 1",
+          "true true",
+          "1 1",
+          "1 true"
+        ],
+        "correctOption": 3,
+        "explanation": "By default bools print as 1 and 0. std::boolalpha switches the stream to print true and false from that point on."
+      },
+      {
+        "key": "cpp-b-20",
+        "topic": "Preprocessor",
+        "prompt": "What does #include <iostream> do?",
+        "options": [
+          "It downloads the library",
+          "It links the iostream library at runtime",
+          "It imports a module only when it is first used",
+          "The preprocessor inserts the header's declarations into the file before compilation"
+        ],
+        "correctOption": 3,
+        "explanation": "The preprocessor runs first and copies the header in textually. The compiler then sees the declarations of std::cout and friends."
+      }
+    ],
+    "Intermediate": [
+      {
+        "key": "cpp-i-01",
+        "topic": "Move Semantics",
+        "prompt": "After std::vector<int> b = std::move(a);, what is guaranteed about a?",
+        "options": [
+          "It is destroyed and must not be touched",
+          "It still holds its original elements",
+          "It is in a valid but unspecified state, so it can be safely assigned to or destroyed",
+          "It is a null pointer"
+        ],
+        "correctOption": 2,
+        "explanation": "Moved-from standard library objects stay valid, but you should not rely on their contents. In practice a moved-from vector is usually empty."
+      },
+      {
+        "key": "cpp-i-02",
+        "topic": "Classes",
+        "prompt": "What does the rule of three say?",
+        "options": [
+          "A class should have at most three constructors",
+          "If a class needs a user-defined destructor, copy constructor or copy assignment operator, it probably needs all three",
+          "Every class needs three virtual functions",
+          "Objects should be passed by value at most three times"
+        ],
+        "correctOption": 1,
+        "explanation": "Those three all manage the same resource, such as a raw pointer. With move operations it becomes the rule of five. The rule of zero says to use types like std::vector so you need none of them."
+      },
+      {
+        "key": "cpp-i-03",
+        "topic": "Polymorphism",
+        "prompt": "What does this program print?\n\n```cpp\n#include <iostream>\n\nstruct Base {\n    virtual void f() { std::cout << \"B\"; }\n    void g() { std::cout << \"b\"; }\n};\nstruct Derived : Base {\n    void f() override { std::cout << \"D\"; }\n    void g() { std::cout << \"d\"; }\n};\n\nint main() {\n    Derived d;\n    Base& r = d;\n    r.f();\n    r.g();\n}\n```",
+        "options": [
+          "Dd",
+          "Db",
+          "Bb",
+          "Bd"
+        ],
+        "correctOption": 1,
+        "explanation": "f is virtual, so the call uses the dynamic type (Derived). g is not virtual, so the call uses the static type of r (Base)."
+      },
+      {
+        "key": "cpp-i-04",
+        "topic": "Polymorphism",
+        "prompt": "What does this program print?\n\n```cpp\n#include <iostream>\n\nstruct Base {\n    virtual void f() { std::cout << \"B\"; }\n};\nstruct Derived : Base {\n    void f() override { std::cout << \"D\"; }\n};\n\nint main() {\n    Derived d;\n    Base b = d;\n    b.f();\n}\n```",
+        "options": [
+          "D",
+          "B",
+          "BD",
+          "It does not compile"
+        ],
+        "correctOption": 1,
+        "explanation": "Copying a Derived into a Base value slices off the Derived part; b really is a Base. Polymorphism needs a reference or pointer."
+      },
+      {
+        "key": "cpp-i-05",
+        "topic": "STL Containers",
+        "prompt": "What does this code print? (Assume the needed standard headers are included.)\n\n```cpp\nstd::map<int, char> m{{3, 'c'}, {1, 'a'}, {2, 'b'}};\nfor (const auto& [k, v] : m) {\n    std::cout << k << v;\n}\n```",
+        "options": [
+          "3c2b1a",
+          "3c1a2b",
+          "1a2b3c",
+          "The order is unspecified"
+        ],
+        "correctOption": 2,
+        "explanation": "std::map keeps its keys sorted (usually as a red-black tree). std::unordered_map has no defined order."
+      },
+      {
+        "key": "cpp-i-06",
+        "topic": "STL Containers",
+        "prompt": "What is the time complexity of a lookup in std::unordered_map?",
+        "options": [
+          "O(n log n)",
+          "Always O(log n)",
+          "Always O(1)",
+          "Average O(1), worst case O(n)"
+        ],
+        "correctOption": 3,
+        "explanation": "It is a hash table. Many keys colliding into one bucket degrades a lookup to a linear scan. std::map guarantees O(log n)."
+      },
+      {
+        "key": "cpp-i-07",
+        "topic": "STL Containers",
+        "prompt": "You hold an iterator into a std::vector and then call push_back. When can the iterator become invalid?",
+        "options": [
+          "Only when the element is removed",
+          "Never; vector iterators are always stable",
+          "Only if the vector was empty",
+          "When push_back has to reallocate because size reached capacity; then all iterators, pointers and references are invalidated"
+        ],
+        "correctOption": 3,
+        "explanation": "Reallocation moves the elements to a new block of memory. Calling reserve beforehand, or storing indexes, avoids the problem."
+      },
+      {
+        "key": "cpp-i-08",
+        "topic": "Classes",
+        "prompt": "What does marking a member function const, as in int size() const;, mean?",
+        "options": [
+          "It is evaluated at compile time",
+          "It returns a constant value",
+          "It can only be called once",
+          "It promises not to modify the object's data members, and it can be called on const objects"
+        ],
+        "correctOption": 3,
+        "explanation": "Inside a const member function, this points to a const object. Members marked mutable are the only exception."
+      },
+      {
+        "key": "cpp-i-09",
+        "topic": "Templates",
+        "prompt": "What does this code print? (Assume the needed standard headers are included.)\n\n```cpp\ntemplate <typename T>\nT maxOf(T a, T b) { return a > b ? a : b; }\n\nint main() {\n    std::cout << maxOf(3, 7) << \" \" << maxOf<double>(2, 2.5);\n}\n```",
+        "options": [
+          "7 2",
+          "7 2.5",
+          "3 2.5",
+          "It does not compile"
+        ],
+        "correctOption": 1,
+        "explanation": "T is deduced as int in the first call. In the second, T is given explicitly as double, so 2 is converted and both arguments are doubles."
+      },
+      {
+        "key": "cpp-i-10",
+        "topic": "Lambdas",
+        "prompt": "What does this code print? (Assume the needed standard headers are included.)\n\n```cpp\nint x = 1;\nauto byValue = [x]() { return x; };\nauto byRef = [&x]() { return x; };\nx = 5;\nstd::cout << byValue() << byRef();\n```",
+        "options": [
+          "15",
+          "55",
+          "11",
+          "51"
+        ],
+        "correctOption": 0,
+        "explanation": "A by-value capture copies x when the lambda is created. A by-reference capture reads the current value when the lambda runs."
+      },
+      {
+        "key": "cpp-i-11",
+        "topic": "Functions",
+        "prompt": "What does this code print? (Assume the needed standard headers are included.)\n\n```cpp\nint counter() {\n    static int n = 0;\n    return ++n;\n}\n\nint main() {\n    counter();\n    counter();\n    std::cout << counter();\n}\n```",
+        "options": [
+          "0",
+          "1",
+          "3",
+          "2"
+        ],
+        "correctOption": 2,
+        "explanation": "A static local variable is initialised once and keeps its value between calls."
+      },
+      {
+        "key": "cpp-i-12",
+        "topic": "Memory",
+        "prompt": "What does the C++ idiom RAII mean?",
+        "options": [
+          "A garbage collector built into C++",
+          "Tying a resource to an object's lifetime: acquire it in the constructor and release it in the destructor",
+          "A rule that all memory must be allocated at startup",
+          "Reading all input into memory immediately"
+        ],
+        "correctOption": 1,
+        "explanation": "Because destructors run automatically at the end of a scope (including during exceptions), resources such as memory, files and locks are always released. std::vector, std::unique_ptr and std::lock_guard all use RAII."
+      },
+      {
+        "key": "cpp-i-13",
+        "topic": "Smart Pointers",
+        "prompt": "Which is true of std::unique_ptr?",
+        "options": [
+          "It cannot be copied, only moved, because it is the single owner of its object",
+          "It can be copied, and the copies share ownership",
+          "It counts how many references exist",
+          "It never frees its object"
+        ],
+        "correctOption": 0,
+        "explanation": "Copying would create two owners and a double delete. Use std::move to transfer ownership, or std::shared_ptr when ownership really must be shared."
+      },
+      {
+        "key": "cpp-i-14",
+        "topic": "Overloading",
+        "prompt": "What does this program print?\n\n```cpp\n#include <iostream>\n\nvoid f(int)    { std::cout << \"int\"; }\nvoid f(double) { std::cout << \"double\"; }\n\nint main() {\n    f('a');\n}\n```",
+        "options": [
+          "int",
+          "double",
+          "It does not compile because the call is ambiguous",
+          "a"
+        ],
+        "correctOption": 0,
+        "explanation": "char to int is an integral promotion, which ranks above the char to double conversion in overload resolution."
+      },
+      {
+        "key": "cpp-i-15",
+        "topic": "Classes",
+        "prompt": "In what order are a class's data members initialised?",
+        "options": [
+          "Alphabetically",
+          "In the order of the initialiser list",
+          "In the order they are declared in the class, whatever the order of the constructor's initialiser list",
+          "In an unspecified order"
+        ],
+        "correctOption": 2,
+        "explanation": "Compilers warn (-Wreorder) when the list order differs. Initialising one member from another that is declared later reads an uninitialised value."
+      },
+      {
+        "key": "cpp-i-16",
+        "topic": "Strings",
+        "prompt": "What does this code print? (Assume the needed standard headers are included.)\n\n```cpp\nstd::string s = \"abc\";\ns += 'd';\ns.insert(0, \"x\");\nstd::cout << s << s.find('c');\n```",
+        "options": [
+          "xabcd3",
+          "abcdx2",
+          "xabcd2",
+          "xabc3"
+        ],
+        "correctOption": 0,
+        "explanation": "s becomes \"abcd\" and then \"xabcd\". find returns the 0-based index of the first c, which is now 3."
+      },
+      {
+        "key": "cpp-i-17",
+        "topic": "Operator Overloading",
+        "prompt": "What does this code print? (Assume the needed standard headers are included.)\n\n```cpp\nstruct V {\n    int x;\n    V operator+(const V& o) const { return {x + o.x}; }\n};\n\nint main() {\n    V a{2}, b{3};\n    std::cout << (a + b).x;\n}\n```",
+        "options": [
+          "It does not compile",
+          "23",
+          "2",
+          "5"
+        ],
+        "correctOption": 3,
+        "explanation": "a + b calls a.operator+(b), which returns a new V whose x is 5."
+      },
+      {
+        "key": "cpp-i-18",
+        "topic": "Classes",
+        "prompt": "What does the explicit keyword on a single-argument constructor prevent?",
+        "options": [
+          "Implicit conversions that would use that constructor",
+          "Copying the object",
+          "Inheriting from the class",
+          "Calling the constructor at all"
+        ],
+        "correctOption": 0,
+        "explanation": "Without explicit, a function taking a Meters could silently accept a plain number. Marking such constructors explicit avoids surprising conversions."
+      },
+      {
+        "key": "cpp-i-19",
+        "topic": "Types",
+        "prompt": "What happens on integer overflow in C++?",
+        "options": [
+          "Both throw std::overflow_error",
+          "Both wrap around",
+          "Unsigned arithmetic wraps around modulo 2^N, while signed overflow is undefined behaviour",
+          "Both saturate at the maximum value"
+        ],
+        "correctOption": 2,
+        "explanation": "Because signed overflow is undefined, the optimiser may assume it never happens, which can produce surprising code. Use wider types or check before the operation."
+      },
+      {
+        "key": "cpp-i-20",
+        "topic": "Algorithms",
+        "prompt": "What does this code print? (Assume the needed standard headers are included.)\n\n```cpp\nstd::vector<int> v{3, 1, 2};\nstd::sort(v.begin(), v.end(), std::greater<int>());\nfor (int x : v) std::cout << x;\n```",
+        "options": [
+          "213",
+          "123",
+          "312",
+          "321"
+        ],
+        "correctOption": 3,
+        "explanation": "std::greater makes the comparison \"a > b\", so the largest elements come first. std::sort is typically introsort, O(n log n)."
+      }
+    ],
+    "Advanced": [
+      {
+        "key": "cpp-a-01",
+        "topic": "Syntax",
+        "prompt": "What does Widget w(); declare inside a function?",
+        "options": [
+          "A compile error",
+          "A default-constructed Widget named w",
+          "A null Widget pointer",
+          "A function named w that takes no arguments and returns a Widget"
+        ],
+        "correctOption": 3,
+        "explanation": "This is the \"most vexing parse\": anything that can be read as a declaration is. Write Widget w; or Widget w{}; to get an object."
+      },
+      {
+        "key": "cpp-a-02",
+        "topic": "Move Semantics",
+        "prompt": "What does std::move(x) actually do?",
+        "options": [
+          "It frees x's memory",
+          "It copies x and then destroys it",
+          "It transfers x to another thread",
+          "It casts x to an rvalue reference so that a move constructor or move assignment can be chosen; it moves nothing itself"
+        ],
+        "correctOption": 3,
+        "explanation": "The move happens only if the object it is passed to has a move constructor or assignment that takes the rvalue. std::move on a const object usually falls back to a copy."
+      },
+      {
+        "key": "cpp-a-03",
+        "topic": "Polymorphism",
+        "prompt": "Base has no virtual destructor. What happens with Base* p = new Derived; delete p;?",
+        "options": [
+          "Both destructors run normally",
+          "Undefined behaviour; in practice Derived's destructor usually does not run",
+          "Only Derived's destructor runs",
+          "It does not compile"
+        ],
+        "correctOption": 1,
+        "explanation": "A class meant to be deleted through a base pointer needs a virtual destructor, so delete dispatches to the most-derived destructor."
+      },
+      {
+        "key": "cpp-a-04",
+        "topic": "Copy Elision",
+        "prompt": "With C++17 or later, what does this program print?\n\n```cpp\n#include <iostream>\n\nstruct S {\n    S()          { std::cout << \"c\"; }\n    S(const S&)  { std::cout << \"C\"; }\n    S(S&&)       { std::cout << \"M\"; }\n};\n\nS make() { return S(); }\n\nint main() {\n    S s = make();\n}\n```",
+        "options": [
+          "c",
+          "cM",
+          "cMM",
+          "cC"
+        ],
+        "correctOption": 0,
+        "explanation": "Since C++17, returning or initialising from a prvalue of the same type is guaranteed copy elision: the object is constructed directly in s, with no copy or move."
+      },
+      {
+        "key": "cpp-a-05",
+        "topic": "Templates",
+        "prompt": "In template <typename T> void wrap(T&& arg), why is std::forward<T>(arg) used when passing arg on?",
+        "options": [
+          "It keeps arg an lvalue if an lvalue was passed and an rvalue if an rvalue was passed",
+          "It always turns arg into an rvalue",
+          "It always copies arg",
+          "It checks that T is a reference type"
+        ],
+        "correctOption": 0,
+        "explanation": "Inside the function, the named parameter arg is always an lvalue. std::forward restores the original value category, which is called perfect forwarding."
+      },
+      {
+        "key": "cpp-a-06",
+        "topic": "Compile Time",
+        "prompt": "What does this code print? (Assume the needed standard headers are included.)\n\n```cpp\nconstexpr int sq(int x) { return x * x; }\n\nint main() {\n    int arr[sq(3)];\n    std::cout << sizeof(arr) / sizeof(arr[0]);\n}\n```",
+        "options": [
+          "It does not compile, because array sizes must be literals",
+          "3",
+          "9",
+          "36"
+        ],
+        "correctOption": 2,
+        "explanation": "A constexpr function called with constant arguments can be evaluated at compile time, so sq(3) is a valid array size."
+      },
+      {
+        "key": "cpp-a-07",
+        "topic": "Inheritance",
+        "prompt": "What does this code print? (Assume the needed standard headers are included.)\n\n```cpp\nstruct A { int v = 0; };\nstruct B : virtual A {};\nstruct C : virtual A {};\nstruct D : B, C {};\n\nint main() {\n    D d;\n    d.B::v = 1;\n    d.C::v = 2;\n    std::cout << d.B::v;\n}\n```",
+        "options": [
+          "It does not compile because v is ambiguous",
+          "1",
+          "0",
+          "2"
+        ],
+        "correctOption": 3,
+        "explanation": "With virtual inheritance, B and C share a single A subobject, so both paths name the same v. Without virtual, D would hold two separate copies and this would print 1."
+      },
+      {
+        "key": "cpp-a-08",
+        "topic": "Smart Pointers",
+        "prompt": "What does this code print? (Assume the needed standard headers are included.)\n\n```cpp\nauto p = std::make_shared<int>(5);\nauto q = p;\n{\n    auto r = p;\n    std::cout << p.use_count();\n}\nstd::cout << p.use_count();\n```",
+        "options": [
+          "33",
+          "32",
+          "21",
+          "11"
+        ],
+        "correctOption": 1,
+        "explanation": "p, q and r share ownership, giving a count of 3. When r goes out of scope the count drops to 2."
+      },
+      {
+        "key": "cpp-a-09",
+        "topic": "Smart Pointers",
+        "prompt": "What is std::weak_ptr mainly used for?",
+        "options": [
+          "Observing an object owned by shared_ptrs without keeping it alive, for example to break reference cycles",
+          "Owning an object more cheaply than unique_ptr",
+          "Making a shared_ptr thread-safe",
+          "Pointing to stack objects"
+        ],
+        "correctOption": 0,
+        "explanation": "Two objects holding shared_ptrs to each other never reach a count of zero and leak. Making one side a weak_ptr breaks the cycle; call lock() to get a temporary shared_ptr."
+      },
+      {
+        "key": "cpp-a-10",
+        "topic": "Undefined Behaviour",
+        "prompt": "What is wrong with this function?\n\n```cpp\nconst std::string& name() {\n    std::string s = \"Asha\";\n    return s;\n}\n```",
+        "options": [
+          "It does not compile because the return type is const",
+          "Nothing; the string is copied",
+          "It returns a reference to a local variable that is destroyed when the function returns, so using it is undefined behaviour",
+          "It leaks memory"
+        ],
+        "correctOption": 2,
+        "explanation": "The reference dangles as soon as the function returns. Return std::string by value; copy elision and move semantics make that cheap."
+      },
+      {
+        "key": "cpp-a-11",
+        "topic": "Templates",
+        "prompt": "What does this code print? (Assume the needed standard headers are included.)\n\n```cpp\ntemplate <typename T>\nstruct Name { static const char* get() { return \"generic\"; } };\n\ntemplate <>\nstruct Name<int> { static const char* get() { return \"int\"; } };\n\nint main() {\n    std::cout << Name<double>::get() << \" \" << Name<int>::get();\n}\n```",
+        "options": [
+          "int int",
+          "generic generic",
+          "generic int",
+          "It does not compile"
+        ],
+        "correctOption": 2,
+        "explanation": "template <> introduces a full specialisation, used whenever T is exactly int. Every other type uses the primary template."
+      },
+      {
+        "key": "cpp-a-12",
+        "topic": "Concepts",
+        "prompt": "What happens when this C++20 code is compiled?\n\n```cpp\n#include <concepts>\n\ntemplate <std::integral T>\nT half(T x) { return x / 2; }\n\nint main() {\n    return half(3.0);\n}\n```",
+        "options": [
+          "It compiles with a warning only",
+          "It returns 1",
+          "It returns 1.5 converted to 1",
+          "It does not compile, because double does not satisfy std::integral"
+        ],
+        "correctOption": 3,
+        "explanation": "Concepts constrain template parameters, and the error says the constraint was not satisfied instead of failing deep inside the template body."
+      },
+      {
+        "key": "cpp-a-13",
+        "topic": "Move Semantics",
+        "prompt": "What does this program print?\n\n```cpp\n#include <iostream>\n#include <vector>\n\nstruct T {\n    T() {}\n    T(const T&) { std::cout << \"C\"; }\n    T(T&&)      { std::cout << \"M\"; }\n};\n\nint main() {\n    std::vector<T> v;\n    v.reserve(1);\n    v.emplace_back();\n    v.emplace_back();\n}\n```",
+        "options": [
+          "C",
+          "M",
+          "Nothing",
+          "CM"
+        ],
+        "correctOption": 0,
+        "explanation": "The second emplace_back reallocates. To keep the strong exception guarantee, vector relocates elements with std::move_if_noexcept, which moves only if the move constructor is noexcept; this one is not, so the existing element is copied. Marking it noexcept prints M."
+      },
+      {
+        "key": "cpp-a-14",
+        "topic": "Initialisation",
+        "prompt": "What is the \"static initialisation order fiasco\"?",
+        "options": [
+          "Static variables are never initialised",
+          "The order in which global objects in different source files are dynamically initialised is unspecified, so one may use another before it is constructed",
+          "Static members must be initialised in alphabetical order",
+          "Local statics are initialised on every call"
+        ],
+        "correctOption": 1,
+        "explanation": "A common fix is a function that returns a reference to a local static, which is initialised on first use (and thread-safely since C++11)."
+      },
+      {
+        "key": "cpp-a-15",
+        "topic": "Concurrency",
+        "prompt": "Two threads update the same plain int at the same time without any synchronisation. What does the C++ standard say?",
+        "options": [
+          "The result is always correct, just slower",
+          "It is a data race, which is undefined behaviour",
+          "One of the threads is blocked automatically",
+          "It throws std::runtime_error"
+        ],
+        "correctOption": 1,
+        "explanation": "Protect the variable with a std::mutex or make it a std::atomic<int>. Data races are undefined even if the hardware happens to work."
+      },
+      {
+        "key": "cpp-a-16",
+        "topic": "Exceptions",
+        "prompt": "An exception is thrown and leaves a function. What happens to the local objects that were already fully constructed in that function?",
+        "options": [
+          "They are destroyed only when the program exits",
+          "They are leaked",
+          "Their destructors run as the stack unwinds",
+          "Their destructors run only if the exception is caught in the same function"
+        ],
+        "correctOption": 2,
+        "explanation": "Stack unwinding is what makes RAII reliable. A destructor that throws during unwinding calls std::terminate, which is why destructors should not throw."
+      },
+      {
+        "key": "cpp-a-17",
+        "topic": "Casts",
+        "prompt": "A variable was defined as const int x = 1;. What happens if you use const_cast to remove const and then write to it?",
+        "options": [
+          "Undefined behaviour, because the object itself was defined const",
+          "x becomes the new value",
+          "It does not compile",
+          "It throws an exception"
+        ],
+        "correctOption": 0,
+        "explanation": "const_cast is only safe for writing when the underlying object was not originally const. The compiler may have put x in read-only memory or replaced uses of it with 1."
+      },
+      {
+        "key": "cpp-a-18",
+        "topic": "References",
+        "prompt": "What does this code print? (Assume the needed standard headers are included.)\n\n```cpp\nvoid f(int&)  { std::cout << \"L\"; }\nvoid f(int&&) { std::cout << \"R\"; }\n\nint main() {\n    int x = 1;\n    f(x);\n    f(2);\n    f(std::move(x));\n}\n```",
+        "options": [
+          "RRR",
+          "LRL",
+          "LLR",
+          "LRR"
+        ],
+        "correctOption": 3,
+        "explanation": "x is an lvalue, 2 is a prvalue and std::move(x) is an xvalue. Both prvalues and xvalues are rvalues, so they bind to int&&."
+      },
+      {
+        "key": "cpp-a-19",
+        "topic": "Polymorphism",
+        "prompt": "What does this program print?\n\n```cpp\n#include <iostream>\n\nstruct Base {\n    Base() { hello(); }\n    virtual void hello() { std::cout << \"Base\"; }\n};\nstruct Derived : Base {\n    void hello() override { std::cout << \"Derived\"; }\n};\n\nint main() {\n    Derived d;\n}\n```",
+        "options": [
+          "Derived",
+          "Base",
+          "BaseDerived",
+          "It is undefined behaviour"
+        ],
+        "correctOption": 1,
+        "explanation": "While Base's constructor runs, the Derived part does not exist yet, so the object is treated as a Base and virtual calls go to Base::hello."
+      },
+      {
+        "key": "cpp-a-20",
+        "topic": "STL Containers",
+        "prompt": "Why does bool& r = v[0]; not compile when v is a std::vector<bool>?",
+        "options": [
+          "bool cannot be stored in a vector",
+          "Elements of vectors can never be bound to references",
+          "vector<bool> stores packed bits, so operator[] returns a proxy object, not a real bool&",
+          "v[0] returns a const bool"
+        ],
+        "correctOption": 2,
+        "explanation": "vector<bool> is a space-saving specialisation and does not behave like other vectors. Use auto, std::vector<char> or std::bitset when you need different trade-offs."
+      }
+    ]
+  }
+}
