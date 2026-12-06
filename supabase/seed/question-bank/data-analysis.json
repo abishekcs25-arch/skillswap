@@ -1,0 +1,791 @@
+{
+  "skillId": "data-analysis",
+  "levels": {
+    "Beginner": [
+      {
+        "key": "data-analysis-b-01",
+        "topic": "Descriptive Statistics",
+        "prompt": "For the values 2, 3, 3, 5 and 100, what is the median?",
+        "options": [
+          "3",
+          "22.6",
+          "5",
+          "100"
+        ],
+        "correctOption": 0,
+        "explanation": "Sorted, the middle (third) value is 3. The mean is 22.6 because the outlier 100 pulls it up."
+      },
+      {
+        "key": "data-analysis-b-02",
+        "topic": "Descriptive Statistics",
+        "prompt": "What is the mode of 1, 2, 2, 3, 3, 3, 4?",
+        "options": [
+          "2.57",
+          "2",
+          "3",
+          "4"
+        ],
+        "correctOption": 2,
+        "explanation": "The mode is the most frequent value. 3 appears three times."
+      },
+      {
+        "key": "data-analysis-b-03",
+        "topic": "Descriptive Statistics",
+        "prompt": "Which measure of the centre of a data set is least affected by extreme outliers?",
+        "options": [
+          "Range",
+          "Mean",
+          "Median",
+          "Sum"
+        ],
+        "correctOption": 2,
+        "explanation": "The median depends only on the middle position, so one huge value barely moves it, whereas it can drag the mean a long way."
+      },
+      {
+        "key": "data-analysis-b-04",
+        "topic": "Descriptive Statistics",
+        "prompt": "What is the range of 4, 9, 1 and 7?",
+        "options": [
+          "6",
+          "9",
+          "5.25",
+          "8"
+        ],
+        "correctOption": 3,
+        "explanation": "Range = maximum - minimum = 9 - 1 = 8. It is simple but very sensitive to outliers."
+      },
+      {
+        "key": "data-analysis-b-05",
+        "topic": "pandas",
+        "prompt": "How many rows does df.head() return when called with no argument?",
+        "options": [
+          "10",
+          "5",
+          "1",
+          "All of them"
+        ],
+        "correctOption": 1,
+        "explanation": "head(n) returns the first n rows, and n defaults to 5. tail() works the same way from the end."
+      },
+      {
+        "key": "data-analysis-b-06",
+        "topic": "pandas",
+        "prompt": "What does this pandas code print?\n\n```python\nimport pandas as pd\n\ndf = pd.DataFrame({\"name\": [\"A\", \"B\", \"C\"], \"age\": [21, 34, 29]})\nprint(df.shape)\n```",
+        "options": [
+          "(2, 3)",
+          "(3, 2)",
+          "6",
+          "[3, 2]"
+        ],
+        "correctOption": 1,
+        "explanation": "shape is a (rows, columns) tuple. Three rows and two columns give (3, 2)."
+      },
+      {
+        "key": "data-analysis-b-07",
+        "topic": "Data Types",
+        "prompt": "A column stores each person's blood group (A, B, AB, O). What kind of data is it?",
+        "options": [
+          "Discrete numeric",
+          "Ordinal categorical",
+          "Continuous numeric",
+          "Nominal categorical"
+        ],
+        "correctOption": 3,
+        "explanation": "The categories have no natural order, so the data is nominal. You can count them, but an average makes no sense."
+      },
+      {
+        "key": "data-analysis-b-08",
+        "topic": "Data Types",
+        "prompt": "Which of these is ordinal data?",
+        "options": [
+          "Body temperature in °C",
+          "City names",
+          "T-shirt sizes: S, M, L, XL",
+          "Phone numbers"
+        ],
+        "correctOption": 2,
+        "explanation": "Ordinal categories have a meaningful order but no fixed gap between levels. Temperature is numeric, and city names are nominal."
+      },
+      {
+        "key": "data-analysis-b-09",
+        "topic": "Visualisation",
+        "prompt": "Which chart is best for showing the distribution of one continuous variable, such as exam scores?",
+        "options": [
+          "Scatter plot",
+          "Pie chart",
+          "Line chart",
+          "Histogram"
+        ],
+        "correctOption": 3,
+        "explanation": "A histogram groups values into bins and shows how many fall in each, revealing shape, spread and skew."
+      },
+      {
+        "key": "data-analysis-b-10",
+        "topic": "Visualisation",
+        "prompt": "What does a scatter plot mainly show?",
+        "options": [
+          "The relationship between two numeric variables",
+          "Parts of a whole",
+          "Change of one value over time only",
+          "The frequency of categories"
+        ],
+        "correctOption": 0,
+        "explanation": "Each point is one observation plotted by two values, so patterns, correlation and outliers become visible."
+      },
+      {
+        "key": "data-analysis-b-11",
+        "topic": "Data Cleaning",
+        "prompt": "In pandas, what does df.isna().sum() give you?",
+        "options": [
+          "The number of rows",
+          "The total of each column",
+          "The number of missing values in each column",
+          "The columns with no missing values"
+        ],
+        "correctOption": 2,
+        "explanation": "isna() marks each missing cell as True, and summing booleans counts the Trues per column."
+      },
+      {
+        "key": "data-analysis-b-12",
+        "topic": "pandas",
+        "prompt": "What does pd.read_csv(\"sales.csv\") return?",
+        "options": [
+          "A DataFrame",
+          "A list of lists",
+          "A dictionary",
+          "A NumPy array"
+        ],
+        "correctOption": 0,
+        "explanation": "read_csv parses the file into a DataFrame, using the first row as column names by default."
+      },
+      {
+        "key": "data-analysis-b-13",
+        "topic": "Arithmetic",
+        "prompt": "45 out of 180 survey responses said \"yes\". What percentage is that?",
+        "options": [
+          "45%",
+          "25%",
+          "4%",
+          "40%"
+        ],
+        "correctOption": 1,
+        "explanation": "45 / 180 = 0.25, which is 25%."
+      },
+      {
+        "key": "data-analysis-b-14",
+        "topic": "pandas",
+        "prompt": "Which expression keeps only the rows of df where the age column is greater than 30?",
+        "options": [
+          "df[df[\"age\"] > 30]",
+          "df[\"age\" > 30]",
+          "df.filter(age > 30)",
+          "df.where(\"age > 30\")"
+        ],
+        "correctOption": 0,
+        "explanation": "df[\"age\"] > 30 builds a boolean Series, and indexing df with it keeps the True rows. This is called boolean indexing."
+      },
+      {
+        "key": "data-analysis-b-15",
+        "topic": "SQL",
+        "prompt": "The orders table has amounts 50, 150, 200 and 80. What does this query return?\n\n```sql\nSELECT COUNT(*) FROM orders WHERE amount > 100;\n```",
+        "options": [
+          "4",
+          "2",
+          "350",
+          "1"
+        ],
+        "correctOption": 1,
+        "explanation": "WHERE keeps only 150 and 200, and COUNT(*) counts those rows."
+      },
+      {
+        "key": "data-analysis-b-16",
+        "topic": "pandas",
+        "prompt": "How do you sort df so that the highest price comes first?",
+        "options": [
+          "df.sort_index(\"price\")",
+          "df.sort(\"price\")",
+          "df.order_by(\"price desc\")",
+          "df.sort_values(\"price\", ascending=False)"
+        ],
+        "correctOption": 3,
+        "explanation": "sort_values sorts by column values, in ascending order unless ascending=False. It returns a new DataFrame."
+      },
+      {
+        "key": "data-analysis-b-17",
+        "topic": "Descriptive Statistics",
+        "prompt": "What does the standard deviation measure?",
+        "options": [
+          "The middle value",
+          "The most common value",
+          "How spread out the values are around the mean",
+          "The difference between the largest and smallest values"
+        ],
+        "correctOption": 2,
+        "explanation": "A small standard deviation means values cluster near the mean. It is the square root of the variance, in the same units as the data."
+      },
+      {
+        "key": "data-analysis-b-18",
+        "topic": "Visualisation",
+        "prompt": "Which chart best shows how monthly revenue changed over two years?",
+        "options": [
+          "Line chart",
+          "Pie chart",
+          "Histogram",
+          "Box plot"
+        ],
+        "correctOption": 0,
+        "explanation": "Line charts connect points in time order, making trends and seasonality easy to see."
+      },
+      {
+        "key": "data-analysis-b-19",
+        "topic": "Data Cleaning",
+        "prompt": "Which pandas method removes repeated rows from df?",
+        "options": [
+          "df.dropna()",
+          "df.drop_duplicates()",
+          "df.unique()",
+          "df.remove_duplicates()"
+        ],
+        "correctOption": 1,
+        "explanation": "drop_duplicates keeps the first copy of each identical row by default. dropna removes rows with missing values instead."
+      },
+      {
+        "key": "data-analysis-b-20",
+        "topic": "pandas",
+        "prompt": "What does this pandas code print?\n\n```python\nimport pandas as pd\n\ns = pd.Series([\"a\", \"b\", \"a\", \"c\", \"a\"])\nprint(s.value_counts()[\"a\"])\n```",
+        "options": [
+          "0",
+          "1",
+          "5",
+          "3"
+        ],
+        "correctOption": 3,
+        "explanation": "value_counts counts how many times each distinct value appears, sorted from most to least frequent."
+      }
+    ],
+    "Intermediate": [
+      {
+        "key": "data-analysis-i-01",
+        "topic": "Descriptive Statistics",
+        "prompt": "What is the population standard deviation of 2, 4, 4, 4, 5, 5, 7, 9?",
+        "options": [
+          "4",
+          "2",
+          "5",
+          "2.5"
+        ],
+        "correctOption": 1,
+        "explanation": "The mean is 5. The squared deviations sum to 32, and 32 / 8 = 4 is the population variance, whose square root is 2."
+      },
+      {
+        "key": "data-analysis-i-02",
+        "topic": "pandas",
+        "prompt": "What does this pandas code print?\n\n```python\nimport numpy as np\nimport pandas as pd\n\ns = pd.Series([2, 4, 4, 4, 5, 5, 7, 9])\nprint(round(s.std(), 2), round(float(np.std(s.to_numpy())), 2))\n```",
+        "options": [
+          "2.14 2.14",
+          "2.0 2.0",
+          "2.14 2.0",
+          "2.0 2.14"
+        ],
+        "correctOption": 2,
+        "explanation": "pandas .std() uses the sample formula (ddof=1, dividing by n - 1), while np.std defaults to the population formula (ddof=0, dividing by n)."
+      },
+      {
+        "key": "data-analysis-i-03",
+        "topic": "pandas",
+        "prompt": "What does this pandas code print?\n\n```python\nimport pandas as pd\n\ndf = pd.DataFrame({\"dept\": [\"A\", \"A\", \"B\"], \"salary\": [10, 20, 40]})\nprint(df.groupby(\"dept\")[\"salary\"].mean()[\"A\"])\n```",
+        "options": [
+          "23.33",
+          "15.0",
+          "30.0",
+          "10.0"
+        ],
+        "correctOption": 1,
+        "explanation": "groupby splits the rows by dept, then mean is applied within each group: department A has (10 + 20) / 2 = 15."
+      },
+      {
+        "key": "data-analysis-i-04",
+        "topic": "pandas",
+        "prompt": "What does this pandas code print?\n\n```python\nimport pandas as pd\n\na = pd.DataFrame({\"id\": [1, 2, 3], \"x\": [10, 20, 30]})\nb = pd.DataFrame({\"id\": [2, 3, 4], \"y\": [5, 6, 7]})\nprint(len(pd.merge(a, b, on=\"id\")))\n```",
+        "options": [
+          "4",
+          "3",
+          "2",
+          "6"
+        ],
+        "correctOption": 2,
+        "explanation": "merge does an inner join by default, keeping only ids found in both tables: 2 and 3. Use how=\"left\", \"right\" or \"outer\" to keep more."
+      },
+      {
+        "key": "data-analysis-i-05",
+        "topic": "pandas",
+        "prompt": "What does this pandas code print?\n\n```python\nimport pandas as pd\n\ns = pd.Series([10, 20, 30, 40])\nprint(len(s.loc[0:2]), len(s.iloc[0:2]))\n```",
+        "options": [
+          "2 3",
+          "2 2",
+          "3 3",
+          "3 2"
+        ],
+        "correctOption": 3,
+        "explanation": "loc slices by label and includes the end label (0, 1, 2). iloc slices by position and, like Python, excludes the end."
+      },
+      {
+        "key": "data-analysis-i-06",
+        "topic": "pandas",
+        "prompt": "What does this pandas code print?\n\n```python\nimport pandas as pd\n\nprint(pd.Series([1, 2, None, 3]).mean())\n```",
+        "options": [
+          "It raises an error",
+          "1.5",
+          "nan",
+          "2.0"
+        ],
+        "correctOption": 3,
+        "explanation": "pandas skips missing values by default (skipna=True), so the mean is (1 + 2 + 3) / 3."
+      },
+      {
+        "key": "data-analysis-i-07",
+        "topic": "Correlation",
+        "prompt": "Two variables have a Pearson correlation of -0.9. What does that mean?",
+        "options": [
+          "A strong negative linear relationship: as one rises, the other tends to fall",
+          "Almost no relationship",
+          "A weak positive relationship",
+          "One variable causes the other to fall"
+        ],
+        "correctOption": 0,
+        "explanation": "r runs from -1 to 1; its sign gives the direction and its size the strength of the linear relationship. It says nothing about cause."
+      },
+      {
+        "key": "data-analysis-i-08",
+        "topic": "Correlation",
+        "prompt": "Ice cream sales and drowning deaths are strongly correlated. What is the most likely explanation?",
+        "options": [
+          "Drowning causes ice cream sales",
+          "Ice cream causes drowning",
+          "A confounding variable, hot weather, drives both",
+          "The correlation must be a calculation error"
+        ],
+        "correctOption": 2,
+        "explanation": "Correlation does not imply causation. A third variable can produce a correlation between two things that do not affect each other."
+      },
+      {
+        "key": "data-analysis-i-09",
+        "topic": "Outliers",
+        "prompt": "A data set has Q1 = 10 and Q3 = 20. Using the 1.5 × IQR rule, above what value is a point an outlier?",
+        "options": [
+          "25",
+          "30",
+          "35",
+          "40"
+        ],
+        "correctOption": 2,
+        "explanation": "IQR = Q3 - Q1 = 10. The upper fence is Q3 + 1.5 × IQR = 20 + 15 = 35. The lower fence is 10 - 15 = -5."
+      },
+      {
+        "key": "data-analysis-i-10",
+        "topic": "Descriptive Statistics",
+        "prompt": "What is the median of 1, 3, 5 and 7?",
+        "options": [
+          "5",
+          "3",
+          "4",
+          "3.5"
+        ],
+        "correctOption": 2,
+        "explanation": "With an even number of values, the median is the mean of the two middle values: (3 + 5) / 2 = 4."
+      },
+      {
+        "key": "data-analysis-i-11",
+        "topic": "SQL",
+        "prompt": "What does this query return?\n\n```sql\nCREATE TABLE sales (region TEXT, amount INTEGER);\nINSERT INTO sales VALUES ('North', 60), ('North', 70), ('South', 90), ('East', 30), ('East', 20);\n\nSELECT region FROM sales\nGROUP BY region\nHAVING SUM(amount) > 80\nORDER BY region;\n```",
+        "options": [
+          "North and South",
+          "Only South",
+          "North, South and East",
+          "Only North"
+        ],
+        "correctOption": 0,
+        "explanation": "The totals are North 130, South 90 and East 50. HAVING filters groups after aggregation, so only North and South remain."
+      },
+      {
+        "key": "data-analysis-i-12",
+        "topic": "SQL",
+        "prompt": "What is the running_total on the last row?\n\n```sql\nCREATE TABLE daily (day INTEGER, amount INTEGER);\nINSERT INTO daily VALUES (1, 5), (2, 10), (3, 20);\n\nSELECT day, SUM(amount) OVER (ORDER BY day) AS running_total\nFROM daily;\n```",
+        "options": [
+          "35",
+          "20",
+          "10",
+          "5"
+        ],
+        "correctOption": 0,
+        "explanation": "With ORDER BY inside OVER, SUM covers every row up to the current one, giving 5, 15 and 35. Unlike GROUP BY, window functions keep every row."
+      },
+      {
+        "key": "data-analysis-i-13",
+        "topic": "Feature Scaling",
+        "prompt": "With min-max scaling to [0, 1], what does 30 become if the column's minimum is 10 and maximum is 60?",
+        "options": [
+          "0.5",
+          "0.4",
+          "0.3",
+          "0.6"
+        ],
+        "correctOption": 1,
+        "explanation": "(x - min) / (max - min) = (30 - 10) / (60 - 10) = 20 / 50 = 0.4."
+      },
+      {
+        "key": "data-analysis-i-14",
+        "topic": "Descriptive Statistics",
+        "prompt": "A value is 45 in a data set with mean 50 and standard deviation 2. What is its z-score?",
+        "options": [
+          "-2.5",
+          "2.5",
+          "-5",
+          "-0.4"
+        ],
+        "correctOption": 0,
+        "explanation": "z = (x - mean) / sd = (45 - 50) / 2 = -2.5, meaning 2.5 standard deviations below the mean."
+      },
+      {
+        "key": "data-analysis-i-15",
+        "topic": "pandas",
+        "prompt": "What does df.pivot_table(index=\"region\", columns=\"quarter\", values=\"sales\", aggfunc=\"sum\") produce?",
+        "options": [
+          "A single number: total sales",
+          "A list of regions sorted by sales",
+          "The original df sorted by quarter",
+          "A table with one row per region, one column per quarter, and total sales in each cell"
+        ],
+        "correctOption": 3,
+        "explanation": "Pivot tables reshape long data into a grid and aggregate any duplicates, like spreadsheet pivot tables."
+      },
+      {
+        "key": "data-analysis-i-16",
+        "topic": "Distributions",
+        "prompt": "Household income is right-skewed, with a long tail of very high incomes. How do the mean and median usually compare?",
+        "options": [
+          "The median is greater than the mean",
+          "The mean is greater than the median",
+          "They are always equal",
+          "The mean is zero"
+        ],
+        "correctOption": 1,
+        "explanation": "The few very large values pull the mean toward the tail. That is why median income is usually reported."
+      },
+      {
+        "key": "data-analysis-i-17",
+        "topic": "pandas",
+        "prompt": "Why is df[\"total\"] = df[\"price\"] * df[\"qty\"] usually much faster than using df.apply(..., axis=1) to do the same?",
+        "options": [
+          "They are always equally fast",
+          "apply cannot multiply numbers",
+          "The vectorised version uses multiple machines",
+          "The vectorised version runs one compiled loop over whole columns, while apply calls a Python function once per row"
+        ],
+        "correctOption": 3,
+        "explanation": "Vectorised pandas and NumPy operations avoid per-row Python overhead. Use apply only when no vectorised method exists."
+      },
+      {
+        "key": "data-analysis-i-18",
+        "topic": "pandas",
+        "prompt": "What does this pandas code print?\n\n```python\nimport pandas as pd\n\nprint(pd.Series([1, None, 3]).fillna(0).sum())\n```",
+        "options": [
+          "4",
+          "4.0",
+          "nan",
+          "3.0"
+        ],
+        "correctOption": 1,
+        "explanation": "fillna(0) replaces the missing value with 0. The Series is float64 because of the original missing value, so the sum prints as 4.0."
+      },
+      {
+        "key": "data-analysis-i-19",
+        "topic": "Sampling",
+        "prompt": "A survey about smartphone habits is sent only to users of a shopping app. What is the main problem?",
+        "options": [
+          "Selection bias: the sample does not represent the wider population",
+          "The sample is too large",
+          "Measurement error in the phones",
+          "There is no problem if the sample is large"
+        ],
+        "correctOption": 0,
+        "explanation": "A biased sampling method gives misleading results no matter how big the sample is. Random sampling from the target population avoids this."
+      },
+      {
+        "key": "data-analysis-i-20",
+        "topic": "Hypothesis Testing",
+        "prompt": "An A/B test gives p = 0.03, with a significance level of 0.05. What is the usual conclusion?",
+        "options": [
+          "The test must be repeated because p is below 0.05",
+          "Accept the null hypothesis",
+          "The new version is 97% likely to be better",
+          "Reject the null hypothesis: the difference is statistically significant at the 5% level"
+        ],
+        "correctOption": 3,
+        "explanation": "p below the chosen level means the result would be unusual if there were no real difference. It does not give the probability that the new version is better."
+      }
+    ],
+    "Advanced": [
+      {
+        "key": "data-analysis-a-01",
+        "topic": "Statistical Pitfalls",
+        "prompt": "A treatment has a higher success rate than the alternative within every hospital, yet a lower success rate when all hospitals' data is pooled. What is this called?",
+        "options": [
+          "Survivorship bias",
+          "Simpson's paradox",
+          "Regression to the mean",
+          "The gambler's fallacy"
+        ],
+        "correctOption": 1,
+        "explanation": "It happens when a confounder, such as patient severity, is distributed unevenly between groups. Look at the stratified data and the causal structure before pooling."
+      },
+      {
+        "key": "data-analysis-a-02",
+        "topic": "Hypothesis Testing",
+        "prompt": "What does a p-value of 0.03 mean?",
+        "options": [
+          "There is a 3% chance the null hypothesis is true",
+          "If the null hypothesis were true, results at least this extreme would occur about 3% of the time",
+          "There is a 97% chance the alternative hypothesis is true",
+          "The effect size is 3%"
+        ],
+        "correctOption": 1,
+        "explanation": "A p-value is computed assuming the null hypothesis is true. It is not the probability that either hypothesis is true."
+      },
+      {
+        "key": "data-analysis-a-03",
+        "topic": "Inference",
+        "prompt": "What does a 95% confidence interval mean?",
+        "options": [
+          "There is a 95% chance the true value is in this specific interval",
+          "If the sampling were repeated many times, about 95% of intervals built this way would contain the true value",
+          "95% of the data falls inside the interval",
+          "The estimate is 95% accurate"
+        ],
+        "correctOption": 1,
+        "explanation": "The 95% describes the method, not one interval. A particular interval either contains the true value or it does not."
+      },
+      {
+        "key": "data-analysis-a-04",
+        "topic": "Hypothesis Testing",
+        "prompt": "You run 20 independent tests at α = 0.05 when no real effects exist. Roughly what is the chance of at least one false positive?",
+        "options": [
+          "100%",
+          "5%",
+          "About 64%",
+          "About 1%"
+        ],
+        "correctOption": 2,
+        "explanation": "1 - 0.95^20 ≈ 0.64. Corrections such as Bonferroni (α / number of tests) control this family-wise error rate."
+      },
+      {
+        "key": "data-analysis-a-05",
+        "topic": "Inference",
+        "prompt": "A sample of 100 values has a standard deviation of 10. What is the standard error of the mean?",
+        "options": [
+          "10",
+          "1",
+          "0.1",
+          "100"
+        ],
+        "correctOption": 1,
+        "explanation": "SE = s / √n = 10 / √100 = 1. Quadrupling the sample size halves the standard error."
+      },
+      {
+        "key": "data-analysis-a-06",
+        "topic": "pandas",
+        "prompt": "What does this pandas code print?\n\n```python\nimport pandas as pd\n\ndf = pd.DataFrame({\"a\": [1, 2, 3], \"b\": [0, 0, 0]})\ndf[df[\"a\"] > 1][\"b\"] = 9\nprint(df[\"b\"].tolist())\n```",
+        "options": [
+          "[0, 0, 0]",
+          "[0, 9, 9]",
+          "[9, 9, 9]",
+          "It raises KeyError"
+        ],
+        "correctOption": 0,
+        "explanation": "This chained assignment writes to a temporary filtered object, not to df. Use df.loc[df[\"a\"] > 1, \"b\"] = 9 to update df."
+      },
+      {
+        "key": "data-analysis-a-07",
+        "topic": "pandas",
+        "prompt": "What does this pandas code print?\n\n```python\nimport pandas as pd\n\ndf = pd.DataFrame({\"g\": [\"a\", \"a\", \"b\"], \"v\": [1, 3, 5]})\nprint(df.groupby(\"g\")[\"v\"].transform(\"mean\").tolist())\n```",
+        "options": [
+          "[2.0, 2.0, 5.0]",
+          "[2.0, 5.0]",
+          "[1.0, 3.0, 5.0]",
+          "[3.0, 3.0, 3.0]"
+        ],
+        "correctOption": 0,
+        "explanation": "transform returns a result the same length as the input, with each row given its group's value. agg would return one row per group."
+      },
+      {
+        "key": "data-analysis-a-08",
+        "topic": "pandas",
+        "prompt": "What does this pandas code print?\n\n```python\nimport pandas as pd\n\nleft = pd.DataFrame({\"k\": [1, 1], \"x\": [1, 2]})\nright = pd.DataFrame({\"k\": [1, 1, 1], \"y\": [7, 8, 9]})\nprint(len(left.merge(right, on=\"k\")))\n```",
+        "options": [
+          "5",
+          "2",
+          "3",
+          "6"
+        ],
+        "correctOption": 3,
+        "explanation": "Every matching pair is joined, so a many-to-many key multiplies rows: 2 × 3 = 6. Unexpected row growth after a merge usually means duplicate keys."
+      },
+      {
+        "key": "data-analysis-a-09",
+        "topic": "Time Series",
+        "prompt": "What does this pandas code print?\n\n```python\nimport pandas as pd\n\nidx = pd.date_range(\"2026-01-01\", periods=4, freq=\"D\")\ns = pd.Series([1, 2, 3, 4], index=idx)\nprint(s.resample(\"2D\").sum().tolist())\n```",
+        "options": [
+          "[1, 2, 3, 4]",
+          "[3, 7]",
+          "[10]",
+          "[3, 5, 7]"
+        ],
+        "correctOption": 1,
+        "explanation": "resample groups a time series into fixed time bins, here two days each, and aggregates each bin."
+      },
+      {
+        "key": "data-analysis-a-10",
+        "topic": "Time Series",
+        "prompt": "What does this pandas code print?\n\n```python\nimport pandas as pd\n\nprint(pd.Series([1, 2, 3, 4]).rolling(2).mean().tolist())\n```",
+        "options": [
+          "[1.5, 2.5, 3.5, nan]",
+          "[1.5, 2.5, 3.5]",
+          "[1.0, 1.5, 2.5, 3.5]",
+          "[nan, 1.5, 2.5, 3.5]"
+        ],
+        "correctOption": 3,
+        "explanation": "A rolling window of 2 needs two values, so the first position is NaN unless you set min_periods=1."
+      },
+      {
+        "key": "data-analysis-a-11",
+        "topic": "SQL",
+        "prompt": "Customers 1, 2 and 3 exist; only customers 1 and 2 have orders. What does this return?\n\n```sql\nCREATE TABLE customers (id INTEGER);\nCREATE TABLE orders (customer_id INTEGER, amount INTEGER);\nINSERT INTO customers VALUES (1), (2), (3);\nINSERT INTO orders VALUES (1, 50), (2, 70);\n\nSELECT COUNT(*) FROM customers c\nLEFT JOIN orders o ON o.customer_id = c.id\nWHERE o.amount > 0;\n```",
+        "options": [
+          "0",
+          "3, because LEFT JOIN keeps every customer",
+          "2, because the WHERE condition removes the row where o.amount is NULL",
+          "5"
+        ],
+        "correctOption": 2,
+        "explanation": "Customer 3's joined row has NULL for o.amount, and NULL > 0 is not true. Put the condition in the ON clause to keep all customers."
+      },
+      {
+        "key": "data-analysis-a-12",
+        "topic": "SQL",
+        "prompt": "A scores table has the values 10, NULL and 20. What do AVG(score), COUNT(*) and COUNT(score) return?",
+        "options": [
+          "15, 3 and 2",
+          "10, 3 and 3",
+          "15, 2 and 2",
+          "10, 3 and 2"
+        ],
+        "correctOption": 0,
+        "explanation": "Aggregate functions skip NULLs, so AVG is (10 + 20) / 2. COUNT(*) counts rows, while COUNT(column) counts non-NULL values."
+      },
+      {
+        "key": "data-analysis-a-13",
+        "topic": "Statistical Pitfalls",
+        "prompt": "An analysis of successful startups finds that most founders dropped out of college, and concludes that dropping out helps. What is the main flaw?",
+        "options": [
+          "Survivorship bias: it ignores the many dropouts whose startups failed",
+          "The sample is too small",
+          "It uses the median instead of the mean",
+          "Simpson's paradox"
+        ],
+        "correctOption": 0,
+        "explanation": "Looking only at the survivors hides the denominator. You need the success rate among all dropouts compared with non-dropouts."
+      },
+      {
+        "key": "data-analysis-a-14",
+        "topic": "pandas",
+        "prompt": "What does this pandas code print?\n\n```python\nimport pandas as pd\n\ndf = pd.DataFrame({\"id\": [1, 2], \"q1\": [5, 6], \"q2\": [7, 8]})\nprint(df.melt(id_vars=\"id\").shape)\n```",
+        "options": [
+          "(4, 2)",
+          "(2, 3)",
+          "(4, 3)",
+          "(2, 4)"
+        ],
+        "correctOption": 2,
+        "explanation": "melt turns wide data into long data: each (id, quarter) pair becomes a row, with id, variable and value columns."
+      },
+      {
+        "key": "data-analysis-a-15",
+        "topic": "Inference",
+        "prompt": "What is the bootstrap?",
+        "options": [
+          "Removing outliers before analysis",
+          "Collecting a larger sample",
+          "Resampling the data with replacement many times to estimate the sampling distribution of a statistic",
+          "Splitting data into training and test sets"
+        ],
+        "correctOption": 2,
+        "explanation": "Bootstrap samples are the same size as the original. The spread of the statistic across them estimates its standard error and confidence intervals."
+      },
+      {
+        "key": "data-analysis-a-16",
+        "topic": "Visualisation",
+        "prompt": "What does Anscombe's quartet demonstrate?",
+        "options": [
+          "Data sets with nearly identical means, variances and correlations can look completely different when plotted",
+          "Four variables are enough for any analysis",
+          "Pie charts are misleading",
+          "Correlation always implies causation"
+        ],
+        "correctOption": 0,
+        "explanation": "Summary statistics can hide curves, outliers and clusters. Always plot the data."
+      },
+      {
+        "key": "data-analysis-a-17",
+        "topic": "Transformations",
+        "prompt": "Why might you apply a log transform to a strongly right-skewed variable, such as income?",
+        "options": [
+          "It makes the mean equal zero",
+          "It removes all outliers",
+          "It turns the data into categories",
+          "It compresses large values, making the distribution more symmetric and multiplicative effects additive"
+        ],
+        "correctOption": 3,
+        "explanation": "Log transforms suit positive, skewed data. Use log(1 + x) when zeros are present."
+      },
+      {
+        "key": "data-analysis-a-18",
+        "topic": "Data Cleaning",
+        "prompt": "What is a known drawback of filling missing values with the column mean?",
+        "options": [
+          "It only works for text columns",
+          "It changes the mean",
+          "It shrinks the variance and weakens relationships with other variables, making the data look more certain than it is",
+          "It always increases the variance"
+        ],
+        "correctOption": 2,
+        "explanation": "Every imputed value sits exactly at the centre. Alternatives include median imputation, missing-value indicators and model-based or multiple imputation."
+      },
+      {
+        "key": "data-analysis-a-19",
+        "topic": "Correlation",
+        "prompt": "What does this pandas code print?\n\n```python\nimport pandas as pd\n\nx = pd.Series([1, 2, 3, 4, 5])\ny = x ** 2\nprint(round(x.corr(y), 2), round(x.rank().corr(y.rank()), 2))\n```",
+        "options": [
+          "1.0 0.98",
+          "1.0 1.0",
+          "0.98 0.98",
+          "0.98 1.0"
+        ],
+        "correctOption": 3,
+        "explanation": "Correlating the ranks is exactly Spearman's correlation, so any perfectly monotonic relationship scores 1. Pearson measures linear fit, and y = x² is not quite a straight line."
+      },
+      {
+        "key": "data-analysis-a-20",
+        "topic": "Arithmetic",
+        "prompt": "Course A (3 credits) has grade 8 and course B (4 credits) has grade 6. What is the credit-weighted average?",
+        "options": [
+          "6.5",
+          "7",
+          "About 7.14",
+          "About 6.86"
+        ],
+        "correctOption": 3,
+        "explanation": "(3 × 8 + 4 × 6) / (3 + 4) = 48 / 7 ≈ 6.86. The plain average, 7, ignores that course B carries more weight."
+      }
+    ]
+  }
+}

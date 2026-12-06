@@ -14,8 +14,9 @@
 //   throws: 'Name'      the program must fail and stderr must mention Name
 //   compileFail: true   the compiler must reject the program (or a string its message must contain)
 // Add `option` alongside throws/compileFail to also tie it to the marked answer.
-// lang: python | cpp | go | rust | js | sql (sql runs in node:sqlite; src is the script,
-// stdout is the last statement's rows as "a|b" joined by "; ").
+// lang: python | pandas | cpp | go | rust | js | sql (sql runs in node:sqlite; src is the
+// script, stdout is the last statement's rows as "a|b" joined by "; "). pandas uses a local
+// Python that can import pandas, or else Pyodide from PYODIDE_DIR (see run-pyodide.mjs).
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
@@ -55,8 +56,14 @@ function wingetZig() {
     fs.readdirSync(path.join(root, d)).map((sub) => path.join(root, d, sub, 'zig.exe')))
 }
 const zigCmd = findTool('zig', ['version'], ['%LOCALAPPDATA%/Microsoft/WinGet/Links/zig.exe', ...wingetZig()])
+// pandas: a local Python that can import it, else Pyodide (WebAssembly) from PYODIDE_DIR.
+const PYODIDE_RUNNER = path.join(HERE, 'run-pyodide.mjs')
+const nativePandas = Boolean(pythonCmd) && works(pythonCmd, ['-E', '-c', 'import pandas']) !== null
+const pyodide = !nativePandas && Boolean(process.env.PYODIDE_DIR) &&
+  fs.existsSync(path.join(process.env.PYODIDE_DIR, 'node_modules', 'pyodide', 'pyodide.mjs'))
 const have = {
   python: Boolean(pythonCmd),
+  pandas: nativePandas || pyodide,
   cpp: Boolean(zigCmd),
   go: Boolean(goCmd),
   rust: Boolean(rustWasm),
@@ -103,6 +110,13 @@ function execute(check, dir) {
       const r = spawnSync(pythonCmd, ['-I', write('main.py')], opts)
       const syntax = /SyntaxError|IndentationError/.test(r.stderr) && !r.stdout
       return { compiled: !syntax, status: r.status, stdout: r.stdout, stderr: r.stderr }
+    }
+    case 'pandas': {
+      // -E ignores PYTHON* variables but keeps the user site-packages, where pandas often lives.
+      const r = nativePandas
+        ? spawnSync(pythonCmd, ['-E', write('main.py')], { ...opts, timeout: 120000 })
+        : spawnSync(process.execPath, [PYODIDE_RUNNER, write('main.py')], { ...opts, timeout: 180000 })
+      return { compiled: !/SyntaxError/.test(r.stderr ?? ''), status: r.status, stdout: r.stdout ?? '', stderr: r.stderr ?? '' }
     }
     case 'js': {
       const r = spawnSync(process.execPath, [write('main.mjs')], opts)
