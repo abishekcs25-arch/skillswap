@@ -1,0 +1,791 @@
+{
+  "skillId": "dsa",
+  "levels": {
+    "Beginner": [
+      {
+        "key": "dsa-b-01",
+        "topic": "Arrays",
+        "prompt": "What is the time complexity of reading arr[i] from an array of n elements?",
+        "options": [
+          "O(n)",
+          "O(log n)",
+          "O(1)",
+          "O(i)"
+        ],
+        "correctOption": 2,
+        "explanation": "Array elements sit in contiguous memory, so the address of arr[i] is computed directly as base + i × size. No scanning is needed."
+      },
+      {
+        "key": "dsa-b-02",
+        "topic": "Stacks",
+        "prompt": "In which order does a stack remove elements?",
+        "options": [
+          "First in, first out (FIFO)",
+          "Last in, first out (LIFO)",
+          "Smallest element first",
+          "In random order"
+        ],
+        "correctOption": 1,
+        "explanation": "A stack pops the most recently pushed element first. A queue is FIFO, and removing the smallest first is a priority queue."
+      },
+      {
+        "key": "dsa-b-03",
+        "topic": "Queues",
+        "prompt": "The values 1, 2 and 3 are enqueued in that order into an empty queue. What does the first dequeue return?",
+        "options": [
+          "1",
+          "3",
+          "2",
+          "Nothing; the queue is empty"
+        ],
+        "correctOption": 0,
+        "explanation": "A queue is first in, first out, so the earliest value, 1, leaves first."
+      },
+      {
+        "key": "dsa-b-04",
+        "topic": "Stacks",
+        "prompt": "Starting with an empty stack: push 5, push 8, pop, push 2, pop, pop. In what order are the values popped?",
+        "options": [
+          "8 5 2",
+          "5 8 2",
+          "8 2 5",
+          "2 8 5"
+        ],
+        "correctOption": 2,
+        "explanation": "pop removes the top: first 8 (pushed last), then 2 (pushed after that pop), then 5, which was at the bottom."
+      },
+      {
+        "key": "dsa-b-05",
+        "topic": "Linked Lists",
+        "prompt": "What is the time complexity of inserting a new node at the head of a singly linked list?",
+        "options": [
+          "O(log n)",
+          "O(1)",
+          "O(n)",
+          "O(n²)"
+        ],
+        "correctOption": 1,
+        "explanation": "The new node points to the old head and becomes the head: two pointer updates, independent of the list length."
+      },
+      {
+        "key": "dsa-b-06",
+        "topic": "Searching",
+        "prompt": "What must be true of an array for binary search to work correctly?",
+        "options": [
+          "Its length must be a power of two",
+          "It must have an even number of elements",
+          "It must contain no negative numbers",
+          "It must be sorted"
+        ],
+        "correctOption": 3,
+        "explanation": "Binary search discards half the range by comparing with the middle element, which is only valid when the elements are in sorted order."
+      },
+      {
+        "key": "dsa-b-07",
+        "topic": "Searching",
+        "prompt": "At most how many comparisons does binary search need to search a sorted array of 1,000,000 elements?",
+        "options": [
+          "20",
+          "1,000",
+          "500,000",
+          "1,000,000"
+        ],
+        "correctOption": 0,
+        "explanation": "Each comparison halves the range, so about log₂(1,000,000) ≈ 20 comparisons are enough. This logarithmic growth is why binary search is fast."
+      },
+      {
+        "key": "dsa-b-08",
+        "topic": "Trees",
+        "prompt": "If a single root node has height 0, what is the maximum number of nodes in a binary tree of height 3?",
+        "options": [
+          "7",
+          "8",
+          "15",
+          "16"
+        ],
+        "correctOption": 2,
+        "explanation": "Level k holds at most 2^k nodes, so levels 0 to 3 hold 1 + 2 + 4 + 8 = 15 = 2^(h+1) − 1 nodes."
+      },
+      {
+        "key": "dsa-b-09",
+        "topic": "Trees",
+        "prompt": "Which traversal of a binary search tree visits the keys in ascending order?",
+        "options": [
+          "Preorder",
+          "Inorder",
+          "Postorder",
+          "Level order"
+        ],
+        "correctOption": 1,
+        "explanation": "Inorder visits left subtree, node, right subtree. In a BST every left key is smaller and every right key larger, so this gives sorted order."
+      },
+      {
+        "key": "dsa-b-10",
+        "topic": "Hashing",
+        "prompt": "What is the average time complexity of looking up a key in a hash table with a good hash function?",
+        "options": [
+          "O(1)",
+          "O(log n)",
+          "O(n)",
+          "O(n log n)"
+        ],
+        "correctOption": 0,
+        "explanation": "The hash function points straight to a bucket that holds only a few keys on average. The worst case, when many keys collide, is O(n)."
+      },
+      {
+        "key": "dsa-b-11",
+        "topic": "Sorting",
+        "prompt": "Which sorting algorithm repeatedly swaps adjacent elements that are out of order?",
+        "options": [
+          "Heap sort",
+          "Merge sort",
+          "Quick sort",
+          "Bubble sort"
+        ],
+        "correctOption": 3,
+        "explanation": "Bubble sort compares neighbours and swaps them, so large values \"bubble\" to the end on each pass. Merge sort merges halves; quick sort partitions around a pivot."
+      },
+      {
+        "key": "dsa-b-12",
+        "topic": "Recursion",
+        "prompt": "What happens when a recursive function has no base case?",
+        "options": [
+          "It keeps calling itself until the call stack overflows",
+          "It returns 0 automatically",
+          "The compiler adds a base case",
+          "It runs once and stops"
+        ],
+        "correctOption": 0,
+        "explanation": "Each call adds a stack frame. Without a base case nothing stops the recursion, so the program eventually runs out of stack space."
+      },
+      {
+        "key": "dsa-b-13",
+        "topic": "Graphs",
+        "prompt": "Which data structure does breadth-first search (BFS) use to decide which vertex to visit next?",
+        "options": [
+          "A max-heap",
+          "A stack",
+          "A queue",
+          "A sorted array"
+        ],
+        "correctOption": 2,
+        "explanation": "BFS visits vertices in order of distance from the source, which a FIFO queue provides. Depth-first search uses a stack (or recursion)."
+      },
+      {
+        "key": "dsa-b-14",
+        "topic": "Complexity",
+        "prompt": "Two nested loops each run from 0 to n − 1, and the inner body does constant work. What is the time complexity?",
+        "options": [
+          "O(2n)",
+          "O(n)",
+          "O(n²)",
+          "O(n log n)"
+        ],
+        "correctOption": 2,
+        "explanation": "The inner body runs n times for each of the n outer iterations, n × n in total."
+      },
+      {
+        "key": "dsa-b-15",
+        "topic": "Arrays",
+        "prompt": "What is the time complexity of inserting a value at the beginning of an array that holds n elements (with spare capacity)?",
+        "options": [
+          "O(n²)",
+          "O(1)",
+          "O(log n)",
+          "O(n), because every element must shift one place"
+        ],
+        "correctOption": 3,
+        "explanation": "All n existing elements move one position to the right to make room. Inserting at the end, by contrast, is O(1)."
+      },
+      {
+        "key": "dsa-b-16",
+        "topic": "Trees",
+        "prompt": "Where is the smallest key in a binary search tree?",
+        "options": [
+          "In any leaf",
+          "At the root",
+          "In the rightmost node",
+          "In the leftmost node, reached by following left children from the root"
+        ],
+        "correctOption": 3,
+        "explanation": "Every left child is smaller than its parent, so following left links until there are none reaches the minimum."
+      },
+      {
+        "key": "dsa-b-17",
+        "topic": "Graphs",
+        "prompt": "How much memory does an adjacency matrix need for a graph with V vertices and E edges?",
+        "options": [
+          "O(V + E)",
+          "O(V²)",
+          "O(E)",
+          "O(V)"
+        ],
+        "correctOption": 1,
+        "explanation": "The matrix has one cell for every pair of vertices, whether or not there is an edge. Adjacency lists need O(V + E)."
+      },
+      {
+        "key": "dsa-b-18",
+        "topic": "Heaps",
+        "prompt": "In a max-heap, where is the largest element?",
+        "options": [
+          "In the last leaf",
+          "At the root",
+          "In the leftmost leaf",
+          "Anywhere in the bottom level"
+        ],
+        "correctOption": 1,
+        "explanation": "The heap property says every parent is at least as large as its children, so the maximum is always at the root."
+      },
+      {
+        "key": "dsa-b-19",
+        "topic": "Queues",
+        "prompt": "Why is a queue stored in an array usually implemented as a circular buffer?",
+        "options": [
+          "So that slots freed at the front can be reused without shifting elements",
+          "So that elements are kept sorted",
+          "So that it can grow without limit",
+          "So that it can be searched in O(log n)"
+        ],
+        "correctOption": 0,
+        "explanation": "Front and rear indexes wrap around with modulo arithmetic, so dequeuing is O(1) and the empty space at the front is reused."
+      },
+      {
+        "key": "dsa-b-20",
+        "topic": "Searching",
+        "prompt": "Linear search is run on an array of n elements for a value that is not present. How many comparisons does it make?",
+        "options": [
+          "1",
+          "log₂ n",
+          "n / 2",
+          "n"
+        ],
+        "correctOption": 3,
+        "explanation": "It must compare against every element before concluding the value is absent. n / 2 is the average for a value that is present."
+      }
+    ],
+    "Intermediate": [
+      {
+        "key": "dsa-i-01",
+        "topic": "Stacks",
+        "prompt": "What is the value of the postfix expression 6 2 3 + * 4 − ?",
+        "options": [
+          "20",
+          "26",
+          "14",
+          "30"
+        ],
+        "correctOption": 1,
+        "explanation": "Using a stack: 2 3 + gives 5, 6 5 * gives 30, then 30 4 − gives 26."
+      },
+      {
+        "key": "dsa-i-02",
+        "topic": "Trees",
+        "prompt": "The keys 50, 30, 70, 20, 40, 60, 80 are inserted in that order into an empty binary search tree. What is its preorder traversal?",
+        "options": [
+          "20 40 30 60 80 70 50",
+          "20 30 40 50 60 70 80",
+          "50 30 20 40 70 60 80",
+          "50 30 70 20 40 60 80"
+        ],
+        "correctOption": 2,
+        "explanation": "Preorder is node, left, right: 50, then the left subtree (30, 20, 40), then the right subtree (70, 60, 80). The second option is inorder, the third postorder and the fourth level order."
+      },
+      {
+        "key": "dsa-i-03",
+        "topic": "Trees",
+        "prompt": "A binary tree has preorder A B D E C F and inorder D B E A F C. What is its postorder traversal?",
+        "options": [
+          "D B E F C A",
+          "D E B F C A",
+          "E D B F C A",
+          "D E F B C A"
+        ],
+        "correctOption": 1,
+        "explanation": "Preorder gives the root A; inorder splits it into left D B E and right F C. Recursing gives the left subtree B (children D, E) and the right subtree C (left child F), so postorder is D E B F C A."
+      },
+      {
+        "key": "dsa-i-04",
+        "topic": "Heaps",
+        "prompt": "The values 10, 20, 15, 30, 40 are inserted one by one into an empty max-heap stored as an array. What is the array afterwards?",
+        "options": [
+          "[40, 20, 30, 10, 15]",
+          "[40, 30, 20, 15, 10]",
+          "[40, 30, 15, 10, 20]",
+          "[10, 15, 20, 30, 40]"
+        ],
+        "correctOption": 2,
+        "explanation": "Each insert goes at the end and sifts up. After 30 the array is [30, 20, 15, 10]; 40 is appended at index 4, swaps with 20 and then with 30. A heap is not fully sorted."
+      },
+      {
+        "key": "dsa-i-05",
+        "topic": "Hashing",
+        "prompt": "A hash table has 7 slots, uses h(k) = k mod 7 and linear probing. The keys 15, 22 and 8 are inserted in that order. In which slot does 8 end up?",
+        "options": [
+          "3",
+          "1",
+          "2",
+          "4"
+        ],
+        "correctOption": 0,
+        "explanation": "All three keys hash to 1. 15 takes slot 1, 22 probes to slot 2, and 8 finds 1 and 2 taken and lands in slot 3. This build-up is called primary clustering."
+      },
+      {
+        "key": "dsa-i-06",
+        "topic": "Sorting",
+        "prompt": "Which statement about merge sort is true?",
+        "options": [
+          "It runs in O(n log n) time in every case and needs O(n) extra space for merging",
+          "It runs in O(n²) time on already sorted input",
+          "It sorts in place with O(1) extra space",
+          "It is not stable"
+        ],
+        "correctOption": 0,
+        "explanation": "Merge sort always splits in half and merges in linear time, giving O(n log n) regardless of input. The standard array version needs an auxiliary array and is stable."
+      },
+      {
+        "key": "dsa-i-07",
+        "topic": "Sorting",
+        "prompt": "When does quicksort that always picks the first element as the pivot hit its worst case of O(n²)?",
+        "options": [
+          "When all elements are distinct",
+          "When the input is already sorted",
+          "When the input is randomly shuffled",
+          "When n is a power of two"
+        ],
+        "correctOption": 1,
+        "explanation": "On sorted input the first element is the minimum, so each partition removes only one element and the recursion depth becomes n. Random or median-of-three pivots avoid this."
+      },
+      {
+        "key": "dsa-i-08",
+        "topic": "Sorting",
+        "prompt": "Which of these sorting algorithms is stable in its standard form?",
+        "options": [
+          "Merge sort",
+          "Heap sort",
+          "Selection sort",
+          "Quick sort"
+        ],
+        "correctOption": 0,
+        "explanation": "A stable sort keeps equal keys in their original order. Merge sort does, because it takes from the left half on ties. The others can move equal elements past each other."
+      },
+      {
+        "key": "dsa-i-09",
+        "topic": "Graphs",
+        "prompt": "A directed graph has edges A→B, A→C, B→D, C→D, C→E, D→F and E→F, and each vertex lists its neighbours in alphabetical order. In what order does recursive depth-first search starting at A visit the vertices?",
+        "options": [
+          "A C E F B D",
+          "A B C D E F",
+          "A B D F C E",
+          "A B D C E F"
+        ],
+        "correctOption": 2,
+        "explanation": "DFS goes deep before wide: A, B, D, F, then backtracks to A and continues with C, whose D is already visited, then E. A B C D E F is the breadth-first order."
+      },
+      {
+        "key": "dsa-i-10",
+        "topic": "Graphs",
+        "prompt": "Why can Dijkstra's algorithm give wrong shortest-path distances on a graph with negative edge weights?",
+        "options": [
+          "It visits each edge more than once",
+          "It cannot store negative numbers in its priority queue",
+          "It only works on undirected graphs",
+          "It finalises a vertex when it is removed from the priority queue, assuming no later path can be shorter"
+        ],
+        "correctOption": 3,
+        "explanation": "The greedy step is only correct when extending a path never makes it shorter. A negative edge found later can improve an already-finalised vertex. Bellman-Ford handles negative weights."
+      },
+      {
+        "key": "dsa-i-11",
+        "topic": "Graphs",
+        "prompt": "A directed graph has edges A→B, A→C, B→D and C→D. Which ordering is a valid topological order?",
+        "options": [
+          "C A B D",
+          "B A C D",
+          "A D B C",
+          "A C B D"
+        ],
+        "correctOption": 3,
+        "explanation": "Every edge must point forward in the order. Only A C B D satisfies all four edges; the others put B, D or C before a vertex that must precede it."
+      },
+      {
+        "key": "dsa-i-12",
+        "topic": "Dynamic Programming",
+        "prompt": "Naive recursive Fibonacci takes exponential time. What does its running time become with memoization?",
+        "options": [
+          "O(n)",
+          "O(log n)",
+          "O(n²)",
+          "It stays exponential"
+        ],
+        "correctOption": 0,
+        "explanation": "Memoization stores each fib(k) the first time it is computed, so each of the n subproblems is solved once with constant extra work."
+      },
+      {
+        "key": "dsa-i-13",
+        "topic": "Dynamic Programming",
+        "prompt": "What is the length of the longest common subsequence of \"ABCBDAB\" and \"BDCABA\"?",
+        "options": [
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "correctOption": 1,
+        "explanation": "One LCS is \"BCBA\" (others such as \"BDAB\" also have length 4). A subsequence keeps order but need not be contiguous; the DP table computes it in O(mn)."
+      },
+      {
+        "key": "dsa-i-14",
+        "topic": "Dynamic Programming",
+        "prompt": "Using coins of value 1, 3 and 4 (unlimited supply), what is the minimum number of coins that make 6?",
+        "options": [
+          "3",
+          "2",
+          "4",
+          "6"
+        ],
+        "correctOption": 1,
+        "explanation": "3 + 3 uses two coins. Greedy picks 4 first and needs 4 + 1 + 1, three coins, which is why this problem needs dynamic programming."
+      },
+      {
+        "key": "dsa-i-15",
+        "topic": "Linked Lists",
+        "prompt": "What are the time and extra space of Floyd's tortoise-and-hare algorithm for detecting a cycle in a linked list?",
+        "options": [
+          "O(n log n) time and O(1) extra space",
+          "O(n) time and O(n) extra space",
+          "O(n²) time and O(1) extra space",
+          "O(n) time and O(1) extra space"
+        ],
+        "correctOption": 3,
+        "explanation": "Two pointers moving at speeds 1 and 2 meet inside a cycle within a linear number of steps, and they are the only extra storage. A hash set of visited nodes would need O(n) space."
+      },
+      {
+        "key": "dsa-i-16",
+        "topic": "Hashing",
+        "prompt": "A hash table doubles its capacity and rehashes whenever the load factor passes a threshold. What is the amortised cost of an insert?",
+        "options": [
+          "O(n log n)",
+          "O(n)",
+          "O(log n)",
+          "O(1)"
+        ],
+        "correctOption": 3,
+        "explanation": "A resize costs O(n), but it happens only after about n cheap inserts since the previous one, so the total over n inserts is O(n)."
+      },
+      {
+        "key": "dsa-i-17",
+        "topic": "Complexity",
+        "prompt": "What does the recurrence T(n) = 2T(n/2) + n solve to?",
+        "options": [
+          "Θ(n²)",
+          "Θ(n)",
+          "Θ(n log n)",
+          "Θ(log n)"
+        ],
+        "correctOption": 2,
+        "explanation": "This is merge sort's recurrence. By the master theorem a = 2, b = 2 and f(n) = n = n^(log₂2), so each of the log n levels costs n."
+      },
+      {
+        "key": "dsa-i-18",
+        "topic": "Complexity",
+        "prompt": "What does the recurrence T(n) = 4T(n/2) + n solve to?",
+        "options": [
+          "Θ(n²)",
+          "Θ(n log n)",
+          "Θ(n)",
+          "Θ(n² log n)"
+        ],
+        "correctOption": 0,
+        "explanation": "Here n^(log_b a) = n^(log₂4) = n², which grows faster than f(n) = n, so the leaves dominate (master theorem case 1)."
+      },
+      {
+        "key": "dsa-i-19",
+        "topic": "Queues",
+        "prompt": "A queue is implemented with two stacks: push onto an inbox stack, and when the outbox stack is empty, move everything from inbox to outbox before popping. What is the amortised cost of a dequeue?",
+        "options": [
+          "O(log n)",
+          "O(n)",
+          "O(1)",
+          "O(n²)"
+        ],
+        "correctOption": 2,
+        "explanation": "Each element is pushed and popped at most twice in total (once per stack), so n operations cost O(n) overall even though a single transfer can be O(n)."
+      },
+      {
+        "key": "dsa-i-20",
+        "topic": "Heaps",
+        "prompt": "A complete binary tree is stored in an array starting at index 0. Where are the children of the node at index i?",
+        "options": [
+          "At i / 2 and i / 2 + 1",
+          "At 2i and 2i + 1",
+          "At i + 1 and i + 2",
+          "At 2i + 1 and 2i + 2"
+        ],
+        "correctOption": 3,
+        "explanation": "With 0-based indexing, the children are 2i + 1 and 2i + 2 and the parent is ⌊(i − 1)/2⌋. 2i and 2i + 1 is the rule for 1-based arrays."
+      }
+    ],
+    "Advanced": [
+      {
+        "key": "dsa-a-01",
+        "topic": "Trees",
+        "prompt": "The keys 10, 20, 30, 25, 28 are inserted in that order into an empty AVL tree. What is the level-order traversal of the result?",
+        "options": [
+          "25 20 30 10 28",
+          "20 10 30 25 28",
+          "20 10 28 25 30",
+          "28 20 30 10 25"
+        ],
+        "correctOption": 2,
+        "explanation": "Inserting 30 triggers a left rotation, making 20 the root. Inserting 28 unbalances 30 with a left-right shape, and a double rotation makes 28 the parent of 25 and 30."
+      },
+      {
+        "key": "dsa-a-02",
+        "topic": "Graphs",
+        "prompt": "A directed graph has edges A→B (4), A→C (1), C→B (2), B→D (1) and C→D (5). What is the shortest distance from A to D?",
+        "options": [
+          "3",
+          "5",
+          "6",
+          "4"
+        ],
+        "correctOption": 3,
+        "explanation": "The best path is A→C→B→D with cost 1 + 2 + 1 = 4. A→B→D costs 5 and A→C→D costs 6. Dijkstra finds it by settling C (1), then B (3), then D (4)."
+      },
+      {
+        "key": "dsa-a-03",
+        "topic": "Graphs",
+        "prompt": "How does Bellman-Ford detect a negative-weight cycle reachable from the source?",
+        "options": [
+          "A distance becomes negative",
+          "After V − 1 rounds of relaxing every edge, one more round still finds an edge that can be relaxed",
+          "A vertex is removed from the queue twice",
+          "The algorithm runs out of memory"
+        ],
+        "correctOption": 1,
+        "explanation": "Without negative cycles, shortest paths use at most V − 1 edges, so V − 1 rounds settle every distance. Any further improvement proves a negative cycle. Negative distances alone are fine."
+      },
+      {
+        "key": "dsa-a-04",
+        "topic": "Disjoint Sets",
+        "prompt": "What is the amortised cost per operation of a union-find structure that uses both union by rank and path compression?",
+        "options": [
+          "O(α(n)), where α is the inverse Ackermann function",
+          "O(log n)",
+          "O(1) in the worst case for every operation",
+          "O(n)"
+        ],
+        "correctOption": 0,
+        "explanation": "Together the two heuristics give O(α(n)) amortised, which is at most 4 for any practical n. Either heuristic alone gives O(log n)."
+      },
+      {
+        "key": "dsa-a-05",
+        "topic": "Selection",
+        "prompt": "Which method finds the k-th smallest of n elements in worst-case O(n) time?",
+        "options": [
+          "Median-of-medians selection",
+          "Randomised quickselect",
+          "Sorting the array and indexing it",
+          "Inserting all elements into a binary search tree"
+        ],
+        "correctOption": 0,
+        "explanation": "Median of medians guarantees a good pivot, which bounds the recursion to linear time. Quickselect is O(n) only in expectation (O(n²) worst), and sorting costs O(n log n)."
+      },
+      {
+        "key": "dsa-a-06",
+        "topic": "Heaps",
+        "prompt": "What is the time complexity of building a binary heap from n unsorted elements with the bottom-up method (sift down from the last internal node to the root)?",
+        "options": [
+          "O(n²)",
+          "O(n log n)",
+          "O(log n)",
+          "O(n)"
+        ],
+        "correctOption": 3,
+        "explanation": "Most nodes are near the bottom and sift down only a little: the sum of heights is O(n). Inserting the elements one by one would cost O(n log n)."
+      },
+      {
+        "key": "dsa-a-07",
+        "topic": "Hashing",
+        "prompt": "In a hash table with linear probing, why is a deleted key marked with a tombstone instead of simply emptying its slot?",
+        "options": [
+          "Tombstones reduce the load factor",
+          "Emptying a slot is slower than marking it",
+          "An empty slot would end later searches early, making keys that probed past it unfindable",
+          "Tombstones let the table shrink"
+        ],
+        "correctOption": 2,
+        "explanation": "A search stops at the first empty slot. If a slot in the middle of a probe chain is emptied, keys stored further along appear to be missing."
+      },
+      {
+        "key": "dsa-a-08",
+        "topic": "Dynamic Programming",
+        "prompt": "A 0/1 knapsack has capacity 7 and items with (weight, value) of (1, 1), (3, 4), (4, 5) and (5, 7). What is the maximum total value?",
+        "options": [
+          "10",
+          "8",
+          "9",
+          "12"
+        ],
+        "correctOption": 2,
+        "explanation": "Weights 3 + 4 = 7 give value 4 + 5 = 9. The most valuable item (5, 7) only fits with (1, 1) for value 8, so a greedy choice by value loses."
+      },
+      {
+        "key": "dsa-a-09",
+        "topic": "Dynamic Programming",
+        "prompt": "What is the edit distance (insertions, deletions and substitutions, each costing 1) between \"kitten\" and \"sitting\"?",
+        "options": [
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "correctOption": 1,
+        "explanation": "Substitute k→s, substitute e→i and insert g at the end: three operations. The DP table over prefixes confirms no shorter sequence exists."
+      },
+      {
+        "key": "dsa-a-10",
+        "topic": "Graphs",
+        "prompt": "An undirected graph has edges A–B (1), B–C (2), A–C (3), C–D (4), B–D (5), D–E (6) and C–E (7). What is the total weight of its minimum spanning tree?",
+        "options": [
+          "13",
+          "12",
+          "15",
+          "16"
+        ],
+        "correctOption": 0,
+        "explanation": "Kruskal adds A–B (1) and B–C (2), skips A–C (it would form a cycle), adds C–D (4), skips B–D, and adds D–E (6): 1 + 2 + 4 + 6 = 13."
+      },
+      {
+        "key": "dsa-a-11",
+        "topic": "Graphs",
+        "prompt": "What is the time complexity of the Floyd-Warshall all-pairs shortest-path algorithm?",
+        "options": [
+          "Θ(E log V)",
+          "Θ(V²)",
+          "Θ(V³)",
+          "Θ(VE)"
+        ],
+        "correctOption": 2,
+        "explanation": "It has three nested loops over the vertices (intermediate, source, destination), each doing constant work. VE is Bellman-Ford for one source."
+      },
+      {
+        "key": "dsa-a-12",
+        "topic": "Complexity",
+        "prompt": "A dynamic array doubles its capacity when full. What is the total cost of n appends, counting element copies?",
+        "options": [
+          "O(n²)",
+          "O(n log n)",
+          "O(n)",
+          "O(log n)"
+        ],
+        "correctOption": 2,
+        "explanation": "Copies happen at sizes 1, 2, 4, ... up to n, which sum to less than 2n. Each append is therefore O(1) amortised."
+      },
+      {
+        "key": "dsa-a-13",
+        "topic": "Trees",
+        "prompt": "Why does a red-black tree guarantee O(log n) search?",
+        "options": [
+          "It is always a complete binary tree",
+          "Its rules (no red node has a red child, equal black height on every path) keep its height at most 2 log₂(n + 1)",
+          "It rebuilds itself after every insertion",
+          "Every node stores the size of its subtree"
+        ],
+        "correctOption": 1,
+        "explanation": "The longest root-to-leaf path can alternate red and black, so it is at most twice the shortest, which bounds the height by 2 log₂(n + 1)."
+      },
+      {
+        "key": "dsa-a-14",
+        "topic": "Sorting",
+        "prompt": "How many inversions (pairs i < j with a[i] > a[j]) does [2, 4, 1, 3, 5] contain?",
+        "options": [
+          "5",
+          "2",
+          "4",
+          "3"
+        ],
+        "correctOption": 3,
+        "explanation": "The inversions are (2, 1), (4, 1) and (4, 3). A modified merge sort counts inversions in O(n log n) by adding the remaining left-half size whenever it takes from the right half."
+      },
+      {
+        "key": "dsa-a-15",
+        "topic": "Trees",
+        "prompt": "How many structurally different binary search trees can store the keys 1, 2, 3 and 4?",
+        "options": [
+          "24",
+          "14",
+          "16",
+          "12"
+        ],
+        "correctOption": 1,
+        "explanation": "The count is the 4th Catalan number, C₄ = 14: choosing each key as root gives C₀C₃ + C₁C₂ + C₂C₁ + C₃C₀ = 5 + 2 + 2 + 5. 24 is the number of insertion orders, which can produce the same tree."
+      },
+      {
+        "key": "dsa-a-16",
+        "topic": "Sorting",
+        "prompt": "Why can counting sort run in O(n + k) time when any comparison-based sort needs Ω(n log n) comparisons in the worst case?",
+        "options": [
+          "It uses a more efficient comparison",
+          "It only works on already sorted input",
+          "The Ω(n log n) bound applies only to recursive algorithms",
+          "It does not compare elements; it uses the key values, from a known range of size k, as array indexes"
+        ],
+        "correctOption": 3,
+        "explanation": "The lower bound comes from a decision tree of comparisons with n! leaves. Counting sort sidesteps it by indexing, but it needs small integer keys and O(k) extra space."
+      },
+      {
+        "key": "dsa-a-17",
+        "topic": "Complexity",
+        "prompt": "What does the recurrence T(n) = T(n − 1) + n with T(1) = 1 solve to?",
+        "options": [
+          "Θ(n²)",
+          "Θ(n log n)",
+          "Θ(n)",
+          "Θ(2ⁿ)"
+        ],
+        "correctOption": 0,
+        "explanation": "Unrolling gives n + (n − 1) + ... + 1 = n(n + 1)/2. This is the cost of quicksort's worst case and of selection sort."
+      },
+      {
+        "key": "dsa-a-18",
+        "topic": "Graphs",
+        "prompt": "A directed graph on vertices 1 to 6 has edges 1→2, 2→3, 3→1, 3→4, 4→5, 5→4 and 6→5. How many strongly connected components does it have?",
+        "options": [
+          "6",
+          "2",
+          "4",
+          "3"
+        ],
+        "correctOption": 3,
+        "explanation": "The components are {1, 2, 3} (a cycle), {4, 5} (a cycle) and {6}, which can reach 5 but cannot be reached back."
+      },
+      {
+        "key": "dsa-a-19",
+        "topic": "Tries",
+        "prompt": "What is the time complexity of looking up a word of length L in a trie that holds n words?",
+        "options": [
+          "O(L log n)",
+          "O(L), independent of n",
+          "O(n)",
+          "O(n × L)"
+        ],
+        "correctOption": 1,
+        "explanation": "The search follows one child link per character. The number of stored words does not change the path length."
+      },
+      {
+        "key": "dsa-a-20",
+        "topic": "Dynamic Programming",
+        "prompt": "What is the length of the longest strictly increasing subsequence of [10, 9, 2, 5, 3, 7, 101, 18]?",
+        "options": [
+          "4",
+          "3",
+          "5",
+          "6"
+        ],
+        "correctOption": 0,
+        "explanation": "One such subsequence is 2, 3, 7, 18 (or 2, 5, 7, 101). The patience-sorting method finds the length in O(n log n)."
+      }
+    ]
+  }
+}
