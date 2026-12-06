@@ -107,6 +107,13 @@ export function AssessmentWorkspace() {
 
   const [outcome, setOutcome] = useState<Outcome | null>(null)
 
+  // Each stage and each question starts at the top, so on small screens the
+  // question text is never hidden above the answer options. 'instant' overrides
+  // the global smooth scrolling, which the re-render would otherwise interrupt.
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  }, [stage, questionIndex])
+
   const skill = SKILLS.find((item) => item.id === skillId) ?? SKILLS[0]
   const challenge = getPracticalChallenge(skillId, level)
 

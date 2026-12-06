@@ -15,6 +15,15 @@ import { Logo } from '@/components/shared/logo'
 import { createClient } from '@/lib/supabase/client'
 import { resetStore, refresh } from '@/lib/data/store'
 
+/**
+ * Where to go after signing in. Only same-site paths are allowed, so a crafted
+ * link such as /login?next=//evil.example cannot send someone to another site.
+ */
+function safeNextPath(next: string | null): string {
+  if (!next || !next.startsWith('/') || next.startsWith('//') || next.startsWith('/\\')) return '/dashboard'
+  return next
+}
+
 interface AuthFormProps {
   mode: 'login' | 'register'
 }
@@ -92,7 +101,7 @@ export function AuthForm({ mode }: AuthFormProps) {
         await refresh()
 
         toast.success('Welcome back!')
-        router.push('/dashboard')
+        router.push(safeNextPath(new URLSearchParams(window.location.search).get('next')))
         router.refresh()
       }
     } catch (err) {
