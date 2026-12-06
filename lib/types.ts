@@ -42,8 +42,6 @@ export interface Skill {
   category: SkillCategory
   description: string
   topics: string[]
-  teacherCount: number
-  learnerCount: number
 }
 
 export interface TeachingSkill {
@@ -188,14 +186,6 @@ export interface Review {
   rating: number
   comment: string
   createdAt: string
-}
-
-export interface Testimonial {
-  id: string
-  name: string
-  role: string
-  quote: string
-  skillId: SkillId
 }
 
 export type NotificationType = 'request' | 'session' | 'assessment' | 'message'

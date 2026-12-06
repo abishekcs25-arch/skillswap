@@ -48,7 +48,7 @@ export function VerificationSection() {
             <SkillIcon skillId="python" size="lg" />
             <div className="flex flex-col gap-1">
               <CardTitle>Python</CardTitle>
-              <CardDescription>Example verification record · Priya Iyer</CardDescription>
+              <CardDescription>Illustrative example, not a real member&apos;s record</CardDescription>
             </div>
           </CardHeader>
           <CardContent className="flex flex-col gap-6">

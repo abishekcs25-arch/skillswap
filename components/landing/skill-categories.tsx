@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { SectionHeading } from '@/components/landing/section-heading'
 import { SkillIcon } from '@/components/shared/skill-icon'
 import { SKILLS } from '@/lib/data/skills'
@@ -47,14 +47,6 @@ export function SkillCategories() {
                       ))}
                     </div>
                   </CardContent>
-                  <CardFooter className="justify-between text-sm text-muted-foreground">
-                    <span>
-                      <span className="font-medium text-foreground">{skill.teacherCount}</span> teachers
-                    </span>
-                    <span>
-                      <span className="font-medium text-foreground">{skill.learnerCount}</span> learners
-                    </span>
-                  </CardFooter>
                 </Card>
               </Link>
             </li>

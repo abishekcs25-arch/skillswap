@@ -125,5 +125,4 @@ export const LANDING_NAV = [
   { title: 'How it works', href: '#how-it-works' },
   { title: 'Skills', href: '#skills' },
   { title: 'Verification', href: '#verification' },
-  { title: 'Testimonials', href: '#testimonials' },
 ]
